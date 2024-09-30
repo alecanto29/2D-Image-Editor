@@ -1,4 +1,4 @@
-package org.example;
+package ch.supsi.os;
 
 public class BackendController {
     public String hello() {
