@@ -1,4 +1,4 @@
-package ch.supsi.os;
+package ch.supsi.backend;
 
 public class BackendController {
     public String hello() {
