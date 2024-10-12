@@ -154,6 +154,21 @@ public class ImageModel {
         }
     }
 
+    // Metodo per leggere PBM (bianco e nero) in ASCII
+    public static PixelModel[][] readPBM(Scanner scanner, int width, int height) {
+        PixelModel[][] imageMatrix = new PixelModel[height][width];
+
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                int pixelValue = scanner.nextInt();
+                int colorValue = pixelValue * 255; // 0 for white, 255 for black
+                imageMatrix[i][j] = new PixelModel(colorValue);
+            }
+        }
+        return imageMatrix;
+    }
+
+
     //metodo per estrarre i pixel da pbm binario
     public static PixelModel[][] parsePBMBinary(String filePath) throws IOException {
         FileInputStream fis = new FileInputStream(filePath);
@@ -188,6 +203,22 @@ public class ImageModel {
         return image;
     }
 
+
+    // Metodo per leggere PGM (scala di grigi) in ASCII
+    public static PixelModel[][] readPGM(Scanner scanner, int width, int height, int maxVal) {
+
+        PixelModel[][] imageMatrix = new PixelModel[height][width];
+
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                int gray = (scanner.nextInt() * 255) / maxVal;
+                imageMatrix[i][j] = new PixelModel(gray);
+            }
+        }
+        return imageMatrix;
+    }
+
+
     //metodo per estarre i pixel da pgm binario
     public static PixelModel[][] parsePGMBinary(String filePath) throws IOException {
         FileInputStream fis = new FileInputStream(filePath);
@@ -219,6 +250,21 @@ public class ImageModel {
 
         pbis.close();
         return image;
+    }
+
+    // Metodo per leggere PPM (a colori) in ASCII
+    public static PixelModel[][] readPPM(Scanner scanner, int width, int height) {
+        PixelModel[][] imageMatrix = new PixelModel[height][width];
+
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                int r = scanner.nextInt();
+                int g = scanner.nextInt();
+                int b = scanner.nextInt();
+                imageMatrix[i][j] = new PixelModel(r, g, b);
+            }
+        }
+        return imageMatrix;
     }
 
 
