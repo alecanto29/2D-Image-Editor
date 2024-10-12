@@ -10,9 +10,22 @@ public class ImageModel {
 
     private String imagePath;
 
+    public ImageModel(PixelModel[][] pixelMatrix, String imagePath) {
+        this.pixelMatrix = pixelMatrix;
+        this.imagePath = imagePath;
+    }
+
+    public PixelModel[][] getPixelMatrix() {
+        return pixelMatrix;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
     //metodo per estrarre i pixel da un'immagine
-    public static PixelModel[][] loadPNM(String filePath) throws IOException {
-        File file = new File(filePath);
+    public PixelModel[][] loadPNM(String imagePath) throws IOException {
+        File file = new File(imagePath);
 
         try (InputStream inputStream = new FileInputStream(file)) {
             Scanner scanner = new Scanner(inputStream);
@@ -37,13 +50,15 @@ public class ImageModel {
                 maxVal = scanner.nextInt(); // Read the max grayscale or color value
             }
 
+            pixelMatrix = new PixelModel[height][width];
+
             return switch (magicNumber) {
                // case "P1" -> readPBM(scanner, width, height);
                // case "P2" -> readPGM(scanner, width, height, maxVal);
                // case "P3" -> readPPM(scanner, width, height);
-                case "P4" -> parsePBMBinary(filePath);
-                case "P5" -> parsePGMBinary(filePath);
-                case "P6" -> parsePPMBinary(filePath);
+                case "P4" -> pixelMatrix = parsePBMBinary(imagePath);
+                case "P5" -> pixelMatrix = parsePGMBinary(imagePath);
+                case "P6" -> pixelMatrix = parsePPMBinary(imagePath);
 
                 default -> throw new IOException("Formato PNM non supportato");
             };
