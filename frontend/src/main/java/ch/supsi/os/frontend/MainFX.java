@@ -54,6 +54,13 @@ public class MainFX extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
+        stage.setOnCloseRequest(
+                windowEvent -> {
+                    windowEvent.consume();
+                    stage.close();
+                }
+        );
+
         //SCAFFOLDING of MAIN PANE
         BorderPane root = new BorderPane();
         root.setCenter(this.imageViewerView.getNode());
@@ -64,6 +71,7 @@ public class MainFX extends Application {
         Scene scene = new Scene(root);
 
         stage.setTitle(APP_TITLE);
+        stage.setResizable(false);
         stage.setScene(scene);
         stage.toFront();
         stage.show();
