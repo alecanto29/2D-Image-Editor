@@ -4,6 +4,7 @@ import ch.supsi.os.frontend.controller.AvTrasformationController;
 import ch.supsi.os.frontend.controller.PipelineController;
 import ch.supsi.os.frontend.model.AvTrasformationModel;
 import ch.supsi.os.frontend.model.PipelineModel;
+import ch.supsi.os.frontend.supportedClasses.EmptySelectionModel;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -26,6 +27,8 @@ public class AvTrasformationView implements Initializable {
     @FXML
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        transformations_ListView.setSelectionModel(new EmptySelectionModel<>());
+
         for (String transformation : avTrasformationModel.getTransformationsItems()) {
             HBox hbox = createTransformationHBox(transformation);
             hbox.getStyleClass().add("with-divider"); // visualizza il divisore
