@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.supsi.os.frontend.view.PipelineView">
+<AnchorPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
     <children>
         <Label fx:id="pipelineLabel" layoutX="23.0" layoutY="14.0" text="Pipeline">
             <font>
@@ -15,7 +15,7 @@
 
         <ListView fx:id="pipeline_ListView" layoutY="44.0" prefHeight="520.0" prefWidth="249.0" AnchorPane.bottomAnchor="59.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="44.0" />
         <Button fx:id="runButton" layoutX="196.0" layoutY="580.0" mnemonicParsing="false" text="Run" AnchorPane.bottomAnchor="13.0" AnchorPane.rightAnchor="11.0" />
-        <Button fx:id="undoButton" layoutX="9.0" layoutY="580.0" mnemonicParsing="false" onAction="#handleUndo" text="↶" AnchorPane.bottomAnchor="13.0" AnchorPane.leftAnchor="9.0" />
+        <Button fx:id="undoButton" layoutX="9.0" layoutY="580.0" mnemonicParsing="false" text="↶" AnchorPane.bottomAnchor="13.0" AnchorPane.leftAnchor="9.0" />
 
     </children>
 </AnchorPane>

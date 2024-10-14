@@ -1,40 +1,61 @@
 package ch.supsi.os.frontend.view;
 
-import ch.supsi.os.frontend.controller.AvTrasformationController;
-import ch.supsi.os.frontend.controller.PipelineController;
-import ch.supsi.os.frontend.model.AvTrasformationModel;
-import ch.supsi.os.frontend.model.PipelineModel;
+import ch.supsi.os.frontend.controller.EventHandler;
+import ch.supsi.os.frontend.model.*;
 import ch.supsi.os.frontend.supportedClasses.EmptySelectionModel;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
+import javafx.scene.layout.*;
 
+import java.io.IOException;
 import java.net.URL;
-import java.util.ResourceBundle;
 
-public class AvTrasformationView implements Initializable {
+public class AvTrasformationView implements ControlledFxView {
 
     @FXML
     private ListView<HBox> transformations_ListView;
-    AvTrasformationModel avTrasformationModel = AvTrasformationModel.getInstance();
-    PipelineController pipelineController = PipelineController.getInstance();
-
     @FXML
+    private VBox vbox;
+
+    private final AvTrasformationModel avTrasformationModel = AvTrasformationModel.getInstance();
+    private AvTrasformationEventHandler avTrasformationEventHandler;
+
+    private static AvTrasformationView myself;
+
+    public static AvTrasformationView getInstance() {
+        if (myself == null) {
+            myself = new AvTrasformationView();
+
+            try {
+                URL fxmlUrl = AvTrasformationView.class.getResource("/fxml/AvTransformation.fxml");
+                if (fxmlUrl != null) {
+                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
+                    fxmlLoader.setController(myself);
+                    fxmlLoader.load();
+                }
+
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        return myself;
+    }
+
     @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
+    public void initialize(EventHandler eventHandler, AbstractModel model) {
         transformations_ListView.setSelectionModel(new EmptySelectionModel<>());
+        avTrasformationEventHandler = (AvTrasformationEventHandler) eventHandler;
 
         for (String transformation : avTrasformationModel.getTransformationsItems()) {
             HBox hbox = createTransformationHBox(transformation);
             hbox.getStyleClass().add("with-divider"); // visualizza il divisore
             transformations_ListView.getItems().add(hbox);
         }
-
     }
 
     private HBox createTransformationHBox(String transformation) {
@@ -43,7 +64,7 @@ public class AvTrasformationView implements Initializable {
         Button addButton = new Button("+");
         addButton.getStyleClass().add("plus-button");
 
-        addButton.setOnAction(event -> pipelineController.addPipelineLine(transformation));
+        addButton.setOnAction(event -> this.avTrasformationEventHandler.addTrasformation(transformation));
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -52,5 +73,10 @@ public class AvTrasformationView implements Initializable {
 
         hbox.setStyle("-fx-alignment: CENTER_LEFT;"); // Allinea la label a sinistra
         return hbox;
+    }
+
+    @Override
+    public Node getNode() {
+        return this.vbox;
     }
 }

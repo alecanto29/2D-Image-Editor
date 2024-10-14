@@ -1,17 +1,17 @@
 package ch.supsi.os.frontend.model;
 
-public class AvTrasformationModel {
+public class AvTrasformationModel extends AbstractModel {
     private String[] transformationsItems = {"Flip-Flop", "Rotate", "Negative"};
-    private static AvTrasformationModel instance;
+    private static AvTrasformationModel myself;
 
     private AvTrasformationModel() {
     }
 
     public static AvTrasformationModel getInstance() {
-        if (instance == null) {
-            instance = new AvTrasformationModel();
+        if (myself == null) {
+            myself = new AvTrasformationModel();
         }
-        return instance;
+        return myself;
     }
 
     public String[] getTransformationsItems() {

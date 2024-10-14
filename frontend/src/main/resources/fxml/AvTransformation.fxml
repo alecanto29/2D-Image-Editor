@@ -7,8 +7,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/23"
       xmlns:fx="http://javafx.com/fxml/1"
-      spacing="10.0"
-      fx:controller="ch.supsi.os.frontend.view.AvTrasformationView">
+      spacing="10.0">
     <children>
         <ListView fx:id="transformations_ListView" prefHeight="250.0"/>
     </children>

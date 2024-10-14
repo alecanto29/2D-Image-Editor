@@ -1,11 +1,52 @@
 package ch.supsi.os.frontend.view;
 
+import ch.supsi.os.frontend.model.AbstractModel;
+import ch.supsi.os.frontend.supportedClasses.EmptySelectionModel;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.ListView;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
-public class LogView {
+import java.io.IOException;
+import java.net.URL;
+
+public class LogView implements UncontrolledFxView {
 
     @FXML
-    private ListView<HBox> log;
+    private ListView<String> log;
+    @FXML
+    private VBox vbox;
+
+    private static LogView myself;
+
+    public static LogView getInstance() {
+        if (myself == null) {
+            myself = new LogView();
+
+            try {
+                URL fxmlUrl = LogView.class.getResource("/fxml/Log.fxml");
+                if (fxmlUrl != null) {
+                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
+                    fxmlLoader.setController(myself);
+                    fxmlLoader.load();
+                }
+
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        return myself;
+    }
+
+    @Override
+    public void initialize(AbstractModel model) {
+        log.setSelectionModel(new EmptySelectionModel<>());
+    }
+
+    @Override
+    public Node getNode() {
+        return this.vbox;
+    }
 }

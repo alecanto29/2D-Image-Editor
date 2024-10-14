@@ -1,8 +1,9 @@
 package ch.supsi.os.frontend.controller;
 
+import ch.supsi.os.frontend.model.AvTrasformationEventHandler;
 import ch.supsi.os.frontend.model.AvTrasformationModel;
 
-public class AvTrasformationController{
+public class AvTrasformationController implements AvTrasformationEventHandler {
 
     private final AvTrasformationModel avTrasformationModel;
     private static AvTrasformationController instance;
@@ -18,4 +19,8 @@ public class AvTrasformationController{
         this.avTrasformationModel = AvTrasformationModel.getInstance();
     }
 
+    @Override
+    public void addTrasformation(String trasformation) {
+
+    }
 }

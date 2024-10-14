@@ -1,6 +1,6 @@
 package ch.supsi.os.frontend.model;
 
-public class PixelModel {
+public class PixelModel extends AbstractModel{
     private int red;
     private int green;
     private int blue;

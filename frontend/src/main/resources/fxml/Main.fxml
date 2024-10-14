@@ -5,50 +5,26 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="650.0" prefWidth="1000.0"
-      stylesheets="@/themes/moonlight.css"
-      xmlns="http://javafx.com/javafx/23"
-      xmlns:fx="http://javafx.com/fxml/1">
+<?import javafx.scene.layout.BorderPane?>
+<BorderPane prefHeight="650.0" prefWidth="1000.0"
+            stylesheets="@/themes/moonlight.css"
+            xmlns="http://javafx.com/javafx/23"
+            xmlns:fx="http://javafx.com/fxml/1">
 
-    <children>
-        <!-- Inclusione della MenuBar -->
-        <fx:include source="MenuBar.fxml" />
+            <!-- Prima sezione del SplitPane: Trasformazioni e Log -->
+            <AnchorPane fx:id="firstSection" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+                <children>
 
-        <!-- Modifica SplitPane per occupare tutto lo spazio disponibile -->
-        <SplitPane dividerPositions="0.25, 0.75" styleClass="split-pane" VBox.vgrow="ALWAYS">
-            <items>
+                    <Label fx:id="trasformationsLabel" text="Available transformations"
+                           AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="15.0">
+                        <font><Font name="Montserrat SemiBold" size="14.0" /></font>
+                    </Label>
 
-                <!-- Prima sezione del SplitPane: Trasformazioni e Log -->
-                <AnchorPane fx:id="firstSection" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
-                    <children>
+                    <Label fx:id="logLabel" text="Log"
+                           AnchorPane.leftAnchor="20.0" AnchorPane.bottomAnchor="150.0">
+                        <font><Font name="Montserrat SemiBold" size="14.0" /></font>
+                    </Label>
+                </children>
+            </AnchorPane>
 
-                        <Label fx:id="trasformationsLabel" text="Available transformations"
-                               AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="15.0">
-                            <font><Font name="Montserrat SemiBold" size="14.0" /></font>
-                        </Label>
-
-                        <fx:include source="AvTrasformation.fxml"
-                                    AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
-                                    AnchorPane.topAnchor="50.0" AnchorPane.bottomAnchor="150.0"/>
-
-                        <Label fx:id="logLabel" text="Log"
-                               AnchorPane.leftAnchor="20.0" AnchorPane.bottomAnchor="150.0">
-                            <font><Font name="Montserrat SemiBold" size="14.0" /></font>
-                        </Label>
-
-                        <fx:include source="Log.fxml"
-                                    AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
-                                    AnchorPane.bottomAnchor="0.0" />
-                    </children>
-                </AnchorPane>
-
-                <!-- Seconda sezione del SplitPane: Image Viewer -->
-                <fx:include source="ImageViewer.fxml" fx:id="secondSection"/>
-
-                <!-- Terza sezione del SplitPane: Pipeline -->
-                <fx:include source="Pipeline.fxml" fx:id="thirdSection"/>
-            </items>
-        </SplitPane>
-
-    </children>
-</VBox>
+</BorderPane>

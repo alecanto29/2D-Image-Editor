@@ -1,6 +1,6 @@
 package ch.supsi.os.frontend.model;
 
-public class TrasformationModel {
+public class TrasformationModel extends AbstractModel{
 
     public static PixelModel[][] rotate90(PixelModel[][] imageMatrix) {
         int height = imageMatrix.length;

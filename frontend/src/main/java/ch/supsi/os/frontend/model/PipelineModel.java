@@ -3,17 +3,17 @@ package ch.supsi.os.frontend.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PipelineModel {
+public class PipelineModel extends AbstractModel{
     private List<String> transformations = new ArrayList<>();
-    private static PipelineModel instance;
+    private static PipelineModel myself;
 
     private PipelineModel() {}
 
     public static PipelineModel getInstance() {
-        if (instance == null) {
-            instance = new PipelineModel();
+        if (myself == null) {
+            myself = new PipelineModel();
         }
-        return instance;
+        return myself;
     }
 
     public void addTransformation(String transformation) {

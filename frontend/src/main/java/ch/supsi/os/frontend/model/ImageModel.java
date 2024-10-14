@@ -4,11 +4,22 @@ import java.awt.image.BufferedImage;
 import java.io.*;
 import java.util.Scanner;
 
-public class ImageModel {
+public class ImageModel extends AbstractModel{
 
     private PixelModel [][] pixelMatrix;
 
     private String imagePath;
+
+    private static ImageModel myself;
+
+    public static ImageModel getInstance() {
+        if (myself == null) {
+            myself = new ImageModel();
+        }
+        return myself;
+    }
+
+    public ImageModel() {super(); }
 
     public ImageModel(PixelModel[][] pixelMatrix, String imagePath) {
         this.pixelMatrix = pixelMatrix;

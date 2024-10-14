@@ -1,6 +1,7 @@
 package ch.supsi.os.frontend.controller;
 
 import ch.supsi.os.frontend.model.AvTrasformationModel;
+import ch.supsi.os.frontend.model.PipelineEventHandler;
 import ch.supsi.os.frontend.model.PipelineModel;
 import ch.supsi.os.frontend.view.PipelineView;
 import javafx.fxml.FXML;
@@ -12,7 +13,7 @@ import javafx.scene.control.Label;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class PipelineController{
+public class PipelineController implements PipelineEventHandler {
 
     private final PipelineModel pipelineModel;
     private PipelineView pipelineView;
@@ -54,4 +55,13 @@ public class PipelineController{
         }
     }
 
+    @Override
+    public void undo() {
+
+    }
+
+    @Override
+    public void run() {
+
+    }
 }
