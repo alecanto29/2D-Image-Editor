@@ -70,6 +70,9 @@ public class MainFX extends Application {
 
         Scene scene = new Scene(root);
 
+        //scene.getStylesheets().add(getClass().getResource("/themes/moonlight.css").toExternalForm());
+
+
         stage.setTitle(APP_TITLE);
         stage.setResizable(false);
         stage.setScene(scene);

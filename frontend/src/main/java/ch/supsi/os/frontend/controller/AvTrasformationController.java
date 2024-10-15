@@ -6,13 +6,14 @@ import ch.supsi.os.frontend.model.AvTrasformationModel;
 public class AvTrasformationController implements AvTrasformationEventHandler {
 
     private final AvTrasformationModel avTrasformationModel;
-    private static AvTrasformationController instance;
+    private static AvTrasformationController myself;
+    private final PipelineController pipelineController = PipelineController.getInstance();
 
     public static AvTrasformationController getInstance() {
-        if (instance == null) {
-            instance = new AvTrasformationController();
+        if (myself == null) {
+            myself = new AvTrasformationController();
         }
-        return instance;
+        return myself;
     }
 
     public AvTrasformationController() {
@@ -20,7 +21,7 @@ public class AvTrasformationController implements AvTrasformationEventHandler {
     }
 
     @Override
-    public void addTrasformation(String trasformation) {
-
+    public void addTrasformation(String transformation) {
+        pipelineController.addPipelineLine(transformation);
     }
 }

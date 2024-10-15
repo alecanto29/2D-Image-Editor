@@ -17,7 +17,7 @@
 }
 
 /* Stile generale del pulsante "Undo" */
-#undoButton {
+#cancelButton {
     -fx-background-color: #FFFFFF;
     -fx-background-radius: 20;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.20), 10, 0, 0, 3);

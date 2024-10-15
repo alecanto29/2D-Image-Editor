@@ -1,17 +1,8 @@
 package ch.supsi.os.frontend.controller;
 
-import ch.supsi.os.frontend.model.AvTrasformationModel;
 import ch.supsi.os.frontend.model.PipelineEventHandler;
 import ch.supsi.os.frontend.model.PipelineModel;
 import ch.supsi.os.frontend.view.PipelineView;
-import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
-import javafx.scene.control.ListView;
-import javafx.scene.layout.HBox;
-import javafx.scene.control.Label;
-
-import java.net.URL;
-import java.util.ResourceBundle;
 
 public class PipelineController implements PipelineEventHandler {
 
@@ -28,6 +19,7 @@ public class PipelineController implements PipelineEventHandler {
 
     public PipelineController() {
         this.pipelineModel = PipelineModel.getInstance();
+        this.pipelineView = PipelineView.getInstance();
     }
 
     public void setPipelineView(PipelineView pipelineView) {
@@ -38,13 +30,7 @@ public class PipelineController implements PipelineEventHandler {
         // Logica di esecuzione della pipeline
     }
 
-    public void handleUndo() {
-        // Verifica se ci sono elementi nella pipeline_ListView
-        if (!pipelineModel.getTransformations().isEmpty()) {
-            pipelineModel.getTransformations().remove(pipelineModel.getTransformations().size() -1);
-            pipelineView.removeLastItem();
-        }
-    }
+
 
     public void addPipelineLine(String transformation) {
         pipelineModel.addTransformation(transformation);
@@ -56,8 +42,9 @@ public class PipelineController implements PipelineEventHandler {
     }
 
     @Override
-    public void undo() {
-
+    public void cancelPipeline() {
+        pipelineModel.clearPipeline();
+        pipelineView.clearListTransformationView();
     }
 
     @Override

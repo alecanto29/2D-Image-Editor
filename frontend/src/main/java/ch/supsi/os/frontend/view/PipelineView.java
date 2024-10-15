@@ -12,7 +12,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 
 import java.io.IOException;
@@ -23,7 +22,7 @@ public class PipelineView implements ControlledFxView {
     @FXML
     private ListView<HBox> pipeline_ListView;
     @FXML
-    private Button undoButton;
+    private Button cancelButton;
     @FXML
     private Button runButton;
     @FXML
@@ -72,12 +71,12 @@ public class PipelineView implements ControlledFxView {
         }
     }
 
-    public void removeLastItem(){
-        pipeline_ListView.getItems().remove(pipeline_ListView.getItems().size() - 1);
+    public void clearListTransformationView(){
+        pipeline_ListView.getItems().clear();
     }
 
     private void createBehaviour() {
-        this.undoButton.setOnAction(event -> this.pipelineEventHandler.undo());
+        this.cancelButton.setOnAction(event -> this.pipelineEventHandler.cancelPipeline());
         this.runButton.setOnAction(event -> this.pipelineEventHandler.run());
     }
 
