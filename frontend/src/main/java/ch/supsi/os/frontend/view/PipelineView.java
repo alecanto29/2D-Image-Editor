@@ -62,19 +62,6 @@ public class PipelineView implements ControlledFxView {
         this.pipelineEventHandler = (PipelineEventHandler) eventHandler;
     }
 
-    public void updatePipeline(){
-        pipeline_ListView.getItems().clear();
-        for (String transformation : pipelineModel.getTransformations()) {
-            HBox hbox = new HBox(new Label(transformation));
-            hbox.getStyleClass().add("with-divider");
-            pipeline_ListView.getItems().add(hbox);
-        }
-    }
-
-    public void clearListTransformationView(){
-        pipeline_ListView.getItems().clear();
-    }
-
     private void createBehaviour() {
         this.cancelButton.setOnAction(event -> this.pipelineEventHandler.cancelPipeline());
         this.runButton.setOnAction(event -> this.pipelineEventHandler.run());
@@ -83,5 +70,15 @@ public class PipelineView implements ControlledFxView {
     @Override
     public Node getNode() {
         return this.anchorPane;
+    }
+
+    @Override
+    public void update() {
+        pipeline_ListView.getItems().clear();
+        for (String transformation : pipelineModel.getTransformations()) {
+            HBox hbox = new HBox(new Label(transformation));
+            hbox.getStyleClass().add("with-divider");
+            pipeline_ListView.getItems().add(hbox);
+        }
     }
 }

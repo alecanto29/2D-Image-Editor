@@ -49,4 +49,9 @@ public class LogView implements UncontrolledFxView {
     public Node getNode() {
         return this.vbox;
     }
+
+    @Override
+    public void update() {
+
+    }
 }

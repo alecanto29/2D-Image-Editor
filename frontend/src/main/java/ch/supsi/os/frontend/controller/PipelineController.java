@@ -35,7 +35,7 @@ public class PipelineController implements PipelineEventHandler {
     public void addPipelineLine(String transformation) {
         pipelineModel.addTransformation(transformation);
         if (pipelineView != null) {
-            pipelineView.updatePipeline();
+            pipelineView.update();
         } else {
             System.err.println("pipelineView è null");
         }
@@ -44,7 +44,7 @@ public class PipelineController implements PipelineEventHandler {
     @Override
     public void cancelPipeline() {
         pipelineModel.clearPipeline();
-        pipelineView.clearListTransformationView();
+        pipelineView.update();
     }
 
     @Override

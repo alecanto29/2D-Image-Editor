@@ -50,12 +50,7 @@ public class AvTrasformationView implements ControlledFxView {
     public void initialize(EventHandler eventHandler, AbstractModel model) {
         transformations_ListView.setSelectionModel(new EmptySelectionModel<>());
         avTrasformationEventHandler = (AvTrasformationEventHandler) eventHandler;
-
-        for (String transformation : avTrasformationModel.getTransformationsItems()) {
-            HBox hbox = createTransformationHBox(transformation);
-            hbox.getStyleClass().add("with-divider"); // visualizza il divisore
-            transformations_ListView.getItems().add(hbox);
-        }
+        update();
     }
 
     private HBox createTransformationHBox(String transformation) {
@@ -78,5 +73,14 @@ public class AvTrasformationView implements ControlledFxView {
     @Override
     public Node getNode() {
         return this.vbox;
+    }
+
+    @Override
+    public void update() {
+        for (String transformation : avTrasformationModel.getTransformationsItems()) {
+            HBox hbox = createTransformationHBox(transformation);
+            hbox.getStyleClass().add("with-divider"); // visualizza il divisore
+            transformations_ListView.getItems().add(hbox);
+        }
     }
 }

@@ -52,4 +52,9 @@ public class ImageViewerView implements UncontrolledFxView {
     public Node getNode() {
         return this.stackPane;
     }
+
+    @Override
+    public void update() {
+
+    }
 }
