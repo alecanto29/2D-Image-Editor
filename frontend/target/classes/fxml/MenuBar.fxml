@@ -4,28 +4,20 @@
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.SeparatorMenuItem?>
 
-<MenuBar xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
-    <menus>
-        <Menu id="file" mnemonicParsing="false" text="File">
-            <items>
-                <MenuItem id="nuovo" mnemonicParsing="false" text="Nuovo" />
-                <MenuItem mnemonicParsing="false" text="Open…" />
-                <SeparatorMenuItem mnemonicParsing="false" />
-                <MenuItem mnemonicParsing="false" text="Save" />
-                <MenuItem mnemonicParsing="false" text="Save As…" />
-                <SeparatorMenuItem mnemonicParsing="false" />
-                <MenuItem mnemonicParsing="false" text="Quit" />
-            </items>
-        </Menu>
-        <Menu mnemonicParsing="false" text="Preferenze">
-            <items>
-                <MenuItem mnemonicParsing="false" text="Gestisci preferenze" />
-            </items>
-        </Menu>
-        <Menu mnemonicParsing="false" text="Informazioni">
-            <items>
-                <MenuItem mnemonicParsing="false" text="info OurApp" />
-            </items>
-        </Menu>
-    </menus>
+<MenuBar fx:id="menuBar" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+    <Menu fx:id="fileMenu" mnemonicParsing="false" text="File">
+        <MenuItem fx:id="openMenuItem" mnemonicParsing="false" disable="false" text="Open..."/>
+        <SeparatorMenuItem fx:id="sep1" mnemonicParsing="false"/>
+        <MenuItem fx:id="saveMenuItem" mnemonicParsing="false" disable="true" text="Save"/>
+        <MenuItem fx:id="saveAsMenuItem" mnemonicParsing="false" disable="false" text="Save as..."/>
+        <SeparatorMenuItem fx:id="sep2" mnemonicParsing="false"/>
+        <MenuItem fx:id="quitMenuItem" mnemonicParsing="false" disable="false" text="Quit"/>
+    </Menu>
+    <Menu fx:id="editMenu" mnemonicParsing="false" text="Edit">
+        <MenuItem fx:id="preferencesMenuItem" mnemonicParsing="false" disable="false" text="Preferences..."/>
+    </Menu>
+    <Menu fx:id="helpMenu" mnemonicParsing="false" text="Help">
+        <MenuItem fx:id="aboutMenuItem" mnemonicParsing="false" disable="false" text="About"/>
+        <MenuItem fx:id="helpMenuItem" mnemonicParsing="false" disable="false" text="Help"/>
+    </Menu>
 </MenuBar>
