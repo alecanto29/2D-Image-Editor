@@ -1,16 +1,23 @@
 package ch.supsi.os.frontend.controller;
 
 import ch.supsi.os.frontend.model.ImageModel;
+import ch.supsi.os.frontend.model.ImageModelInterace;
 import ch.supsi.os.frontend.model.MenuBarEventHandler;
-import ch.supsi.os.frontend.view.DataView;
-import ch.supsi.os.frontend.view.ImageViewerView;
+import ch.supsi.os.frontend.view.*;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
+import java.io.File;
 import java.util.List;
 
 public class AppController implements MenuBarEventHandler {
     private static AppController myself;
-    private List<DataView> views;
-    private ImageModel imageModel;
+
+    private ImageModelInterace imageModel = ImageModel.getInstance();
+    private UncontrolledFxView imageView;
+    private ControlledFxView menuBarView;
+
+    //private List<DataView> views;
 
     public static AppController getInstance() {
         if (myself == null) {
@@ -19,25 +26,30 @@ public class AppController implements MenuBarEventHandler {
         return myself;
     }
 
-    public void initialize(List<DataView> views) {
-        this.views = views;
-        imageModel = ImageModel.getInstance();
+    public void initialize() {
+        this.imageView = ImageViewerView.getInstance();
+        this.menuBarView = MenuBarView.getInstance();
     }
     @Override
     public void open() {
+        FileChooser fileChooser = new FileChooser();
 
-        try {
-            imageModel.loadPNM("C:\\Users\\matti\\OneDrive - SUPSI\\SUPSI\\CORSI\\terzo anno\\ingegneria del software II\\project\\os\\frontend\\src\\main\\resources\\sample_640×426.ppm");
-        }catch(Exception e){
-            e.printStackTrace();
+        // Imposta filtri opzionali per i file
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Immagini", "*.png", "*.jpg", "*.jpeg", "*.ppm"));
+
+        // Ottieni lo Stage dal MenuBarView
+        Stage stage = (Stage) menuBarView.getNode().getScene().getWindow();
+
+        // Mostra la finestra di dialogo per selezionare un file
+        File selectedFile = fileChooser.showOpenDialog(stage);
+
+        if (selectedFile != null) {
+            String filePath = selectedFile.getAbsolutePath();
+            imageModel.loadPNM(filePath);
+            imageView.update();
+        } else {
+            System.out.println("Nessun file selezionato.");
         }
-
-        // Aggiorna solo la vista specifica passando dalla lista
-        this.views.forEach(view -> {
-            if (view instanceof ImageViewerView) {
-                view.update();  // Aggiorna solo ImageViewerView
-            }
-        });
     }
 
     @Override
@@ -64,4 +76,6 @@ public class AppController implements MenuBarEventHandler {
     public void about() {
 
     }
+
+
 }
