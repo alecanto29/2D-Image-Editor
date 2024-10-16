@@ -62,17 +62,23 @@ public class ImageViewerView implements UncontrolledFxView {
         WritableImage writableImage = new WritableImage(width, height);
         PixelWriter pixelWriter = writableImage.getPixelWriter();
 
-        int r, g, b;
         // Scrive i pixel della matrice nell'immagine
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
+                int argb;
 
-                //per ogni pixel sovrascriviamo i valori rgb nelle variabili del metodo locale.
-                r = imageModel.getPixelMatrix()[y][x].getR();
-                g = imageModel.getPixelMatrix()[y][x].getG();
-                b = imageModel.getPixelMatrix()[y][x].getB();
+                if (imageModel.getPixelMatrix()[y][x].isGrayscale()) {
+                    // Se è un'immagine in scala di grigi, usa il valore di grayscale per R, G, e B
+                    int grayscale = imageModel.getPixelMatrix()[y][x].getGrayscale();
+                    argb = (0xFF << 24) | (grayscale << 16) | (grayscale << 8) | grayscale;
+                } else {
+                    // Se è a colori, usa i valori RGB
+                    int r = imageModel.getPixelMatrix()[y][x].getR();
+                    int g = imageModel.getPixelMatrix()[y][x].getG();
+                    int b = imageModel.getPixelMatrix()[y][x].getB();
+                    argb = (0xFF << 24) | (r << 16) | (g << 8) | b;
+                }
 
-                int argb = (0xFF << 24) | (r << 16) | (g << 8) | b; // Ignoriamo il valore w
                 pixelWriter.setArgb(x, y, argb);
             }
         }
@@ -80,4 +86,5 @@ public class ImageViewerView implements UncontrolledFxView {
         // Visualizza l'immagine in una ImageView
         display.setImage(writableImage);
     }
+
 }

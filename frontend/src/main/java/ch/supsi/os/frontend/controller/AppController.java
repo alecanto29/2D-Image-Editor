@@ -35,7 +35,7 @@ public class AppController implements MenuBarEventHandler {
         FileChooser fileChooser = new FileChooser();
 
         // Imposta filtri opzionali per i file
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Immagini", "*.png", "*.jpg", "*.jpeg", "*.ppm"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Immagini", "*.pbm", "*.pgm", "*.ppm"));
 
         // Ottieni lo Stage dal MenuBarView
         Stage stage = (Stage) menuBarView.getNode().getScene().getWindow();
