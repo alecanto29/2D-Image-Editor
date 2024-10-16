@@ -57,7 +57,7 @@ public class MainFX extends Application {
         this.imageViewerView.initialize(this.imageModel);
         this.logView.initialize(this.logModel);
         this.menuBarView.initialize(menuBarEventHandler, appModel);
-        AppController.getInstance().initialize(List.of(this.pipelineView, this.avTransformationView, this.imageViewerView, this.logView, this.menuBarView));
+        AppController.getInstance().initialize();
     }
 
 
