@@ -64,9 +64,9 @@ public class ImageModel extends AbstractModel{
             pixelMatrix = new PixelModel[height][width];
 
             return switch (magicNumber) {
-               // case "P1" -> readPBM(scanner, width, height);
-               // case "P2" -> readPGM(scanner, width, height, maxVal);
-               // case "P3" -> readPPM(scanner, width, height);
+                case "P1" -> pixelMatrix = readPBM(scanner, width, height);
+                case "P2" -> pixelMatrix = readPGM(scanner, width, height, maxVal);
+                case "P3" -> pixelMatrix = readPPM(scanner, width, height);
                 case "P4" -> pixelMatrix = parsePBMBinary(imagePath);
                 case "P5" -> pixelMatrix = parsePGMBinary(imagePath);
                 case "P6" -> pixelMatrix = parsePPMBinary(imagePath);
