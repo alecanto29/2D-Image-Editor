@@ -9,5 +9,5 @@ public interface ImageModelInterace {
 
     void loadPNM(String imagePath);
     void reconstructAndSaveImage(PixelModel[][] pixelMatrix, String outputFilePath, String format) throws IOException;
-
+    public void setPixelMatrix(PixelModel[][] pixelMatrix);
 }

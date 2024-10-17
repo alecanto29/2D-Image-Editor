@@ -26,6 +26,10 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
         this.imagePath = imagePath;
     }
 
+    public void setPixelMatrix(PixelModel[][] pixelMatrix) {
+        this.pixelMatrix = pixelMatrix;
+    }
+
     public PixelModel[][] getPixelMatrix() {
         return pixelMatrix;
     }

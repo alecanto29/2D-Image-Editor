@@ -13,8 +13,8 @@ public class PipelineController implements PipelineEventHandler {
     private final PipelineModel pipelineModel;
     private ControlledFxView pipelineView;
     private static PipelineController instance;
-    private ImageModelInterace imageModel;
-    private UncontrolledFxView imageView;
+    private final ImageModelInterace imageModel;
+    private final UncontrolledFxView imageView;
 
     public static PipelineController getInstance() {
         if (instance == null) {
@@ -52,7 +52,11 @@ public class PipelineController implements PipelineEventHandler {
     @Override
     public void run(){
         PixelModel[][] imageMatrix = imageModel.getPixelMatrix();
-        pipelineModel.runPipeline(imageMatrix);
+
+        imageMatrix = pipelineModel.runPipeline(imageMatrix);
+
+        imageModel.setPixelMatrix(imageMatrix);
+
         imageView.update();
     }
 }

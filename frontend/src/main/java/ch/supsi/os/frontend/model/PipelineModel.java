@@ -31,10 +31,11 @@ public class PipelineModel extends AbstractModel{
         transformations.clear();
     }
 
-    public void runPipeline(PixelModel[][] imageMatrix) {
+    public PixelModel[][] runPipeline(PixelModel[][] imageMatrix) {
         for (AbstractTransformation transformation : transformations) {
             imageMatrix = transformation.apply(imageMatrix);
             System.out.println(transformation.name);
         }
+        return imageMatrix;
     }
 }
