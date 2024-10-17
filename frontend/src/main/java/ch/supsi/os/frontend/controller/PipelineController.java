@@ -1,16 +1,20 @@
 package ch.supsi.os.frontend.controller;
 
 import ch.supsi.os.frontend.model.*;
+import ch.supsi.os.frontend.view.ControlledFxView;
+import ch.supsi.os.frontend.view.ImageViewerView;
 import ch.supsi.os.frontend.view.PipelineView;
+import ch.supsi.os.frontend.view.UncontrolledFxView;
 
 import java.io.IOException;
 
 public class PipelineController implements PipelineEventHandler {
 
     private final PipelineModel pipelineModel;
-    private PipelineView pipelineView;
+    private ControlledFxView pipelineView;
     private static PipelineController instance;
-    private ImageModel imageModel;
+    private ImageModelInterace imageModel;
+    private UncontrolledFxView imageView;
 
     public static PipelineController getInstance() {
         if (instance == null) {
@@ -23,6 +27,7 @@ public class PipelineController implements PipelineEventHandler {
         this.pipelineModel = PipelineModel.getInstance();
         this.pipelineView = PipelineView.getInstance();
         this.imageModel = ImageModel.getInstance();
+        this.imageView = ImageViewerView.getInstance();
     }
 
     public void setPipelineView(PipelineView pipelineView) {
@@ -48,6 +53,6 @@ public class PipelineController implements PipelineEventHandler {
     public void run(){
         PixelModel[][] imageMatrix = imageModel.getPixelMatrix();
         pipelineModel.runPipeline(imageMatrix);
-
+        imageView.update();
     }
 }

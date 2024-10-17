@@ -34,6 +34,7 @@ public class PipelineModel extends AbstractModel{
     public void runPipeline(PixelModel[][] imageMatrix) {
         for (AbstractTransformation transformation : transformations) {
             imageMatrix = transformation.apply(imageMatrix);
+            System.out.println(transformation.name);
         }
     }
 }
