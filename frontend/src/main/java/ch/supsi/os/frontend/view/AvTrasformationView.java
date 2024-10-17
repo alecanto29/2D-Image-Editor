@@ -13,6 +13,7 @@ import javafx.scene.layout.*;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 
 public class AvTrasformationView implements ControlledFxView {
 
@@ -53,9 +54,9 @@ public class AvTrasformationView implements ControlledFxView {
         update();
     }
 
-    private HBox createTransformationHBox(String transformation) {
+    private HBox createTransformationHBox(AbstractTransformation transformation) {
         HBox hbox = new HBox();
-        Label label = new Label(transformation);
+        Label label = new Label(transformation.getName());
         Button addButton = new Button("+");
         addButton.getStyleClass().add("plus-button");
 
@@ -77,9 +78,11 @@ public class AvTrasformationView implements ControlledFxView {
 
     @Override
     public void update() {
-        for (String transformation : avTrasformationModel.getTransformationsItems()) {
+        transformations_ListView.getItems().clear();
+        List<AbstractTransformation> transformations = avTrasformationModel.getTransformationsItems();
+        for (AbstractTransformation transformation : transformations) {
             HBox hbox = createTransformationHBox(transformation);
-            hbox.getStyleClass().add("with-divider"); // visualizza il divisore
+            hbox.getStyleClass().add("with-divider"); // Visualizza il divisore
             transformations_ListView.getItems().add(hbox);
         }
     }

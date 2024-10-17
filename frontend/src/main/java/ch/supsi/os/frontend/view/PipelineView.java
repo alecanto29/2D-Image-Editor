@@ -2,6 +2,7 @@ package ch.supsi.os.frontend.view;
 
 import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.model.AbstractModel;
+import ch.supsi.os.frontend.model.AbstractTransformation;
 import ch.supsi.os.frontend.model.PipelineEventHandler;
 import ch.supsi.os.frontend.model.PipelineModel;
 import ch.supsi.os.frontend.supportedClasses.EmptySelectionModel;
@@ -64,7 +65,7 @@ public class PipelineView implements ControlledFxView {
 
     private void createBehaviour() {
         this.cancelButton.setOnAction(event -> this.pipelineEventHandler.cancelPipeline());
-        this.runButton.setOnAction(event -> this.pipelineEventHandler.run());
+        this.runButton.setOnAction(event ->  this.pipelineEventHandler.run());
     }
 
     @Override
@@ -75,8 +76,8 @@ public class PipelineView implements ControlledFxView {
     @Override
     public void update() {
         pipeline_ListView.getItems().clear();
-        for (String transformation : pipelineModel.getTransformations()) {
-            HBox hbox = new HBox(new Label(transformation));
+        for (AbstractTransformation transformation : pipelineModel.getTransformations()) {
+            HBox hbox = new HBox(new Label(transformation.getName())); // Usa getName per visualizzare il nome
             hbox.getStyleClass().add("with-divider");
             pipeline_ListView.getItems().add(hbox);
         }

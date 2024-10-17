@@ -4,7 +4,7 @@ import java.awt.image.BufferedImage;
 import java.io.*;
 import java.util.Scanner;
 
-public class ImageModel extends AbstractModel implements ImageModelInterace {
+public class ImageModel extends AbstractModel{
 
     private PixelModel [][] pixelMatrix;
 
@@ -35,7 +35,7 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
     }
 
     //metodo per estrarre i pixel da un'immagine
-    public void loadPNM(String imagePath) {
+    public PixelModel[][] loadPNM(String imagePath) throws IOException {
         File file = new File(imagePath);
 
         try (InputStream inputStream = new FileInputStream(file)) {
@@ -63,7 +63,7 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
 
             pixelMatrix = new PixelModel[height][width];
 
-            switch (magicNumber) {
+            return switch (magicNumber) {
                 case "P1" -> readPBM(scanner, width, height);
                 case "P2" -> readPGM(scanner, width, height, maxVal);
                 case "P3" -> readPPM(scanner, width, height);
@@ -73,13 +73,11 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
 
                 default -> throw new IOException("Formato PNM non supportato");
             };
-        }catch (IOException e){
-            e.printStackTrace();
         }
     }
 
     //metodo per costruire un'immagine dalla sua matrice di pixel e salvarla nel formato di upload
-    public void reconstructAndSaveImage(PixelModel[][] pixelMatrix, String outputFilePath, String format) throws IOException {
+    public static void reconstructAndSaveImage(PixelModel[][] pixelMatrix, String outputFilePath, String format) throws IOException {
         int height = pixelMatrix.length;
         int width = pixelMatrix[0].length;
 
@@ -168,7 +166,7 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
     }
 
     // Metodo per leggere PBM (bianco e nero) in ASCII
-    private PixelModel[][] readPBM(Scanner scanner, int width, int height) {
+    public static PixelModel[][] readPBM(Scanner scanner, int width, int height) {
         PixelModel[][] imageMatrix = new PixelModel[height][width];
 
         for (int i = 0; i < height; i++) {
@@ -183,7 +181,7 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
 
 
     //metodo per estrarre i pixel da pbm binario
-    private PixelModel[][] parsePBMBinary(String filePath) throws IOException {
+    public static PixelModel[][] parsePBMBinary(String filePath) throws IOException {
         FileInputStream fis = new FileInputStream(filePath);
         BufferedInputStream pbis = new BufferedInputStream(fis);
 
@@ -218,7 +216,7 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
 
 
     // Metodo per leggere PGM (scala di grigi) in ASCII
-    private PixelModel[][] readPGM(Scanner scanner, int width, int height, int maxVal) {
+    public static PixelModel[][] readPGM(Scanner scanner, int width, int height, int maxVal) {
 
         PixelModel[][] imageMatrix = new PixelModel[height][width];
 
@@ -233,7 +231,7 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
 
 
     //metodo per estarre i pixel da pgm binario
-    private PixelModel[][] parsePGMBinary(String filePath) throws IOException {
+    public static PixelModel[][] parsePGMBinary(String filePath) throws IOException {
         FileInputStream fis = new FileInputStream(filePath);
         BufferedInputStream pbis = new BufferedInputStream(fis);
 
@@ -266,7 +264,7 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
     }
 
     // Metodo per leggere PPM (a colori) in ASCII
-    private PixelModel[][] readPPM(Scanner scanner, int width, int height) {
+    public static PixelModel[][] readPPM(Scanner scanner, int width, int height) {
         PixelModel[][] imageMatrix = new PixelModel[height][width];
 
         for (int i = 0; i < height; i++) {
@@ -282,7 +280,7 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
 
 
     // Funzione per leggere un'immagine PPM binaria (P6)
-    private PixelModel[][] parsePPMBinary(String filePath) throws IOException {
+    public static PixelModel[][] parsePPMBinary(String filePath) throws IOException {
         FileInputStream fis = new FileInputStream(filePath); //crea un oggetto per leggere byte (i dati) da un file in modo sequenziale.
         BufferedInputStream bis = new BufferedInputStream(fis); //buffer per migliorare l'efficienza della lettura dei byte. Legge dati in blocchi (buffer) piuttosto che byte per byte
 
@@ -320,12 +318,12 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
     //METODI DI SUPPORTO
 
     // Funzione di supporto per evitare che i valori dei colori escano dal range [0, 255]
-    private int clamp(int value, int min, int max) {
+    private static int clamp(int value, int min, int max) {
         return Math.max(min, Math.min(max, value));
     }
 
     //funzione per estrarre le dimensioni dell'immagine, ignorare il magic number e il max value del colore
-    private String[] readHeaderInfo(BufferedInputStream bis, boolean hasMaxColorValue) throws IOException {
+    public static String[] readHeaderInfo(BufferedInputStream bis, boolean hasMaxColorValue) throws IOException {
         // Ignora il magic number
         while (bis.read() != '\n');  // Leggi fino a newline
 
@@ -347,7 +345,7 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
         return dimArray;
     }
 
-    public void printMatrix(PixelModel[][] matrix) {
+    public static void printMatrix(PixelModel[][] matrix) {
         for (PixelModel[] row : matrix) {
             for (PixelModel pixel : row) {
                 System.out.print(pixel.toString() + " ");
@@ -357,18 +355,3 @@ public class ImageModel extends AbstractModel implements ImageModelInterace {
     }
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
