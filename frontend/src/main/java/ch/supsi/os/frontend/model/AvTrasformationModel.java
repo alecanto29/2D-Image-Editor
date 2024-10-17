@@ -1,10 +1,14 @@
 package ch.supsi.os.frontend.model;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class AvTrasformationModel extends AbstractModel {
-    private String[] transformationsItems = {"Flip-Flop", "Rotate", "Negative"};
+    private List<AbstractTransformation> transformationsItems;
     private static AvTrasformationModel myself;
 
     private AvTrasformationModel() {
+        transformationsItems = Arrays.asList(new FlipSide(), new FlipUp(), new RotateTransformation(), new NegativeTransformation());
     }
 
     public static AvTrasformationModel getInstance() {
@@ -14,7 +18,7 @@ public class AvTrasformationModel extends AbstractModel {
         return myself;
     }
 
-    public String[] getTransformationsItems() {
+    public List<AbstractTransformation> getTransformationsItems() {
         return transformationsItems;
     }
 }

@@ -1,5 +1,6 @@
 package ch.supsi.os.frontend.controller;
 
+import ch.supsi.os.frontend.model.AbstractTransformation;
 import ch.supsi.os.frontend.model.AvTrasformationEventHandler;
 import ch.supsi.os.frontend.model.AvTrasformationModel;
 
@@ -21,7 +22,7 @@ public class AvTrasformationController implements AvTrasformationEventHandler {
     }
 
     @Override
-    public void addTrasformation(String transformation) {
+    public void addTrasformation(AbstractTransformation transformation) {
         pipelineController.addPipelineLine(transformation);
     }
 }

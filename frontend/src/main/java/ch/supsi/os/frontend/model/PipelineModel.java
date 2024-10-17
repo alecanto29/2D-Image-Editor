@@ -1,10 +1,13 @@
 package ch.supsi.os.frontend.model;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
 public class PipelineModel extends AbstractModel{
-    private List<String> transformations = new ArrayList<>();
+    private List<AbstractTransformation> transformations = new ArrayList<>();
     private static PipelineModel myself;
 
     private PipelineModel() {}
@@ -16,15 +19,21 @@ public class PipelineModel extends AbstractModel{
         return myself;
     }
 
-    public void addTransformation(String transformation) {
+    public void addTransformation(AbstractTransformation transformation) {
         transformations.add(transformation);
     }
 
-    public List<String> getTransformations() {
+    public List<AbstractTransformation> getTransformations() {
         return transformations;
     }
 
     public void clearPipeline() {
         transformations.clear();
+    }
+
+    public void runPipeline(PixelModel[][] imageMatrix) {
+        for (AbstractTransformation transformation : transformations) {
+            imageMatrix = transformation.apply(imageMatrix);
+        }
     }
 }
