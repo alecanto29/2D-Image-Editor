@@ -18,6 +18,5 @@
     </Menu>
     <Menu fx:id="helpMenu" mnemonicParsing="false" text="Help">
         <MenuItem fx:id="aboutMenuItem" mnemonicParsing="false" disable="false" text="About"/>
-        <MenuItem fx:id="helpMenuItem" mnemonicParsing="false" disable="false" text="Help"/>
     </Menu>
 </MenuBar>
