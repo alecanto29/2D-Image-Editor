@@ -1,7 +1,9 @@
 package ch.supsi.os.frontend.view;
 
 import ch.supsi.os.frontend.controller.EventHandler;
-import ch.supsi.os.frontend.model.*;
+import ch.supsi.os.frontend.model.AbstractModel;
+import ch.supsi.os.frontend.model.AvTransformationModelFront;
+import ch.supsi.os.frontend.controller.AvTrasformationEventHandler;
 import ch.supsi.os.frontend.supportedClasses.EmptySelectionModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -22,7 +24,7 @@ public class AvTrasformationView implements ControlledFxView {
     @FXML
     private VBox vbox;
 
-    private final AvTrasformationModel avTrasformationModel = AvTrasformationModel.getInstance();
+    private AvTransformationModelFront avTrasformationModel;
     private AvTrasformationEventHandler avTrasformationEventHandler;
 
     private static AvTrasformationView myself;
@@ -51,12 +53,13 @@ public class AvTrasformationView implements ControlledFxView {
     public void initialize(EventHandler eventHandler, AbstractModel model) {
         transformations_ListView.setSelectionModel(new EmptySelectionModel<>());
         avTrasformationEventHandler = (AvTrasformationEventHandler) eventHandler;
+        avTrasformationModel = (AvTransformationModelFront) model;
         update();
     }
 
-    private HBox createTransformationHBox(AbstractTransformation transformation) {
+    private HBox createTransformationHBox(String transformation) {
         HBox hbox = new HBox();
-        Label label = new Label(transformation.getName());
+        Label label = new Label(transformation);
         Button addButton = new Button("+");
         addButton.getStyleClass().add("plus-button");
 
@@ -79,8 +82,8 @@ public class AvTrasformationView implements ControlledFxView {
     @Override
     public void update() {
         transformations_ListView.getItems().clear();
-        List<AbstractTransformation> transformations = avTrasformationModel.getTransformationsItems();
-        for (AbstractTransformation transformation : transformations) {
+        List<String> transformations = avTrasformationModel.getNames();
+        for (String transformation : transformations) {
             HBox hbox = createTransformationHBox(transformation);
             hbox.getStyleClass().add("with-divider"); // Visualizza il divisore
             transformations_ListView.getItems().add(hbox);

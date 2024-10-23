@@ -1,40 +1,36 @@
 package ch.supsi.os.frontend.controller;
 
+import ch.supsi.backend.domain.ImageModelBack;
+import ch.supsi.backend.domain.ImageModelBackInterface;
+import ch.supsi.backend.domain.PipelineModel;
+import ch.supsi.backend.domain.PixelModel;
+import ch.supsi.backend.service.transformation.AvTransformationInterface;
 import ch.supsi.os.frontend.model.*;
-import ch.supsi.os.frontend.view.ControlledFxView;
-import ch.supsi.os.frontend.view.ImageViewerView;
 import ch.supsi.os.frontend.view.PipelineView;
-import ch.supsi.os.frontend.view.UncontrolledFxView;
-
-import java.io.IOException;
 
 public class PipelineController implements PipelineEventHandler {
-
-    private final PipelineModel pipelineModel;
-    private ControlledFxView pipelineView;
-    private static PipelineController instance;
-    private final ImageModelInterace imageModel;
-    private final UncontrolledFxView imageView;
+    
+    private static PipelineController myself;
+    private final ImageModelFrontInterface imageModel;
+    private final PipelineModelFrontInterface pipelineModel;
+    private final PipelineView pipelineView;
 
     public static PipelineController getInstance() {
-        if (instance == null) {
-            instance = new PipelineController();
+        if (myself == null) {
+            myself = new PipelineController();
         }
-        return instance;
+        return myself;
     }
 
     public PipelineController() {
-        this.pipelineModel = PipelineModel.getInstance();
+        this.pipelineModel = PipelineModelFront.getInstance();
+        this.imageModel = ImageModelFront.getInstance();
         this.pipelineView = PipelineView.getInstance();
-        this.imageModel = ImageModel.getInstance();
-        this.imageView = ImageViewerView.getInstance();
+
     }
 
-    public void setPipelineView(PipelineView pipelineView) {
-        this.pipelineView = pipelineView; // Assegna la view
-    }
 
-    public void addPipelineLine(AbstractTransformation transformation) {
+    public void addPipelineLine(String transformation) {
         pipelineModel.addTransformation(transformation);
         if (pipelineView != null) {
             pipelineView.update();
@@ -50,13 +46,9 @@ public class PipelineController implements PipelineEventHandler {
     }
 
     @Override
-    public void run(){
-        PixelModel[][] imageMatrix = imageModel.getPixelMatrix();
+    public void run() {
+        pipelineModel.runPipeline();
+        pipelineView.update();
 
-        imageMatrix = pipelineModel.runPipeline(imageMatrix);
-
-        imageModel.setPixelMatrix(imageMatrix);
-
-        imageView.update();
     }
 }

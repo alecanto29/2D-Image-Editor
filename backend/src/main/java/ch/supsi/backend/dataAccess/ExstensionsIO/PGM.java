@@ -1,0 +1,68 @@
+package ch.supsi.backend.dataAccess.ExstensionsIO;
+
+import ch.supsi.backend.domain.PixelModel;
+
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Scanner;
+
+public class PGM implements IOinterface{
+    private final static String MAGIC_NUMBER = "P2";
+    private final static String EXTENSION = ".pgm";
+
+    @Override
+    public String getMagicNumber() {
+        return MAGIC_NUMBER;
+    }
+
+    @Override
+    // Metodo per leggere PGM (scala di grigi) in ASCII
+    public PixelModel[][] getMatrix(Scanner scanner, int width, int height) {
+
+        int maxVal = scanner.nextInt(); // Read the max grayscale or color value
+
+        PixelModel[][] imageMatrix = new PixelModel[height][width];
+
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                int gray = (scanner.nextInt() * 255) / maxVal;
+                imageMatrix[i][j] = new PixelModel(gray);
+            }
+        }
+        return imageMatrix;
+
+    }
+
+    @Override
+    public void save(String path, PixelModel[][] matrix){
+        File newFilePGM = new File(path + EXTENSION);
+        int height = matrix.length;
+        int width = matrix[0].length;
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(newFilePGM))) {
+            writer.write("P2\n");  // PGM formato ASCII
+            writer.write(width + " " + height + "\n");
+            writer.write("255\n");  // Massimo valore di grigio
+
+            // Scrivi i valori di grigio per ogni pixel
+            for (int i = 0; i < height; i++) {
+                for (int j = 0; j < width; j++) {
+                    PixelModel pixel = matrix[i][j];
+                    int grayscale = pixel.getGrayscale();  // Converti a scala di grigi
+                    writer.write(clamp(grayscale, 0, 255) + " ");
+                }
+                writer.newLine();  // Aggiungi newline alla fine di ogni riga
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        System.out.println("Immagine PGM salvata: " + path);
+    }
+
+    private int clamp(int value, int min, int max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+}

@@ -1,0 +1,60 @@
+package ch.supsi.backend.domain;
+
+import ch.supsi.backend.service.transformation.*;
+import org.reflections.Reflections;
+import java.lang.reflect.Modifier;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AvTransformationModelBack implements AvTransformationModelBackInterface{
+
+    private List<AvTransformationInterface> transformationsItems;
+    private static AvTransformationModelBack myself;
+
+    // Costruttore privato
+    private AvTransformationModelBack() {
+        transformationsItems = new ArrayList<>();
+        populateTransformations(); // Usa reflection per popolare la lista
+    }
+
+    // Metodo per ottenere l'istanza del singleton
+    public static AvTransformationModelBack getInstance() {
+        if (myself == null) {
+            myself = new AvTransformationModelBack();
+        }
+        return myself;
+    }
+
+    // Metodo per ottenere la lista dei nomi delle trasformazioni
+    public List<String> getTransformationsNames() {
+        List <String> transformationsNames = new ArrayList<>();
+        for (AvTransformationInterface transformation : transformationsItems) {
+            transformationsNames.add(transformation.getName());
+        }
+        return transformationsNames;
+    }
+
+    @Override
+    public List<AvTransformationInterface> getTransformationsItems() {
+        return transformationsItems;
+    }
+
+    // Metodo per popolare la lista usando reflection
+    private void populateTransformations() {
+        try {
+            // Usa la libreria Reflections per trovare tutte le classi che implementano AvTransformationInterface
+            Reflections reflections = new Reflections("ch.supsi.backend.service.transformation"); // Sostituisci con il package corretto
+            // Trova tutte le classi che implementano AvTransformationInterface
+            for (Class<? extends AvTransformationInterface> clazz : reflections.getSubTypesOf(AvTransformationInterface.class)) {
+                // Escludi classi astratte o interfacce
+                if (!Modifier.isAbstract(clazz.getModifiers()) && !clazz.isInterface()) {
+                    // Crea una nuova istanza della classe e aggiungila alla lista
+                    transformationsItems.add(clazz.getDeclaredConstructor().newInstance());
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+

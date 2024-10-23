@@ -1,11 +1,13 @@
 package ch.supsi.os.frontend.view;
 
+import ch.supsi.backend.domain.PixelModel;
 import ch.supsi.os.frontend.model.AbstractModel;
-import ch.supsi.os.frontend.model.ImageModel;
+
+import ch.supsi.os.frontend.model.ImageModelFront;
+import ch.supsi.os.frontend.model.ImageModelFrontInterface;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
@@ -21,7 +23,7 @@ public class ImageViewerView implements UncontrolledFxView {
     private StackPane stackPane;
 
     private static ImageViewerView myself;
-    private static ImageModel imageModel;
+    private ImageModelFrontInterface imageModelFront;
 
     public static ImageViewerView getInstance() {
         if (myself == null) {
@@ -45,7 +47,7 @@ public class ImageViewerView implements UncontrolledFxView {
 
     @Override
     public void initialize(AbstractModel model) {
-        imageModel = (ImageModel) model;
+        imageModelFront = (ImageModelFront) model;
     }
 
     @Override
@@ -55,8 +57,11 @@ public class ImageViewerView implements UncontrolledFxView {
 
     @Override
     public void update() {
-        int height = imageModel.getPixelMatrix().length;
-        int width = imageModel.getPixelMatrix()[0].length;
+
+        /*PixelModel[][] matrix = imageModelFront.getImage();
+
+        int height = matrix.length;
+        int width = matrix[0].length;
 
         // Crea un WritableImage dalle dimensioni della matrice
         WritableImage writableImage = new WritableImage(width, height);
@@ -67,7 +72,8 @@ public class ImageViewerView implements UncontrolledFxView {
             for (int x = 0; x < width; x++) {
                 int argb;
 
-                if (imageModel.getPixelMatrix()[y][x].isGrayscale()) {
+                //TODO da sistemare perchè pixel deve essere rgb e non rgbw
+                if (matrix.isGrayscale()) {
                     // Se è un'immagine in scala di grigi, usa il valore di grayscale per R, G, e B
                     int grayscale = imageModel.getPixelMatrix()[y][x].getGrayscale();
                     argb = (0xFF << 24) | (grayscale << 16) | (grayscale << 8) | grayscale;
@@ -84,7 +90,7 @@ public class ImageViewerView implements UncontrolledFxView {
         }
 
         // Visualizza l'immagine in una ImageView
-        display.setImage(writableImage);
+        display.setImage(writableImage);*/
     }
 
 }
