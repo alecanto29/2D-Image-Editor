@@ -33,12 +33,10 @@ public class MenuBarController implements MenuBarEventHandler {
 
     public MenuBarController() {
         imageModelFront = ImageModelFront.getInstance();
-    }
-
-    public void initialize() {
         this.imageView = ImageViewerView.getInstance();
         this.menuBarView = MenuBarView.getInstance();
     }
+
     @Override
     public void open() {
         FileChooser fileChooser = new FileChooser();

@@ -8,9 +8,9 @@ import ch.supsi.backend.service.transformation.AvTransformationInterface;
 import java.util.List;
 
 public class PipelineControllerBack implements ListInterface{
-    private PipelineModelBackInterface pipelineModel;
-    private AvTransformationControllerBack avTransformationControllerBack;
-    private ImageControllerBack imageControllerBack;
+    private final PipelineModelBackInterface pipelineModel;
+    private final AvTransformationControllerBack avTransformationControllerBack;
+    private final ImageControllerBack imageControllerBack;
 
     private static PipelineControllerBack myself;
 
@@ -28,7 +28,7 @@ public class PipelineControllerBack implements ListInterface{
     }
 
     @Override
-    public List<String> getList() {
+    public List<String> getNames() {
         return pipelineModel.getTransformationsNames();
     }
 

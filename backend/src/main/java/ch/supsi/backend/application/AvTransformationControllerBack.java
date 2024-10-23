@@ -1,5 +1,6 @@
 package ch.supsi.backend.application;
 
+import ch.supsi.backend.domain.AvTransformationModelBack;
 import ch.supsi.backend.domain.AvTransformationModelBackInterface;
 import ch.supsi.backend.service.transformation.AvTransformationInterface;
 
@@ -17,9 +18,12 @@ public class AvTransformationControllerBack implements ListInterface{
         return myself;
     }
 
+    public AvTransformationControllerBack() {
+        avTransformationModelBack = AvTransformationModelBack.getInstance();
+    }
 
     @Override
-    public List<String> getList() {
+    public List<String> getNames() {
         return avTransformationModelBack.getTransformationsNames();
     }
 

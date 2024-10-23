@@ -4,6 +4,7 @@ import ch.supsi.backend.service.transformation.AvTransformationInterface;
 import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.model.AbstractModel;
 import ch.supsi.os.frontend.model.PipelineEventHandler;
+import ch.supsi.os.frontend.model.PipelineModelFrontInterface;
 import ch.supsi.os.frontend.supportedClasses.EmptySelectionModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -29,6 +30,7 @@ public class PipelineView implements ControlledFxView {
     private AnchorPane anchorPane;
 
     private PipelineEventHandler pipelineEventHandler;
+    private PipelineModelFrontInterface pipelineModelFront;
     private static PipelineView myself;
 
     public static PipelineView getInstance() {
@@ -59,6 +61,7 @@ public class PipelineView implements ControlledFxView {
         createBehaviour();
         pipeline_ListView.setSelectionModel(new EmptySelectionModel<>());
         this.pipelineEventHandler = (PipelineEventHandler) eventHandler;
+        this.pipelineModelFront = (PipelineModelFrontInterface) model;
     }
 
     private void createBehaviour() {
@@ -73,11 +76,12 @@ public class PipelineView implements ControlledFxView {
 
     @Override
     public void update() {
-        /*pipeline_ListView.getItems().clear();
-        for (AvTransformationInterface transformation : pipelineModel.getTransformations()) {
-            HBox hbox = new HBox(new Label(transformation.getName())); // Usa getName per visualizzare il nome
+        pipeline_ListView.getItems().clear();
+
+        for (String transformation : pipelineModelFront.transformationsInPipeline()) {
+            HBox hbox = new HBox(new Label(transformation)); // Usa getName per visualizzare il nome
             hbox.getStyleClass().add("with-divider");
             pipeline_ListView.getItems().add(hbox);
-        }*/
+        }
     }
 }

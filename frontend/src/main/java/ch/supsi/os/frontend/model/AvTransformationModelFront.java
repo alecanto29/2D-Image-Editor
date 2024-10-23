@@ -1,7 +1,6 @@
 package ch.supsi.os.frontend.model;
 
 import ch.supsi.backend.application.AvTransformationControllerBack;
-import ch.supsi.backend.domain.AvTransformationModelBack;
 
 import java.util.List;
 
@@ -21,7 +20,7 @@ public class AvTransformationModelFront extends AbstractModel implements AvTrans
     }
 
     public List<String> getNames(){
-        return controller.getList();
+        return controller.getNames();
     }
 
 
