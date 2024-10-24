@@ -2,7 +2,6 @@ package ch.supsi.os.frontend.view;
 
 import ch.supsi.backend.domain.PixelModel;
 import ch.supsi.os.frontend.model.AbstractModel;
-
 import ch.supsi.os.frontend.model.ImageModelFront;
 import ch.supsi.os.frontend.model.ImageModelFrontInterface;
 import javafx.fxml.FXML;
@@ -57,8 +56,7 @@ public class ImageViewerView implements UncontrolledFxView {
 
     @Override
     public void update() {
-
-        /*PixelModel[][] matrix = imageModelFront.getImage();
+        PixelModel[][] matrix = imageModelFront.getImage();
 
         int height = matrix.length;
         int width = matrix[0].length;
@@ -70,19 +68,20 @@ public class ImageViewerView implements UncontrolledFxView {
         // Scrive i pixel della matrice nell'immagine
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
+                PixelModel currentPixel = matrix[y][x];
                 int argb;
 
-                //TODO da sistemare perchè pixel deve essere rgb e non rgbw
-                if (matrix.isGrayscale()) {
-                    // Se è un'immagine in scala di grigi, usa il valore di grayscale per R, G, e B
-                    int grayscale = imageModel.getPixelMatrix()[y][x].getGrayscale();
-                    argb = (0xFF << 24) | (grayscale << 16) | (grayscale << 8) | grayscale;
-                } else {
+                // Se i valori RGB sono definiti (non sono un'immagine in scala di grigi)
+                if (currentPixel.getR() != -1 && currentPixel.getG() != -1 && currentPixel.getB() != -1) {
                     // Se è a colori, usa i valori RGB
-                    int r = imageModel.getPixelMatrix()[y][x].getR();
-                    int g = imageModel.getPixelMatrix()[y][x].getG();
-                    int b = imageModel.getPixelMatrix()[y][x].getB();
+                    int r = currentPixel.getR();
+                    int g = currentPixel.getG();
+                    int b = currentPixel.getB();
                     argb = (0xFF << 24) | (r << 16) | (g << 8) | b;
+                } else {
+                    // Se è un'immagine in scala di grigi (valori RGB non definiti), usa un valore predefinito
+                    int grayscale = (currentPixel.getR() + currentPixel.getG() + currentPixel.getB()) / 3;
+                    argb = (0xFF << 24) | (grayscale << 16) | (grayscale << 8) | grayscale;
                 }
 
                 pixelWriter.setArgb(x, y, argb);
@@ -90,7 +89,6 @@ public class ImageViewerView implements UncontrolledFxView {
         }
 
         // Visualizza l'immagine in una ImageView
-        display.setImage(writableImage);*/
+        display.setImage(writableImage);
     }
-
 }

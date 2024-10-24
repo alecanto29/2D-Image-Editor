@@ -2,14 +2,17 @@ package ch.supsi.os.frontend.controller;
 
 
 import ch.supsi.os.frontend.model.PipelineModelFront;
+import ch.supsi.os.frontend.model.PipelineModelFrontInterface;
+import ch.supsi.os.frontend.view.ControlledFxView;
 import ch.supsi.os.frontend.view.PipelineView;
+import ch.supsi.os.frontend.view.UncontrolledFxView;
 
 public class AvTransformationController implements AvTrasformationEventHandler{
 
     private static AvTransformationController myself;
-    private final PipelineModelFront pipeline;
+    private final PipelineModelFrontInterface pipeline;
 
-    private final PipelineView pipelineView;
+    private final ControlledFxView pipelineView;
 
     public static AvTransformationController getInstance() {
         if (myself == null) {

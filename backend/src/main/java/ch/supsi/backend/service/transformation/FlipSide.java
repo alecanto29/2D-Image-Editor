@@ -6,7 +6,6 @@ public class FlipSide implements AvTransformationInterface{
     private final static String NAME = "Flip side-to-side";
 
     public FlipSide() {
-
     }
 
     @Override

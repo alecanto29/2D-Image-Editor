@@ -36,6 +36,7 @@ public class PipelineModel implements  PipelineModelBackInterface{
     }
 
     public PixelModel[][] runPipeline(PixelModel[][] imageMatrix) {
+
         for (AvTransformationInterface transformation : transformations) {
             imageMatrix = transformation.apply(imageMatrix);
         }

@@ -17,21 +17,22 @@ public class NegativeTransformation implements AvTransformationInterface{
             for (int j = 0; j < matrix[0].length; j++) {
                 PixelModel currentPixel = matrix[i][j];
 
-                if (currentPixel.isGrayscale()) {
-                    // For grayscale, invert the grayscale value
-                    int invertedGrayscale = 255 - currentPixel.getGrayscale();
-                    negativeMatrix[i][j] = new PixelModel(invertedGrayscale);
-                } else {
-                    // For RGB, invert the R, G, B values
-                    int r = currentPixel.getR();
-                    int g = currentPixel.getG();
-                    int b = currentPixel.getB();
+                // Per ogni pixel, invertiamo i valori RGB
+                int r = currentPixel.getR();
+                int g = currentPixel.getG();
+                int b = currentPixel.getB();
 
+                // Controlla se il pixel è stato creato per un'immagine PGM/PBM (dove RGB non è usato)
+                if (r == -1 && g == -1 && b == -1) {
+                    // Per immagini in scala di grigi (PGM), possiamo semplicemente invertire su scala 0-255
+                    negativeMatrix[i][j] = new PixelModel(255);  // Inversione di scala di grigi (bianco)
+                } else {
+                    // Inverti i valori per i canali R, G, B
                     int newR = 255 - r;
                     int newG = 255 - g;
                     int newB = 255 - b;
 
-                    // Create a new PixelModel with the negative RGB values
+                    // Crea un nuovo PixelModel con i valori RGB invertiti
                     negativeMatrix[i][j] = new PixelModel(newR, newG, newB);
                 }
             }

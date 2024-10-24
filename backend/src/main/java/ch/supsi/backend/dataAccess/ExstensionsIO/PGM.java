@@ -36,7 +36,7 @@ public class PGM implements IOinterface{
     }
 
     @Override
-    public void save(String path, PixelModel[][] matrix){
+    public void save(String path, PixelModel[][] matrix) {
         File newFilePGM = new File(path + EXTENSION);
         int height = matrix.length;
         int width = matrix[0].length;
@@ -50,8 +50,15 @@ public class PGM implements IOinterface{
             for (int i = 0; i < height; i++) {
                 for (int j = 0; j < width; j++) {
                     PixelModel pixel = matrix[i][j];
-                    int grayscale = pixel.getGrayscale();  // Converti a scala di grigi
-                    writer.write(clamp(grayscale, 0, 255) + " ");
+
+                    // Se il pixel è un'immagine in scala di grigi (ovvero senza valori RGB)
+                    if (pixel.getR() == -1 && pixel.getG() == -1 && pixel.getB() == -1) {
+                        writer.write("0 ");  // Assume bianco o nero
+                    } else {
+                        // Calcolo della scala di grigi dai valori RGB
+                        int grayscale = (int) (0.299 * pixel.getR() + 0.587 * pixel.getG() + 0.114 * pixel.getB());
+                        writer.write(clamp(grayscale, 0, 255) + " ");  // Clamp the value to [0, 255]
+                    }
                 }
                 writer.newLine();  // Aggiungi newline alla fine di ogni riga
             }
@@ -64,5 +71,6 @@ public class PGM implements IOinterface{
     private int clamp(int value, int min, int max) {
         return Math.max(min, Math.min(max, value));
     }
+
 
 }

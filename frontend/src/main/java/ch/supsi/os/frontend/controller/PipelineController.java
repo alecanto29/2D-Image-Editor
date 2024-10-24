@@ -6,14 +6,17 @@ import ch.supsi.backend.domain.PipelineModel;
 import ch.supsi.backend.domain.PixelModel;
 import ch.supsi.backend.service.transformation.AvTransformationInterface;
 import ch.supsi.os.frontend.model.*;
+import ch.supsi.os.frontend.view.ControlledFxView;
+import ch.supsi.os.frontend.view.ImageViewerView;
 import ch.supsi.os.frontend.view.PipelineView;
+import ch.supsi.os.frontend.view.UncontrolledFxView;
 
 public class PipelineController implements PipelineEventHandler {
     
     private static PipelineController myself;
-    private final ImageModelFrontInterface imageModel;
     private final PipelineModelFrontInterface pipelineModel;
-    private final PipelineView pipelineView;
+    private final ControlledFxView pipelineView;
+    private final UncontrolledFxView imageViewer;
 
     public static PipelineController getInstance() {
         if (myself == null) {
@@ -24,8 +27,8 @@ public class PipelineController implements PipelineEventHandler {
 
     public PipelineController() {
         this.pipelineModel = PipelineModelFront.getInstance();
-        this.imageModel = ImageModelFront.getInstance();
         this.pipelineView = PipelineView.getInstance();
+        this.imageViewer = ImageViewerView.getInstance();
 
     }
 
@@ -48,7 +51,6 @@ public class PipelineController implements PipelineEventHandler {
     @Override
     public void run() {
         pipelineModel.runPipeline();
-        pipelineView.update();
-
+        imageViewer.update();
     }
 }
