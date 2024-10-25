@@ -52,7 +52,7 @@ public class ImageModelBack implements ImageModelBackInterface {
     }
 
     @Override
-    public void saveImage(String exportPath, PixelModel[][] pixelMatrix) {
+    public void saveImage(String exportPath) {
         // Estrai il formato (estensione) dal percorso di esportazione
         String format = exportPath.substring(exportPath.lastIndexOf('.') + 1);
 

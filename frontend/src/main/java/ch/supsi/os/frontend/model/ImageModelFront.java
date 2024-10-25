@@ -41,8 +41,8 @@ public class ImageModelFront extends AbstractModel implements ImageModelFrontInt
     }
 
     @Override
-    public void saveImage(String exportPath, PixelModel[][] pixelMatrix){
-        imageControllerBack.saveImage(exportPath, pixelMatrix);
+    public void saveImage(String exportPath){
+        imageControllerBack.saveImage(exportPath);
     }
 
 }

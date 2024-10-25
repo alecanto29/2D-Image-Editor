@@ -9,5 +9,5 @@ public interface ImageModelFrontInterface {
     PixelModel[][] getImage();
     String getImagePath();
     List<String> getCompatibility();
-    void saveImage(String exportPath, PixelModel[][] pixelMatrix);
+    void saveImage(String exportPath);
 }

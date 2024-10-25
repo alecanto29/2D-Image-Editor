@@ -69,7 +69,7 @@ public class MenuBarController implements MenuBarEventHandler {
 
     @Override
     public void save() {
-        imageModelFront.saveImage(imageModelFront.getImagePath(), imageModelFront.getImage());
+        imageModelFront.saveImage(imageModelFront.getImagePath());
     }
 
     @Override
@@ -113,7 +113,7 @@ public class MenuBarController implements MenuBarEventHandler {
 
             // Salva l'immagine
             try {
-                imageModelFront.saveImage(filePath, imageModelFront.getImage());
+                imageModelFront.saveImage(filePath);
                 System.out.println("Immagine salvata in formato " + selectedExtension + ": " + filePath);
             } catch (Exception e) {
                 e.printStackTrace();

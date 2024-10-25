@@ -34,8 +34,8 @@ public class ImageControllerBack {
         return imageModelBack.getCompatibility();
     }
 
-    public void saveImage(String exportPath, PixelModel[][] pixelMatrix){
-        imageModelBack.saveImage(exportPath, pixelMatrix);
+    public void saveImage(String exportPath){
+        imageModelBack.saveImage(exportPath);
     }
 
     public void ImageAbstraction(String path){
