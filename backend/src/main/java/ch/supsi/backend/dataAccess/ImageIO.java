@@ -41,6 +41,28 @@ public class ImageIO implements ImageIOInterface{
         ioClasses.addAll(classes); // Aggiungi tutte le classi trovate al set
     }
 
+    //metodo per leggere il magic number
+    @Override
+    public String readMagicNumber(String imagePath){
+        File file = new File(imagePath);
+
+        try (InputStream inputStream = new FileInputStream(file)) {
+            Scanner scanner = new Scanner(inputStream);
+            String magicNumber = scanner.nextLine();
+
+            //###CONTROLLO MAGIC NUMBER###
+            if (!magicNumber.startsWith("P")) {
+                throw new IOException("Formato non supportato");
+            }
+
+            return magicNumber;
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+
     //metodo per estrarre i pixel da un'immagine
     @Override
     public PixelModel[][] load(String imagePath) {
@@ -76,8 +98,18 @@ public class ImageIO implements ImageIOInterface{
         return null;
     }
 
+    public void saveImageWithMagicNumber(String exportPath, String magicNumber, PixelModel[][] pixelMatrix) {
+        IOinterface formatInstance = getInstanceByMagicNumber(magicNumber);
+
+        if (formatInstance != null) {
+            formatInstance.save(exportPath, pixelMatrix);
+        } else {
+            throw new IllegalArgumentException("Formato non supportato: " + magicNumber);
+        }
+    }
+
     // Metodo privato che controlla il magic number
-    private IOinterface getInstanceByMagicNumber(String magicNumber) {
+    public IOinterface getInstanceByMagicNumber(String magicNumber) {
         for (Class<? extends IOinterface> ioClass : ioClasses) {
             try {
                 // Creiamo una nuova istanza della classe
@@ -96,6 +128,27 @@ public class ImageIO implements ImageIOInterface{
 
         return null; // Se nessuna classe corrisponde al magic number
     }
-    
+
+    public IOinterface getInstanceByFormat(String format) {
+        for (Class<? extends IOinterface> ioClass : ioClasses) {
+            try {
+                // Crea una nuova istanza della classe
+                IOinterface ioInstance = ioClass.getDeclaredConstructor().newInstance();
+
+                // Controlla se il formato corrisponde a quello desiderato
+                if (ioInstance.getFormat().equalsIgnoreCase(format)) {
+                    return ioInstance; // Restituisce l'istanza se il formato corrisponde
+                }
+
+            } catch (InstantiationException | IllegalAccessException | NoSuchMethodException |
+                     InvocationTargetException e) {
+                e.printStackTrace(); // Gestione delle eccezioni se la classe non può essere istanziata
+            }
+        }
+
+        return null; // Se nessuna classe corrisponde al formato specificato
+    }
+
+
 
 }

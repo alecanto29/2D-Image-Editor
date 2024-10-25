@@ -7,15 +7,22 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Scanner;
 
+@Compatibility({"ppm", "pgm", "pbm"})
 public class PPM implements IOinterface{
     private final static String MAGIC_NUMBER = "P3";
-    private final static String EXTENSION = ".ppm";
+    private final static String FORMAT = "pPm";
 
     @Override
     public String getMagicNumber() {
         return MAGIC_NUMBER;
+    }
+
+    @Override
+    public String getFormat() {
+        return FORMAT;
     }
 
     @Override
@@ -38,8 +45,9 @@ public class PPM implements IOinterface{
 
     @Override
     public void save(String path, PixelModel[][] matrix){
+        System.out.println("Dal mio save PPM: " + path);
         // Crea un'immagine RGB
-        File newFilePPM = new File(path + ".ppm");  //path file con aggiunta formato
+        File newFilePPM = new File(path);  //path file con aggiunta formato
         int height = matrix.length;
         int width = matrix[0].length;
 

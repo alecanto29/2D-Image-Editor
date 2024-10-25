@@ -6,15 +6,22 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Scanner;
 
+@Compatibility({"pbm"})
 public class PBM implements IOinterface{
     private final static String MAGIC_NUMBER = "P1";
-    private final static String EXTENSION = ".pbm";
+    private final static String FORMAT = "pbm";
 
     @Override
     public String getMagicNumber() {
         return MAGIC_NUMBER;
+    }
+
+    @Override
+    public String getFormat() {
+        return FORMAT;
     }
 
     @Override
@@ -44,7 +51,8 @@ public class PBM implements IOinterface{
     }
     @Override
     public void save(String path, PixelModel[][] matrix) {
-        File newFilePBM = new File(path + EXTENSION);
+        System.out.println("Dal mio save PBM: " + path);
+        File newFilePBM = new File(path);
         int height = matrix.length;
         int width = matrix[0].length;
 
