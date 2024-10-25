@@ -4,7 +4,7 @@ import ch.supsi.backend.domain.PixelModel;
 
 public class FlipUp implements AvTransformationInterface{
 
-    private final static String NAME = "Flip upside-down";
+    private final static String NAME = "transformation.flipUp";
 
     public FlipUp() {
 

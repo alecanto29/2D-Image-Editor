@@ -3,7 +3,7 @@ package ch.supsi.backend.service.transformation;
 import ch.supsi.backend.domain.PixelModel;
 
 public class FlipSide implements AvTransformationInterface{
-    private final static String NAME = "Flip side-to-side";
+    private final static String NAME = "transformation.flipSide";
 
     public FlipSide() {
     }

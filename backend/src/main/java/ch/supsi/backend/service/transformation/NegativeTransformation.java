@@ -4,7 +4,7 @@ import ch.supsi.backend.domain.PixelModel;
 
 public class NegativeTransformation implements AvTransformationInterface{
 
-    private final static String NAME = "Negative";
+    private final static String NAME = "transformation.negative";
 
     public NegativeTransformation() {
     }

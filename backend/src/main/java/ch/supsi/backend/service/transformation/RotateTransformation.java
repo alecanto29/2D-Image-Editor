@@ -4,7 +4,7 @@ import ch.supsi.backend.domain.PixelModel;
 
 public class RotateTransformation implements AvTransformationInterface{
 
-    private final static String NAME = "Rotate90";
+    private final static String NAME = "transformation.rotate";
 
     public RotateTransformation() {
     }
