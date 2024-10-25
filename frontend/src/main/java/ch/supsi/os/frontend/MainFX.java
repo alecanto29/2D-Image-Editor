@@ -1,10 +1,6 @@
 package ch.supsi.os.frontend;
 
-import ch.supsi.backend.domain.LogModel;
-import ch.supsi.os.frontend.controller.AvTransformationController;
-import ch.supsi.os.frontend.controller.AvTrasformationEventHandler;
-import ch.supsi.os.frontend.controller.MenuBarController;
-import ch.supsi.os.frontend.controller.PipelineController;
+import ch.supsi.os.frontend.controller.*;
 import ch.supsi.os.frontend.model.*;
 import ch.supsi.os.frontend.view.*;
 import javafx.application.Application;
@@ -20,16 +16,19 @@ public class MainFX extends Application {
     private final AbstractModel avTrasformationModel;
     private final AbstractModel imageModel;
     //private final AbstractModel logModel;
+    private final AbstractModel aboutModel;
 
     private final ControlledFxView avTransformationView;
     private final ControlledFxView pipelineView;
     private final ControlledFxView menuBarView;
     private final UncontrolledFxView imageViewerView;
     private final UncontrolledFxView logView;
+    private final AdditionalStageInterface aboutView;
 
     private final PipelineEventHandler pipelineEventHandler;
     private final AvTrasformationEventHandler avTrasformationEventHandler;
     private final MenuBarEventHandler menuBarEventHandler;
+    private final AboutEventHandler aboutEventHandler;
     private final TranslationService translationService;
 
     public MainFX() {
@@ -37,6 +36,7 @@ public class MainFX extends Application {
         avTrasformationModel = AvTransformationModelFront.getInstance();
         imageModel = ImageModelFront.getInstance();
         //logModel = LogModel.getInstance();
+        aboutModel = AboutModel.getInstance();
 
         //VIEW
         this.avTransformationView = AvTrasformationView.getInstance();
@@ -44,11 +44,13 @@ public class MainFX extends Application {
         this.imageViewerView = ImageViewerView.getInstance();
         this.logView = LogView.getInstance();
         this.menuBarView = MenuBarView.getInstance();
+        this.aboutView = AboutView.getInstance();
 
         //CONTROLLERS
         this.pipelineEventHandler = PipelineController.getInstance();
         this.avTrasformationEventHandler = AvTransformationController.getInstance();
         this.menuBarEventHandler = MenuBarController.getInstance();
+        this.aboutEventHandler = AboutController.getInstance();
         this.translationService = TranslationService.getInstance();
 
         //SCAFFOLDING of M-V-C
@@ -61,6 +63,7 @@ public class MainFX extends Application {
         translationService.updateMenuBar((MenuBarView) menuBarView);
         translationService.updatePipeLine((PipelineView) pipelineView);
 
+        this.aboutView.initialize(this.aboutEventHandler, aboutModel);
     }
 
 

@@ -117,6 +117,13 @@ public class ImageIO implements ImageIOInterface{
 
                 // Controlliamo il magic number
                 if (ioInstance.getMagicNumber().equals(magicNumber)) {
+
+
+                    //### esci da questo ciclo, prendi l'estensione di ioInstance, ricicla le classi per popolare una mappa con le estensioni delle classi compatibili.
+                    //il file chooser accede a quella mappa per visualizzare le estensioni disponibili, quando l'utente seleziona l'estensione giusta si riciclano le classi per trovare la classe specificata dall'utente e invocare il metodo save.
+
+
+
                     return ioInstance; // Restituisce l'istanza se il magic number corrisponde
                 }
 

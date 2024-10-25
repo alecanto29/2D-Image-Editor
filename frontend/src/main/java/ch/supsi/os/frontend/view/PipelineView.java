@@ -1,9 +1,8 @@
 package ch.supsi.os.frontend.view;
 
-import ch.supsi.backend.service.transformation.AvTransformationInterface;
 import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.model.AbstractModel;
-import ch.supsi.os.frontend.model.PipelineEventHandler;
+import ch.supsi.os.frontend.controller.PipelineEventHandler;
 import ch.supsi.os.frontend.model.PipelineModelFrontInterface;
 import ch.supsi.os.frontend.supportedClasses.EmptySelectionModel;
 import javafx.fxml.FXML;

@@ -2,7 +2,7 @@ package ch.supsi.os.frontend.view;
 
 import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.model.AbstractModel;
-import ch.supsi.os.frontend.model.MenuBarEventHandler;
+import ch.supsi.os.frontend.controller.MenuBarEventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -20,10 +20,11 @@ public class MenuBarView implements ControlledFxView{
 
     @FXML
     private Menu fileMenu;
+
     @FXML
-    private Menu editMenu;
+    private MenuItem preferencesMenuItem; // Corretto da Menu a MenuItem
     @FXML
-    private Menu helpMenu;
+    private MenuItem aboutMenuItem; // Corretto da Menu a MenuItem
 
     @FXML
     private MenuItem openMenuItem;
@@ -33,12 +34,7 @@ public class MenuBarView implements ControlledFxView{
     private MenuItem saveAsMenuItem;
     @FXML
     private MenuItem quitMenuItem;
-    @FXML
-    private MenuItem preferencesMenuItem;
-    @FXML
-    private MenuItem aboutMenuItem;
-    @FXML
-    private MenuItem helpMenuItem;
+
 
     private MenuBarEventHandler menuBarEventHandler;
     private static MenuBarView myself;

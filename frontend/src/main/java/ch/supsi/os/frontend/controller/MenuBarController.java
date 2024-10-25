@@ -1,13 +1,8 @@
 package ch.supsi.os.frontend.controller;
 
-import ch.supsi.backend.application.ImageControllerBack;
 import ch.supsi.os.frontend.model.ImageModelFront;
 import ch.supsi.os.frontend.model.ImageModelFrontInterface;
-import ch.supsi.os.frontend.model.MenuBarEventHandler;
-import ch.supsi.os.frontend.view.ControlledFxView;
-import ch.supsi.os.frontend.view.ImageViewerView;
-import ch.supsi.os.frontend.view.MenuBarView;
-import ch.supsi.os.frontend.view.UncontrolledFxView;
+import ch.supsi.os.frontend.view.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
@@ -29,6 +24,7 @@ public class MenuBarController implements MenuBarEventHandler {
     //VIEW
     private UncontrolledFxView imageView;
     private ControlledFxView menuBarView;
+    private AdditionalStageInterface aboutView;
 
     public static MenuBarController getInstance() {
         if (myself == null) {
@@ -41,6 +37,7 @@ public class MenuBarController implements MenuBarEventHandler {
         imageModelFront = ImageModelFront.getInstance();
         this.imageView = ImageViewerView.getInstance();
         this.menuBarView = MenuBarView.getInstance();
+        this.aboutView = AboutView.getInstance();
     }
 
     @Override
@@ -137,7 +134,7 @@ public class MenuBarController implements MenuBarEventHandler {
 
     @Override
     public void about() {
-
+        aboutView.getStage().show();
     }
 
 

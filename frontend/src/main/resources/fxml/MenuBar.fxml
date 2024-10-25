@@ -5,6 +5,7 @@
 <?import javafx.scene.control.SeparatorMenuItem?>
 
 <MenuBar fx:id="menuBar" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+    <!-- Menu File -->
     <Menu fx:id="fileMenu" mnemonicParsing="false" text="File">
         <MenuItem fx:id="openMenuItem" mnemonicParsing="false" disable="false" text="Open..."/>
         <SeparatorMenuItem fx:id="sep1" mnemonicParsing="false"/>
@@ -13,10 +14,15 @@
         <SeparatorMenuItem fx:id="sep2" mnemonicParsing="false"/>
         <MenuItem fx:id="quitMenuItem" mnemonicParsing="false" disable="false" text="Quit"/>
     </Menu>
-    <Menu fx:id="editMenu" mnemonicParsing="false" text="Edit">
+
+    <!-- Menu Preferences (senza sotto-elementi, ma è comunque un Menu) -->
+    <Menu fx:id="preferencesMenu" mnemonicParsing="false" text="Preferences">
         <MenuItem fx:id="preferencesMenuItem" mnemonicParsing="false" disable="false" text="Preferences..."/>
     </Menu>
-    <Menu fx:id="helpMenu" mnemonicParsing="false" text="Help">
+
+    <!-- Menu About (senza sotto-elementi, ma è comunque un Menu) -->
+    <Menu fx:id="aboutMenu" mnemonicParsing="false" text="About">
         <MenuItem fx:id="aboutMenuItem" mnemonicParsing="false" disable="false" text="About"/>
     </Menu>
 </MenuBar>
+

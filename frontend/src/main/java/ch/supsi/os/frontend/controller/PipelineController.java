@@ -1,10 +1,5 @@
 package ch.supsi.os.frontend.controller;
 
-import ch.supsi.backend.domain.ImageModelBack;
-import ch.supsi.backend.domain.ImageModelBackInterface;
-import ch.supsi.backend.domain.PipelineModel;
-import ch.supsi.backend.domain.PixelModel;
-import ch.supsi.backend.service.transformation.AvTransformationInterface;
 import ch.supsi.os.frontend.model.*;
 import ch.supsi.os.frontend.view.ControlledFxView;
 import ch.supsi.os.frontend.view.ImageViewerView;
