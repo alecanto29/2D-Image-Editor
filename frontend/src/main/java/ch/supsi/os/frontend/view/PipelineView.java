@@ -74,6 +74,15 @@ public class PipelineView implements ControlledFxView {
         return this.anchorPane;
     }
 
+    public void setCancelButton(String text) {
+        this.cancelButton.setText(text);
+    }
+
+    public void setRunButton(String text) {
+        this.runButton.setText(text);
+    }
+
+
     @Override
     public void update() {
         pipeline_ListView.getItems().clear();
