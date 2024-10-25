@@ -1,6 +1,4 @@
-package ch.supsi.os.frontend.model;
-
-import ch.supsi.os.frontend.controller.EventHandler;
+package ch.supsi.os.frontend.controller;
 
 public interface MenuBarEventHandler  extends EventHandler {
     void open();

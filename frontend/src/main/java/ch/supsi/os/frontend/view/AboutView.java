@@ -1,0 +1,95 @@
+package ch.supsi.os.frontend.view;
+
+import ch.supsi.os.frontend.controller.AboutEventHandler;
+import ch.supsi.os.frontend.controller.AvTrasformationEventHandler;
+import ch.supsi.os.frontend.controller.EventHandler;
+import ch.supsi.os.frontend.model.AboutModelInterface;
+import ch.supsi.os.frontend.model.AbstractModel;
+import ch.supsi.os.frontend.model.AvTransformationModelFront;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
+
+public class AboutView implements AdditionalStageInterface {
+    @FXML
+    private AnchorPane pane;
+    @FXML
+    private Label version;
+    @FXML
+    private Label buildDate;
+    @FXML
+    private Label developers;
+    @FXML
+    private Label description;
+    @FXML
+    private Button close;
+
+    private Stage stage;
+
+    private AboutModelInterface aboutModel;
+    private AboutEventHandler aboutEventHandler;
+
+    private static AboutView myself;
+
+    public static AboutView getInstance() {
+        if (myself == null) {
+            myself = new AboutView();
+
+            try {
+                URL fxmlUrl = AboutView.class.getResource("/fxml/About.fxml");
+                if (fxmlUrl != null) {
+                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
+                    fxmlLoader.setController(myself);
+                    fxmlLoader.load();
+
+                    // Creazione dello Stage dopo il caricamento del file FXML
+                    myself.stage = new Stage();
+                    myself.stage.setScene(new Scene(myself.pane));
+                    myself.stage.setTitle("About");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        return myself;
+    }
+
+    private AboutView() {
+    }
+
+    public Stage getStage() {
+        return this.stage;
+    }
+
+    @Override
+    public void initialize(EventHandler eventHandler, AbstractModel model) {
+        aboutEventHandler = (AboutEventHandler) eventHandler;
+        aboutModel = (AboutModelInterface) model;
+        this.createBehaviour();
+        update();
+    }
+
+    private void createBehaviour() {
+        // Gestione del pulsante "Chiudi"
+        this.close.setOnAction(event -> this.aboutEventHandler.closeStage(stage));
+    }
+
+    @Override
+    public void update() {
+        this.version.setText(this.aboutModel.getVersion());
+        this.buildDate.setText(this.aboutModel.getBuildTimestamp());
+        this.developers.setText(this.aboutModel.getDevelopers());
+        this.description.setText(this.aboutModel.getApplicationName());
+    }
+}
