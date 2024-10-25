@@ -84,6 +84,43 @@ public class MenuBarView implements ControlledFxView{
         this.aboutMenuItem.setOnAction(event -> this.menuBarEventHandler.about());
     }
 
+    public void setFileMenuText(String text) {
+        fileMenu.setText(text);
+    }
+
+    public void setEditMenuText(String text) {
+        editMenu.setText(text);
+    }
+
+    public void setHelpMenuText(String text) {
+        helpMenu.setText(text);
+    }
+
+    public void setOpenMenuItemText(String text) {
+        openMenuItem.setText(text);
+    }
+
+    public void setSaveMenuItemText(String text) {
+        saveMenuItem.setText(text);
+    }
+
+    public void setSaveAsMenuItemText(String text) {
+        saveAsMenuItem.setText(text);
+    }
+
+    public void setQuitMenuItemText(String text) {
+        quitMenuItem.setText(text);
+    }
+
+    public void setPreferencesMenuItemText(String text) {
+        preferencesMenuItem.setText(text);
+    }
+
+    public void setAboutMenuItemText(String text) {
+        aboutMenuItem.setText(text);
+    }
+
+
     @Override
     public void update() {
         // get your data from the model, if needed

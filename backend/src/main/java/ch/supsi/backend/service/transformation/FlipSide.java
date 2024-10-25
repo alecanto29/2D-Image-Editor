@@ -1,9 +1,11 @@
 package ch.supsi.backend.service.transformation;
 
+import ch.supsi.backend.application.TranslationController;
 import ch.supsi.backend.domain.PixelModel;
 
 public class FlipSide implements AvTransformationInterface{
-    private final static String NAME = "Flip side-to-side";
+    private final static String NAME = "transformation.flipSide";
+    TranslationController controller = TranslationController.getInstance();
 
     public FlipSide() {
     }
@@ -25,6 +27,6 @@ public class FlipSide implements AvTransformationInterface{
 
     @Override
     public String getName() {
-        return NAME;
+        return controller.translate(NAME);
     }
 }

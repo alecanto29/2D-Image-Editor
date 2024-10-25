@@ -30,6 +30,7 @@ public class MainFX extends Application {
     private final PipelineEventHandler pipelineEventHandler;
     private final AvTrasformationEventHandler avTrasformationEventHandler;
     private final MenuBarEventHandler menuBarEventHandler;
+    private final TranslationService translationService;
 
     public MainFX() {
         pipelineModel = PipelineModelFront.getInstance();
@@ -48,6 +49,7 @@ public class MainFX extends Application {
         this.pipelineEventHandler = PipelineController.getInstance();
         this.avTrasformationEventHandler = AvTransformationController.getInstance();
         this.menuBarEventHandler = MenuBarController.getInstance();
+        this.translationService = TranslationService.getInstance();
 
         //SCAFFOLDING of M-V-C
         this.pipelineView.initialize(this.pipelineEventHandler, this.pipelineModel);
@@ -55,6 +57,10 @@ public class MainFX extends Application {
         this.imageViewerView.initialize(this.imageModel);
         //this.logView.initialize(this.logModel);
         this.menuBarView.initialize(menuBarEventHandler, null);
+
+        translationService.updateMenuBar((MenuBarView) menuBarView);
+        translationService.updatePipeLine((PipelineView) pipelineView);
+
     }
 
 
