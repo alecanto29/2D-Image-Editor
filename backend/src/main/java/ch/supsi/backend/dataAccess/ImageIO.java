@@ -77,7 +77,7 @@ public class ImageIO implements ImageIOInterface{
                 throw new IOException("Formato non supportato");
             }
             
-            IOinterface identifiedClass = getInstanceByMagicNumber(magicNumber);
+            IOinterface identifiedClass = getIdentifiedClass(magicNumber);
             
             //###CONTROLLO CLASSE IDENTIFICATA###
             if(identifiedClass == null) {
@@ -98,32 +98,16 @@ public class ImageIO implements ImageIOInterface{
         return null;
     }
 
-    public void saveImageWithMagicNumber(String exportPath, String magicNumber, PixelModel[][] pixelMatrix) {
-        IOinterface formatInstance = getInstanceByMagicNumber(magicNumber);
 
-        if (formatInstance != null) {
-            formatInstance.save(exportPath, pixelMatrix);
-        } else {
-            throw new IllegalArgumentException("Formato non supportato: " + magicNumber);
-        }
-    }
-
-    // Metodo privato che controlla il magic number
-    public IOinterface getInstanceByMagicNumber(String magicNumber) {
+    // Metodo che ritorna l'istanza della classe associata al parametro input (magic number o estensione del file)
+    public IOinterface getIdentifiedClass(String input) {
         for (Class<? extends IOinterface> ioClass : ioClasses) {
             try {
                 // Creiamo una nuova istanza della classe
                 IOinterface ioInstance = ioClass.getDeclaredConstructor().newInstance();
 
                 // Controlliamo il magic number
-                if (ioInstance.getMagicNumber().equals(magicNumber)) {
-
-
-                    //### esci da questo ciclo, prendi l'estensione di ioInstance, ricicla le classi per popolare una mappa con le estensioni delle classi compatibili.
-                    //il file chooser accede a quella mappa per visualizzare le estensioni disponibili, quando l'utente seleziona l'estensione giusta si riciclano le classi per trovare la classe specificata dall'utente e invocare il metodo save.
-
-
-
+                if (ioInstance.getMagicNumber().equals(input) || ioInstance.getFormat().equals(input)) {
                     return ioInstance; // Restituisce l'istanza se il magic number corrisponde
                 }
 
@@ -135,27 +119,5 @@ public class ImageIO implements ImageIOInterface{
 
         return null; // Se nessuna classe corrisponde al magic number
     }
-
-    public IOinterface getInstanceByFormat(String format) {
-        for (Class<? extends IOinterface> ioClass : ioClasses) {
-            try {
-                // Crea una nuova istanza della classe
-                IOinterface ioInstance = ioClass.getDeclaredConstructor().newInstance();
-
-                // Controlla se il formato corrisponde a quello desiderato
-                if (ioInstance.getFormat().equalsIgnoreCase(format)) {
-                    return ioInstance; // Restituisce l'istanza se il formato corrisponde
-                }
-
-            } catch (InstantiationException | IllegalAccessException | NoSuchMethodException |
-                     InvocationTargetException e) {
-                e.printStackTrace(); // Gestione delle eccezioni se la classe non può essere istanziata
-            }
-        }
-
-        return null; // Se nessuna classe corrisponde al formato specificato
-    }
-
-
 
 }

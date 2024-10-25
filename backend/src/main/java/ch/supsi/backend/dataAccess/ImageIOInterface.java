@@ -6,6 +6,5 @@ import ch.supsi.backend.domain.PixelModel;
 public interface ImageIOInterface {
     PixelModel[][] load(String imagePath);
     String readMagicNumber(String imagePath);
-    IOinterface getInstanceByFormat(String format);
-    IOinterface getInstanceByMagicNumber(String magicNumber);
+    IOinterface getIdentifiedClass(String input);
 }

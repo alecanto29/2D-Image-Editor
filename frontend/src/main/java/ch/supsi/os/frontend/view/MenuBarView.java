@@ -84,13 +84,13 @@ public class MenuBarView implements ControlledFxView{
         fileMenu.setText(text);
     }
 
-    public void setEditMenuText(String text) {
-        editMenu.setText(text);
-    }
-
-    public void setHelpMenuText(String text) {
-        helpMenu.setText(text);
-    }
+//    public void setEditMenuText(String text) {
+//        editMenu.setText(text);
+//    }
+//
+//    public void setHelpMenuText(String text) {
+//        helpMenu.setText(text);
+//    }
 
     public void setOpenMenuItemText(String text) {
         openMenuItem.setText(text);
