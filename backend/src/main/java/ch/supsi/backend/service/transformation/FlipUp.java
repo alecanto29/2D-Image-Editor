@@ -1,10 +1,12 @@
 package ch.supsi.backend.service.transformation;
 
+import ch.supsi.backend.application.TranslationController;
 import ch.supsi.backend.domain.PixelModel;
 
 public class FlipUp implements AvTransformationInterface{
 
     private final static String NAME = "transformation.flipUp";
+    TranslationController controller = TranslationController.getInstance();
 
     public FlipUp() {
 
@@ -25,7 +27,7 @@ public class FlipUp implements AvTransformationInterface{
 
     @Override
     public String getName() {
-        return NAME;
+        return controller.translate(NAME);
     }
 
 
