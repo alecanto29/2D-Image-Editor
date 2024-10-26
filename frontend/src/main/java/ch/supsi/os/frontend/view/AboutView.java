@@ -68,6 +68,7 @@ public class AboutView implements AdditionalStageInterface {
     private AboutView() {
     }
 
+    @Override
     public Stage getStage() {
         return this.stage;
     }

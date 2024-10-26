@@ -22,9 +22,10 @@ public class MenuBarController implements MenuBarEventHandler {
     private final ImageModelFrontInterface imageModelFront;
 
     //VIEW
-    private UncontrolledFxView imageView;
-    private ControlledFxView menuBarView;
-    private AdditionalStageInterface aboutView;
+    private final UncontrolledFxView imageView;
+    private final ControlledFxView menuBarView;
+    private final AdditionalStageInterface aboutView;
+    private final AdditionalStageInterface preferencesView;
 
     public static MenuBarController getInstance() {
         if (myself == null) {
@@ -34,10 +35,12 @@ public class MenuBarController implements MenuBarEventHandler {
     }
 
     public MenuBarController() {
-        imageModelFront = ImageModelFront.getInstance();
+        this.imageModelFront = ImageModelFront.getInstance();
+
         this.imageView = ImageViewerView.getInstance();
         this.menuBarView = MenuBarView.getInstance();
         this.aboutView = AboutView.getInstance();
+        this.preferencesView = PreferencesView.getInstance();
     }
 
     @Override
@@ -129,7 +132,7 @@ public class MenuBarController implements MenuBarEventHandler {
 
     @Override
     public void preference() {
-
+        preferencesView.getStage().show();
     }
 
     @Override
