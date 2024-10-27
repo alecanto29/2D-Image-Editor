@@ -13,7 +13,7 @@ public class TranslationController {
 
     protected TranslationController() {
         //String currentLanguage = preferencesModel.getCurrentLanguage();
-        String currentLanguage = "en-US";
+        String currentLanguage = "it-IT";
         translationsModel.changeLanguage(currentLanguage);
     }
 

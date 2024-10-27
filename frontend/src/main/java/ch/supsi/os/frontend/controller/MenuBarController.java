@@ -26,6 +26,7 @@ public class MenuBarController implements MenuBarEventHandler {
     private final ControlledFxView menuBarView;
     private final AdditionalStageInterface aboutView;
     private final AdditionalStageInterface preferencesView;
+    private final LogControllerFront logControllerFront;
 
     public static MenuBarController getInstance() {
         if (myself == null) {
@@ -41,6 +42,7 @@ public class MenuBarController implements MenuBarEventHandler {
         this.menuBarView = MenuBarView.getInstance();
         this.aboutView = AboutView.getInstance();
         this.preferencesView = PreferencesView.getInstance();
+        this.logControllerFront = LogControllerFront.getInstance();
     }
 
     @Override
@@ -61,6 +63,7 @@ public class MenuBarController implements MenuBarEventHandler {
 
             imageModelFront.ImageAbstraction(filePath);
             imageView.update();
+            logControllerFront.addMessageToModel("immagine caricata. source path: " + filePath);
 
         } else {
             System.out.println("Nessun file selezionato.");

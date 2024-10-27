@@ -1,6 +1,8 @@
 package ch.supsi.os.frontend.view;
 
 import ch.supsi.os.frontend.model.AbstractModel;
+import ch.supsi.os.frontend.model.LogModel;
+import ch.supsi.os.frontend.model.LogModelInterface;
 import ch.supsi.os.frontend.supportedClasses.EmptySelectionModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,6 +12,7 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 
 public class LogView implements UncontrolledFxView {
 
@@ -18,6 +21,7 @@ public class LogView implements UncontrolledFxView {
     @FXML
     private VBox vbox;
 
+    private LogModelInterface logModel;
     private static LogView myself;
 
     public static LogView getInstance() {
@@ -43,6 +47,7 @@ public class LogView implements UncontrolledFxView {
     @Override
     public void initialize(AbstractModel model) {
         log.setSelectionModel(new EmptySelectionModel<>());
+        logModel = (LogModel) model;
     }
 
     @Override
@@ -52,6 +57,12 @@ public class LogView implements UncontrolledFxView {
 
     @Override
     public void update() {
+        ArrayList<String> messages = logModel.getMessagesList();
 
+        if (!messages.isEmpty()) {
+            String lastMessage = messages.get(messages.size() - 1);
+            log.getItems().add(0, lastMessage); // Aggiunge l'ultimo messaggio in cima alla ListView
+        }
     }
+
 }
