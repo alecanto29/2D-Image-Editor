@@ -42,7 +42,7 @@ public class MainFX extends Application {
         imageModel = ImageModelFront.getInstance();
         //logModel = LogModel.getInstance();
         aboutModel = AboutModel.getInstance();
-        preferencesModel = PreferencesModel.getInstance();
+        preferencesModel = EditorAppModel.getInstance();
 
         //VIEWS
         this.avTransformationView = AvTrasformationView.getInstance();
@@ -58,7 +58,7 @@ public class MainFX extends Application {
         this.avTrasformationEventHandler = AvTransformationController.getInstance();
         this.menuBarEventHandler = MenuBarController.getInstance();
         this.aboutEventHandler = AboutController.getInstance();
-        this.preferencesController = PreferencesController.getInstance();
+        this.preferencesController = PreferencesControllerFront.getInstance();
 
         //SERVICES
         this.translationService = TranslationService.getInstance();

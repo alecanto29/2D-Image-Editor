@@ -1,5 +1,7 @@
 package ch.supsi.backend.application;
 
+import ch.supsi.backend.domain.PreferenceModel;
+import ch.supsi.backend.domain.PreferenceModelInterface;
 import ch.supsi.backend.domain.TranslationModel;
 import ch.supsi.backend.domain.TranslationModelInterface;
 
@@ -13,8 +15,7 @@ public class TranslationController {
 
     protected TranslationController() {
         //String currentLanguage = preferencesModel.getCurrentLanguage();
-        String currentLanguage = "en-US";
-        translationsModel.changeLanguage(currentLanguage);
+        translationsModel.changeLanguage("it-IT");
     }
 
     public static TranslationController getInstance() {

@@ -1,16 +1,13 @@
 package ch.supsi.os.frontend.view;
 
-import ch.supsi.os.frontend.controller.AboutEventHandler;
 import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.controller.PreferencesEventHandler;
-import ch.supsi.os.frontend.model.AboutModelInterface;
 import ch.supsi.os.frontend.model.AbstractModel;
-import ch.supsi.os.frontend.model.PreferencesModelInterface;
+import ch.supsi.os.frontend.model.EditorAppModelInterface;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
@@ -32,7 +29,7 @@ public class PreferencesView implements AdditionalStageInterface{
 
     private Stage stage;
 
-    private PreferencesModelInterface preferencesModel;
+    private EditorAppModelInterface preferencesModel;
     private PreferencesEventHandler preferencesEventHandler;
 
     private static PreferencesView myself;
@@ -72,7 +69,7 @@ public class PreferencesView implements AdditionalStageInterface{
     @Override
     public void initialize(EventHandler eventHandler, AbstractModel model) {
         preferencesEventHandler = (PreferencesEventHandler) eventHandler;
-        preferencesModel = (PreferencesModelInterface) model;
+        preferencesModel = (EditorAppModelInterface) model;
 
         // Configura il ToggleGroup per i RadioButton del tema
         themeToggleGroup = new ToggleGroup();

@@ -1,9 +1,7 @@
 package ch.supsi.os.frontend.controller;
 
-import ch.supsi.os.frontend.MainFX;
-import ch.supsi.os.frontend.model.PreferencesModel;
-import ch.supsi.os.frontend.model.PreferencesModelInterface;
-import javafx.application.Application;
+import ch.supsi.os.frontend.model.EditorAppModel;
+import ch.supsi.os.frontend.model.EditorAppModelInterface;
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
@@ -11,21 +9,20 @@ import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 
 import java.util.Optional;
-import java.util.prefs.Preferences;
 
-public class PreferencesController implements PreferencesEventHandler{
-    private static PreferencesController myself;
-    private final PreferencesModelInterface preferencesModel;
+public class PreferencesControllerFront implements PreferencesEventHandler{
+    private static PreferencesControllerFront myself;
+    private final EditorAppModelInterface preferencesModel;
 
-    public static PreferencesController getInstance() {
+    public static PreferencesControllerFront getInstance() {
         if (myself == null) {
-            myself = new PreferencesController();
+            myself = new PreferencesControllerFront();
         }
         return myself;
     }
 
-    public PreferencesController() {
-        this.preferencesModel = PreferencesModel.getInstance();
+    public PreferencesControllerFront() {
+        this.preferencesModel = EditorAppModel.getInstance();
     }
 
     @Override
@@ -40,10 +37,10 @@ public class PreferencesController implements PreferencesEventHandler{
         alert.setHeaderText("Le modifiche per essere applicate necessitano il riavvio del programma.");
         ButtonType okButton = new ButtonType("Ok", ButtonBar.ButtonData.YES);
         Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get().equals(okButton)) {
-            Platform.exit();
-            alert.close();
+        if (result.isPresent() && result.get() == okButton) {
+
             stage.close();
+            Platform.exit();
         }
     }
 }
