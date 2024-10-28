@@ -59,10 +59,12 @@ public class LogView implements UncontrolledFxView {
     public void update() {
         ArrayList<String> messages = logModel.getMessagesList();
 
-        if (!messages.isEmpty()) {
-            String lastMessage = messages.get(messages.size() - 1);
-            log.getItems().add(0, lastMessage); // Aggiunge l'ultimo messaggio in cima alla ListView
+        // Cancella gli elementi esistenti e aggiorna con i nuovi in ordine inverso
+        log.getItems().clear();
+        for (int i = messages.size() - 1; i >= 0; i--) {
+            log.getItems().add(messages.get(i));
         }
     }
+
 
 }

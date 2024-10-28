@@ -31,7 +31,7 @@ public class PipelineController implements PipelineEventHandler {
 
     }
 
-
+    
     public void addPipelineLine(String transformation) {
         pipelineModel.addTransformation(transformation);
         if (pipelineView != null) {
@@ -52,6 +52,6 @@ public class PipelineController implements PipelineEventHandler {
     public void run() {
         pipelineModel.runPipeline();
         imageViewer.update();
-        logControllerFront.addMessageToModel("pipeline executed");
+        logControllerFront.addMessageToModel(translationService.translate("log.run"));
     }
 }
