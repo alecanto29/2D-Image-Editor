@@ -40,8 +40,8 @@ public class TranslationService {
         pipelineView.setRunButton(translationController.translate("pipeline.run"));
     }
 
-    public String translateTransformationName(String transformationKey) {
-        return translationController.translate(transformationKey);
+    public String translate(String string) {
+        return translationController.translate(string);
     }
 
 }
