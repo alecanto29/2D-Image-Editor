@@ -32,7 +32,7 @@ public class PBM implements IOinterface{
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 int pixelValue = scanner.nextInt();
-                int colorValue = (pixelValue == 1) ? 255 : 0;
+                int colorValue = (pixelValue == 1) ? 0 : 255;
                 imageMatrix[i][j] = new PixelModel(colorValue);
             }
         }
@@ -57,7 +57,7 @@ public class PBM implements IOinterface{
                     PixelModel pixel = matrix[i][j];
 
                     // Se il valore del rosso è 255, trattiamo come nero, altrimenti bianco
-                    int binaryValue = pixel.getR() < 127 ? 0 : 1;
+                    int binaryValue = pixel.getR() < 127 ? 1 : 0;
                     writer.write(binaryValue + " ");
                 }
                 writer.newLine();  // Aggiungi newline alla fine di ogni riga
