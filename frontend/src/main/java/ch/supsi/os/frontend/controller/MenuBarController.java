@@ -46,9 +46,17 @@ public class MenuBarController implements MenuBarEventHandler {
     @Override
     public void open() {
         FileChooser fileChooser = new FileChooser();
+        List<String> compatibilityExtensions = imageModelFront.getExtensions();
+
+        List<String> formattedExtensions = new ArrayList<>();
+        for (String ext : compatibilityExtensions) {
+            formattedExtensions.add("*." + ext);  // Converte in "*.estensione"
+        }
 
         // Imposta filtri opzionali per i file
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Immagini", "*.pbm", "*.pgm", "*.ppm"));
+        fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Immagini", formattedExtensions)
+        );
 
         // Ottieni lo Stage dal MenuBarView
         Stage stage = (Stage) menuBarView.getNode().getScene().getWindow();
@@ -74,7 +82,7 @@ public class MenuBarController implements MenuBarEventHandler {
 
     @Override
     public void saveAs() {
-        List<String> compatibleExtensions = imageModelFront.getCompatibility();
+        List<String> compatibleExtensions = imageModelFront.getExtensions();
 
         // Crea il file chooser
         FileChooser fileChooser = new FileChooser();

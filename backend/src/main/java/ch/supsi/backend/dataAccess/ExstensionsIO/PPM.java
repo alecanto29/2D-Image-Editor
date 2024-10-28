@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Scanner;
 
-@Compatibility({"ppm", "pgm", "pbm"})
+
 public class PPM implements IOinterface{
     private final static String MAGIC_NUMBER = "P3";
     private final static String FORMAT = "ppm";

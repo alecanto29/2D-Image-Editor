@@ -31,8 +31,8 @@ public class ImageModelFront extends AbstractModel implements ImageModelFrontInt
     }
 
     @Override
-    public List<String> getCompatibility(){
-        return imageControllerBack.getCompatibility();
+    public List<String> getExtensions(){
+        return imageControllerBack.getExtensions();
     }
 
     @Override

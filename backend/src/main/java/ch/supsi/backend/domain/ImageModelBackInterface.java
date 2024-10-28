@@ -7,6 +7,6 @@ public interface ImageModelBackInterface {
     String getImagePath();
     void setPixelMatrix(String path);
     void updatePixelMatrix(PixelModel[][] newPixelMatrix);
-    List<String> getCompatibility();
+    List<String> getExtensions();
     void saveImage(String exportPath);
 }
