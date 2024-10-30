@@ -22,6 +22,12 @@ public class MenuBarView implements ControlledFxView{
     private Menu fileMenu;
 
     @FXML
+    private Menu preferencesMenu;
+
+    @FXML
+    private Menu aboutMenu;
+
+    @FXML
     private MenuItem preferencesMenuItem; // Corretto da Menu a MenuItem
     @FXML
     private MenuItem aboutMenuItem; // Corretto da Menu a MenuItem
@@ -84,13 +90,21 @@ public class MenuBarView implements ControlledFxView{
         fileMenu.setText(text);
     }
 
-//    public void setEditMenuText(String text) {
-//        editMenu.setText(text);
-//    }
-//
-//    public void setHelpMenuText(String text) {
-//        helpMenu.setText(text);
-//    }
+    public void setPreferencesMenu(String text) {
+        preferencesMenu.setText(text);
+    }
+
+    public void setAboutMenu(String text) {
+        aboutMenu.setText(text);
+    }
+
+    public void setEditMenuText(String text) {
+        preferencesMenuItem.setText(text);
+    }
+
+   public void setHelpMenuText(String text) {
+       aboutMenuItem.setText(text);
+    }
 
     public void setOpenMenuItemText(String text) {
         openMenuItem.setText(text);

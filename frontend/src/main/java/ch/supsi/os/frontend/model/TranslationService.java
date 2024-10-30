@@ -25,8 +25,8 @@ public class TranslationService {
     public void updateMenuBar(MenuBarView menuBarView) {
 
         menuBarView.setFileMenuText(translationController.translate("menu.file"));
-//        menuBarView.setEditMenuText(translationController.translate("menu.edit"));
-//        menuBarView.setHelpMenuText(translationController.translate("menu.help"));
+        menuBarView.setPreferencesMenu(translationController.translate("menu.edit"));
+        menuBarView.setAboutMenu(translationController.translate("menu.help"));
         menuBarView.setOpenMenuItemText(translationController.translate("menu.open"));
         menuBarView.setSaveMenuItemText(translationController.translate("menu.save"));
         menuBarView.setSaveAsMenuItemText(translationController.translate("menu.saveAs"));
