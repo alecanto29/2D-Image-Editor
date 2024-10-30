@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Scanner;
 
-@Compatibility({"pbm"})
+
 public class PBM implements IOinterface{
     private final static String MAGIC_NUMBER = "P1";
     private final static String FORMAT = "pbm";

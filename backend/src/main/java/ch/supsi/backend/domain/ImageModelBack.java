@@ -1,12 +1,12 @@
 package ch.supsi.backend.domain;
 
-import ch.supsi.backend.dataAccess.ExstensionsIO.Compatibility;
 import ch.supsi.backend.dataAccess.ExstensionsIO.IOinterface;
 import ch.supsi.backend.dataAccess.ImageIO;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 public class ImageModelBack implements ImageModelBackInterface {
 
@@ -24,20 +24,16 @@ public class ImageModelBack implements ImageModelBackInterface {
     }
 
     @Override
-    public List<String> getCompatibility() {
+    public List<String> getExtensions() {
         List<String> compatibilityExtensions = new ArrayList<>();
         try {
-            // Ottieni la classe dell'oggetto che ha processato il formato dell'immagine
-            IOinterface identifiedInstance = imageIO.getIdentifiedClass(imageIO.readMagicNumber(imagePath));
+            // Ottieni tutte le classi che implementano IOinterface tramite imageIO
+            Set<Class<? extends IOinterface>> ioClasses = imageIO.getIoClasses();
 
-            // Recupera le annotazioni di compatibilità della classe identificata
-            Compatibility compatibility = identifiedInstance.getClass().getAnnotation(Compatibility.class);
-
-            if (compatibility != null) {
-                // Aggiungi tutte le estensioni di compatibilità alla lista
-                for (String ext : compatibility.value()) {
-                    compatibilityExtensions.add(ext);
-                }
+            // Per ciascuna classe, crea un'istanza e aggiungi il formato alla lista delle estensioni
+            for (Class<? extends IOinterface> ioClass : ioClasses) {
+                IOinterface ioInstance = ioClass.getDeclaredConstructor().newInstance();  // Crea un'istanza della classe
+                compatibilityExtensions.add(ioInstance.getFormat());  // Aggiunge il formato
             }
         } catch (Exception e) {
             e.printStackTrace();

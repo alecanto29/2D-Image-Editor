@@ -32,6 +32,10 @@ public class ImageIO implements ImageIOInterface{
         return instance;
     }
 
+    public Set<Class<? extends IOinterface>> getIoClasses() {
+        return ioClasses;
+    }
+
     // Usa Reflections per trovare automaticamente tutte le classi che implementano IOinterface
     private void populateIOClasses() {
         Reflections reflections = new Reflections("ch.supsi.backend.dataAccess.ExstensionsIO");

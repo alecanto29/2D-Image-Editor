@@ -8,6 +8,6 @@ public interface ImageModelFrontInterface {
     void ImageAbstraction(String filePath);
     PixelModel[][] getImage();
     String getImagePath();
-    List<String> getCompatibility();
+    List<String> getExtensions();
     void saveImage(String exportPath);
 }

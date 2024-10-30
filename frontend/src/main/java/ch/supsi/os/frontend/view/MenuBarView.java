@@ -6,12 +6,12 @@ import ch.supsi.os.frontend.controller.MenuBarEventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.MenuItem;
+import javafx.scene.control.*;
+import javafx.stage.Modality;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Optional;
 
 public class MenuBarView implements ControlledFxView{
 
@@ -106,6 +106,7 @@ public class MenuBarView implements ControlledFxView{
        aboutMenuItem.setText(text);
     }
 
+
     public void setOpenMenuItemText(String text) {
         openMenuItem.setText(text);
     }
@@ -129,7 +130,6 @@ public class MenuBarView implements ControlledFxView{
     public void setAboutMenuItemText(String text) {
         aboutMenuItem.setText(text);
     }
-
 
     @Override
     public void update() {

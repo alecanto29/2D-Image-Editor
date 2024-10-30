@@ -30,8 +30,8 @@ public class ImageControllerBack {
         return imageModelBack.getImagePath();
     }
 
-    public List<String> getCompatibility(){
-        return imageModelBack.getCompatibility();
+    public List<String> getExtensions(){
+        return imageModelBack.getExtensions();
     }
 
     public void saveImage(String exportPath){

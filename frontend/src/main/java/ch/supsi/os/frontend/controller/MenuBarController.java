@@ -4,6 +4,9 @@ import ch.supsi.os.frontend.model.ImageModelFront;
 import ch.supsi.os.frontend.model.ImageModelFrontInterface;
 import ch.supsi.os.frontend.model.TranslationService;
 import ch.supsi.os.frontend.view.*;
+import javafx.application.Platform;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
@@ -11,10 +14,7 @@ import javafx.stage.Stage;
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.io.File;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class MenuBarController implements MenuBarEventHandler {
     private static MenuBarController myself;
@@ -53,9 +53,17 @@ public class MenuBarController implements MenuBarEventHandler {
     @Override
     public void open() {
         FileChooser fileChooser = new FileChooser();
+        List<String> compatibilityExtensions = imageModelFront.getExtensions();
+
+        List<String> formattedExtensions = new ArrayList<>();
+        for (String ext : compatibilityExtensions) {
+            formattedExtensions.add("*." + ext);  // Converte in "*.estensione"
+        }
 
         // Imposta filtri opzionali per i file
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Immagini", "*.pbm", "*.pgm", "*.ppm"));
+        fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Immagini", formattedExtensions)
+        );
 
         // Ottieni lo Stage dal MenuBarView
         Stage stage = (Stage) menuBarView.getNode().getScene().getWindow();
@@ -83,7 +91,7 @@ public class MenuBarController implements MenuBarEventHandler {
 
     @Override
     public void saveAs() {
-        List<String> compatibleExtensions = imageModelFront.getCompatibility();
+        List<String> compatibleExtensions = imageModelFront.getExtensions();
 
         // Crea il file chooser
         FileChooser fileChooser = new FileChooser();
@@ -136,7 +144,21 @@ public class MenuBarController implements MenuBarEventHandler {
 
     @Override
     public void quit() {
+            // Crea una finestra di dialogo di conferma
+            Alert quitConfirmation = new Alert(Alert.AlertType.CONFIRMATION);
+            quitConfirmation.setTitle("Conferma uscita");
+            quitConfirmation.setHeaderText("Sei sicuro di voler uscire?");
+            quitConfirmation.setContentText("Vuoi veramente chiudere l'applicazione?");
 
+            // Mostra la finestra e attendi l'input dell'utente
+            Optional<ButtonType> result = quitConfirmation.showAndWait();
+            if (result.isPresent() && result.get() == ButtonType.OK) {
+                // Se l'utente ha scelto "OK", chiudi l'applicazione
+                Platform.exit();
+            } else {
+                // Se l'utente ha scelto "Cancel" o chiude il dialogo, non fare nulla
+                quitConfirmation.close();
+            }
     }
 
     @Override
