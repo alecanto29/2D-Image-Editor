@@ -28,10 +28,17 @@ public class EditorAppModel extends AbstractModel implements EditorAppModelInter
         //se la stringa è light, si salva direttamente la path del css light così quando si caricano le preferenze si ha già l'accesso al css
         //switch per salvare sigle lingue
 
-        switch (language) {
-            case "inglese": preferencesMap.put("language", "en-US");
-            case "italiano": preferencesMap.put("language", "it-IT");
+        switch (language.toLowerCase()) {
+            case "inglese":
+                preferencesMap.put("language", "en-US");
+                break;
+            case "italiano":
+                preferencesMap.put("language", "it-IT");
+                break;
+            default:
+                break;
         }
+
 
         preferencesMap.put("theme", theme);
         preferencesController.savePreferences(preferencesMap);

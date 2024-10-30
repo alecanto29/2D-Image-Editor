@@ -43,7 +43,7 @@ public class PreferenceModel implements PreferenceModelInterface {
             return null;
         }
 
-        return userPreferences.get(key);
+        return userPreferences.getOrDefault(key, null);
     }
 
     @Override

@@ -5,17 +5,18 @@ import ch.supsi.backend.domain.PreferenceModelInterface;
 import ch.supsi.backend.domain.TranslationModel;
 import ch.supsi.backend.domain.TranslationModelInterface;
 
+import java.sql.SQLOutput;
 import java.util.ResourceBundle;
 
 public class TranslationController {
     private static TranslationController myself;
 
     private final TranslationModelInterface translationsModel = TranslationModel.getInstance();
-    //private final PreferenceModelInterface preferencesModel = PreferenceModel.getInstance();
+    private final PreferenceModelInterface preferencesModel = PreferenceModel.getInstance();
 
     protected TranslationController() {
-        //String currentLanguage = preferencesModel.getCurrentLanguage();
-        translationsModel.changeLanguage("it-IT");
+        String currentLanguage = preferencesModel.getCurrentLanguage();
+        translationsModel.changeLanguage(currentLanguage);
     }
 
     public static TranslationController getInstance() {

@@ -37,10 +37,8 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
         alert.setHeaderText("Le modifiche per essere applicate necessitano il riavvio del programma.");
         ButtonType okButton = new ButtonType("Ok", ButtonBar.ButtonData.YES);
         Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get() == okButton) {
-
+        if (result.isPresent() && result.get().getText().equals("OK")) {
             stage.close();
-            Platform.exit();
         }
     }
 }

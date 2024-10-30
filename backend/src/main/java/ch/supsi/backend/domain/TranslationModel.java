@@ -41,6 +41,10 @@ public class TranslationModel implements TranslationModelInterface {
         translations = new Properties();
         translationBundle = dataAccess.getTranslations(Locale.forLanguageTag(languageTag));
 
+        if (translationBundle == null) {
+            throw new RuntimeException("Translation bundle not found for language tag: " + languageTag);
+        }
+
         for (String key : translationBundle.keySet()) {
             translations.put(key, translationBundle.getString(key));
         }

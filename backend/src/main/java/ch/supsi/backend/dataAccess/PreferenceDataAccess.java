@@ -14,7 +14,7 @@ public class PreferenceDataAccess implements PreferencesDataAccessInterface {
     private static final String userHomeDirectory = System.getProperty("user.home");
     private static final String preferencesDirectory = ".2DImageEditor";
     private static final String preferencesFile = "preferences.properties";
-    public static PreferenceDataAccess dao;
+    private static PreferenceDataAccess dao;
     private static Properties userPreferences;
 
     // protected default constructor to avoid a new instance being requested from clients
@@ -120,7 +120,7 @@ public class PreferenceDataAccess implements PreferencesDataAccessInterface {
         userPreferences = this.loadDefaultPreferences();
 
         // Controllo aggiunto: verifica se la creazione del file è riuscita
-        if (this.createUserPreferencesFile(userPreferences)) {
+        if (!this.createUserPreferencesFile(userPreferences)) {
             // Puoi lanciare un'eccezione, loggare un messaggio o gestire l'errore come preferisci
             throw new RuntimeException("Errore nella creazione del file delle preferenze utente.");
         }
