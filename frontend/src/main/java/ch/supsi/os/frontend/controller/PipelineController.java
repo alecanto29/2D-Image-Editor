@@ -12,6 +12,8 @@ public class PipelineController implements PipelineEventHandler {
     private final PipelineModelFrontInterface pipelineModel;
     private final ControlledFxView pipelineView;
     private final UncontrolledFxView imageViewer;
+    private final LogControllerFront logControllerFront;
+    private final TranslationService translationService;
 
     public static PipelineController getInstance() {
         if (myself == null) {
@@ -24,10 +26,12 @@ public class PipelineController implements PipelineEventHandler {
         this.pipelineModel = PipelineModelFront.getInstance();
         this.pipelineView = PipelineView.getInstance();
         this.imageViewer = ImageViewerView.getInstance();
+        this.logControllerFront = LogControllerFront.getInstance();
+        this.translationService = TranslationService.getInstance();
 
     }
 
-
+    
     public void addPipelineLine(String transformation) {
         pipelineModel.addTransformation(transformation);
         if (pipelineView != null) {
@@ -41,11 +45,13 @@ public class PipelineController implements PipelineEventHandler {
     public void cancelPipeline() {
         pipelineModel.clearPipeline();
         pipelineView.update();
+        logControllerFront.addMessageToModel(translationService.translate("log.cancel"));
     }
 
     @Override
     public void run() {
         pipelineModel.runPipeline();
         imageViewer.update();
+        logControllerFront.addMessageToModel(translationService.translate("log.run"));
     }
 }

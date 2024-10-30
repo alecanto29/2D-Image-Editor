@@ -15,7 +15,7 @@ public class MainFX extends Application {
     private final AbstractModel pipelineModel;
     private final AbstractModel avTrasformationModel;
     private final AbstractModel imageModel;
-    //private final AbstractModel logModel;
+    private final AbstractModel logModel;
     private final AbstractModel aboutModel;
     private final AbstractModel preferencesModel;
 
@@ -40,7 +40,7 @@ public class MainFX extends Application {
         pipelineModel = PipelineModelFront.getInstance();
         avTrasformationModel = AvTransformationModelFront.getInstance();
         imageModel = ImageModelFront.getInstance();
-        //logModel = LogModel.getInstance();
+        logModel = LogModel.getInstance();
         aboutModel = AboutModel.getInstance();
         preferencesModel = PreferencesModel.getInstance();
 
@@ -67,7 +67,7 @@ public class MainFX extends Application {
         this.pipelineView.initialize(this.pipelineEventHandler, this.pipelineModel);
         this.avTransformationView.initialize(this.avTrasformationEventHandler, this.avTrasformationModel);
         this.imageViewerView.initialize(this.imageModel);
-        //this.logView.initialize(this.logModel);
+        this.logView.initialize(this.logModel);
         this.menuBarView.initialize(menuBarEventHandler, null);
         this.aboutView.initialize(this.aboutEventHandler, aboutModel);
         this.preferencesView.initialize(preferencesController, preferencesModel);

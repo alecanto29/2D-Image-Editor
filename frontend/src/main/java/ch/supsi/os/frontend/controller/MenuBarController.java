@@ -2,6 +2,7 @@ package ch.supsi.os.frontend.controller;
 
 import ch.supsi.os.frontend.model.ImageModelFront;
 import ch.supsi.os.frontend.model.ImageModelFrontInterface;
+import ch.supsi.os.frontend.model.TranslationService;
 import ch.supsi.os.frontend.view.*;
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
@@ -26,6 +27,10 @@ public class MenuBarController implements MenuBarEventHandler {
     private final ControlledFxView menuBarView;
     private final AdditionalStageInterface aboutView;
     private final AdditionalStageInterface preferencesView;
+    private final LogControllerFront logControllerFront;
+
+    //SERVICE
+    private final TranslationService translationService;
 
     public static MenuBarController getInstance() {
         if (myself == null) {
@@ -41,6 +46,8 @@ public class MenuBarController implements MenuBarEventHandler {
         this.menuBarView = MenuBarView.getInstance();
         this.aboutView = AboutView.getInstance();
         this.preferencesView = PreferencesView.getInstance();
+        this.logControllerFront = LogControllerFront.getInstance();
+        this.translationService = TranslationService.getInstance();
     }
 
     @Override
@@ -69,6 +76,7 @@ public class MenuBarController implements MenuBarEventHandler {
 
             imageModelFront.ImageAbstraction(filePath);
             imageView.update();
+            logControllerFront.addMessageToModel(translationService.translate("log.open") + filePath);
 
         } else {
             System.out.println("Nessun file selezionato.");
@@ -78,6 +86,7 @@ public class MenuBarController implements MenuBarEventHandler {
     @Override
     public void save() {
         imageModelFront.saveImage(imageModelFront.getImagePath());
+        logControllerFront.addMessageToModel(translationService.translate("log.save"));
     }
 
     @Override
