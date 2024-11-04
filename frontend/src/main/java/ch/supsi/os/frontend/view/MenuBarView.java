@@ -73,6 +73,10 @@ public class MenuBarView implements ControlledFxView{
     public void initialize(EventHandler eventHandler, AbstractModel model) {
         this.createBehaviour();
         this.menuBarEventHandler = (MenuBarEventHandler) eventHandler;
+
+        //disabilita i pulsanti save e save as all'avvio dell'applicazione
+        this.saveMenuItem.setDisable(true);
+        this.saveAsMenuItem.setDisable(true);
     }
 
     private void createBehaviour() {

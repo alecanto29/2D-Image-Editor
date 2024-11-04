@@ -55,6 +55,9 @@ public class AvTrasformationView implements ControlledFxView {
         avTrasformationEventHandler = (AvTrasformationEventHandler) eventHandler;
         avTrasformationModel = (AvTransformationModelFront) model;
         update();
+
+        //disabilita la list view all'avvio (impossibilità di aggiungere trasformazioni alla pipeline)
+        this.transformations_ListView.setDisable(true);
     }
 
     private HBox createTransformationHBox(String transformation) {
