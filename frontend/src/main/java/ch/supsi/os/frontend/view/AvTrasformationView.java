@@ -77,6 +77,10 @@ public class AvTrasformationView implements ControlledFxView {
         return hbox;
     }
 
+    public void enableListView(boolean enable) {
+        transformations_ListView.setDisable(enable);
+    }
+
     @Override
     public Node getNode() {
         return this.vbox;

@@ -20,10 +20,13 @@ public class OpenController implements OpenEventHandler{
     //VIEW
     private final UncontrolledFxView imageView;
     private final ControlledFxView menuBarView;
-    private final LogControllerFront logControllerFront;
 
     //SERVICE
     private final TranslationService translationService;
+    private final LogControllerFront logControllerFront;
+
+    //MEDIATOR
+    private final ButtonsMediator buttonsMediator;
 
     public OpenController() {
         this.imageModelFront = ImageModelFront.getInstance();
@@ -31,6 +34,7 @@ public class OpenController implements OpenEventHandler{
         this.menuBarView = MenuBarView.getInstance();
         this.logControllerFront = LogControllerFront.getInstance();
         this.translationService = TranslationService.getInstance();
+        this.buttonsMediator = ButtonsMediator.getInstance();
     }
 
     public static OpenController getInstance() {
@@ -69,6 +73,8 @@ public class OpenController implements OpenEventHandler{
             imageView.update();
             logControllerFront.addMessageToModel(translationService.translate("log.open") + filePath);
 
+            //abilita i pulsanti al termine del caricamento dell'immagine
+            buttonsMediator.enableButtons(false);
         } else {
             System.out.println("Nessun file selezionato.");
         }

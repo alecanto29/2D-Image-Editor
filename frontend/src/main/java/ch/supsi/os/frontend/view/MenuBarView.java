@@ -97,6 +97,11 @@ public class MenuBarView implements ControlledFxView{
         this.aboutMenuItem.setOnAction(event -> this.aboutEventHandler.about());
     }
 
+    public void enableSaveButtons(boolean enable) {
+        saveMenuItem.setDisable(enable);
+        saveAsMenuItem.setDisable(enable);
+    }
+
     public void setFileMenuText(String text) {
         fileMenu.setText(text);
     }

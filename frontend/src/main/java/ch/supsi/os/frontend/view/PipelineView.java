@@ -61,6 +61,9 @@ public class PipelineView implements ControlledFxView {
         pipeline_ListView.setSelectionModel(new EmptySelectionModel<>());
         this.pipelineEventHandler = (PipelineEventHandler) eventHandler[0];
         this.pipelineModelFront = (PipelineModelFrontInterface) model;
+
+        //disabilita pulsante cancella all'avvio
+        this.cancelButton.setDisable(true);
     }
 
     private void createBehaviour() {
@@ -81,6 +84,9 @@ public class PipelineView implements ControlledFxView {
         this.runButton.setText(text);
     }
 
+    public void enableCancelButton(boolean enable) {
+        cancelButton.setDisable(enable);
+    }
 
     @Override
     public void update() {
