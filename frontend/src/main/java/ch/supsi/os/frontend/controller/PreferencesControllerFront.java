@@ -2,6 +2,8 @@ package ch.supsi.os.frontend.controller;
 
 import ch.supsi.os.frontend.model.EditorAppModel;
 import ch.supsi.os.frontend.model.EditorAppModelInterface;
+import ch.supsi.os.frontend.view.AdditionalStageInterface;
+import ch.supsi.os.frontend.view.PreferencesView;
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
@@ -13,6 +15,7 @@ import java.util.Optional;
 public class PreferencesControllerFront implements PreferencesEventHandler{
     private static PreferencesControllerFront myself;
     private final EditorAppModelInterface preferencesModel;
+    private final AdditionalStageInterface preferencesView;
 
     public static PreferencesControllerFront getInstance() {
         if (myself == null) {
@@ -23,6 +26,7 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
 
     public PreferencesControllerFront() {
         this.preferencesModel = EditorAppModel.getInstance();
+        this.preferencesView = PreferencesView.getInstance();
     }
 
     @Override
@@ -40,5 +44,10 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
         if (result.isPresent() && result.get().getText().equals("OK")) {
             stage.close();
         }
+    }
+
+    @Override
+    public void preference() {
+        preferencesView.getStage().show();
     }
 }

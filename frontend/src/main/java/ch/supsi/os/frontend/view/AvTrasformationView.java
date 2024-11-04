@@ -50,9 +50,9 @@ public class AvTrasformationView implements ControlledFxView {
     }
 
     @Override
-    public void initialize(EventHandler eventHandler, AbstractModel model) {
+    public void initialize(AbstractModel model, EventHandler... eventHandler) {
         transformations_ListView.setSelectionModel(new EmptySelectionModel<>());
-        avTrasformationEventHandler = (AvTrasformationEventHandler) eventHandler;
+        avTrasformationEventHandler = (AvTrasformationEventHandler) eventHandler[0];
         avTrasformationModel = (AvTransformationModelFront) model;
         update();
     }

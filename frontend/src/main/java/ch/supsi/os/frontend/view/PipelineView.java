@@ -56,10 +56,10 @@ public class PipelineView implements ControlledFxView {
     }
 
     @Override
-    public void initialize(EventHandler eventHandler, AbstractModel model) {
+    public void initialize(AbstractModel model, EventHandler... eventHandler) {
         createBehaviour();
         pipeline_ListView.setSelectionModel(new EmptySelectionModel<>());
-        this.pipelineEventHandler = (PipelineEventHandler) eventHandler;
+        this.pipelineEventHandler = (PipelineEventHandler) eventHandler[0];
         this.pipelineModelFront = (PipelineModelFrontInterface) model;
     }
 

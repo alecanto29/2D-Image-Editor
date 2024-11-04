@@ -1,0 +1,76 @@
+package ch.supsi.os.frontend.controller;
+
+import ch.supsi.os.frontend.model.ImageModelFront;
+import ch.supsi.os.frontend.model.ImageModelFrontInterface;
+import ch.supsi.os.frontend.model.TranslationService;
+import ch.supsi.os.frontend.view.*;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
+public class OpenController implements OpenEventHandler{
+
+    static OpenController myself;
+    //MODEL
+    private final ImageModelFrontInterface imageModelFront;
+
+    //VIEW
+    private final UncontrolledFxView imageView;
+    private final ControlledFxView menuBarView;
+    private final LogControllerFront logControllerFront;
+
+    //SERVICE
+    private final TranslationService translationService;
+
+    public OpenController() {
+        this.imageModelFront = ImageModelFront.getInstance();
+        this.imageView = ImageViewerView.getInstance();
+        this.menuBarView = MenuBarView.getInstance();
+        this.logControllerFront = LogControllerFront.getInstance();
+        this.translationService = TranslationService.getInstance();
+    }
+
+    public static OpenController getInstance() {
+        if (myself == null) {
+            myself = new OpenController();
+        }
+        return myself;
+    }
+
+
+    @Override
+    public void open() {
+        FileChooser fileChooser = new FileChooser();
+        List<String> compatibilityExtensions = imageModelFront.getExtensions();
+
+        List<String> formattedExtensions = new ArrayList<>();
+        for (String ext : compatibilityExtensions) {
+            formattedExtensions.add("*." + ext);  // Converte in "*.estensione"
+        }
+
+        // Imposta filtri opzionali per i file
+        fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Immagini", formattedExtensions)
+        );
+
+        // Ottieni lo Stage dal MenuBarView
+        Stage stage = (Stage) menuBarView.getNode().getScene().getWindow();
+
+        // Mostra la finestra di dialogo per selezionare un file
+        File selectedFile = fileChooser.showOpenDialog(stage);
+
+        if (selectedFile != null) {
+            String filePath = selectedFile.getAbsolutePath();
+
+            imageModelFront.ImageAbstraction(filePath);
+            imageView.update();
+            logControllerFront.addMessageToModel(translationService.translate("log.open") + filePath);
+
+        } else {
+            System.out.println("Nessun file selezionato.");
+        }
+    }
+}

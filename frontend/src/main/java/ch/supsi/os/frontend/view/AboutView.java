@@ -74,8 +74,8 @@ public class AboutView implements AdditionalStageInterface {
     }
 
     @Override
-    public void initialize(EventHandler eventHandler, AbstractModel model) {
-        aboutEventHandler = (AboutEventHandler) eventHandler;
+    public void initialize(AbstractModel model, EventHandler... eventHandler) {
+        aboutEventHandler = (AboutEventHandler) eventHandler[0];
         aboutModel = (AboutModelInterface) model;
         this.createBehaviour();
         update();

@@ -1,8 +1,7 @@
 package ch.supsi.os.frontend.view;
 
-import ch.supsi.os.frontend.controller.EventHandler;
+import ch.supsi.os.frontend.controller.*;
 import ch.supsi.os.frontend.model.AbstractModel;
-import ch.supsi.os.frontend.controller.MenuBarEventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -11,6 +10,8 @@ import javafx.stage.Modality;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public class MenuBarView implements ControlledFxView{
@@ -42,7 +43,13 @@ public class MenuBarView implements ControlledFxView{
     private MenuItem quitMenuItem;
 
 
-    private MenuBarEventHandler menuBarEventHandler;
+    private PersistenceEventHandler persistenceEventHandler;
+    private OpenEventHandler openEventHandler;
+    private QuitEventHandler quitEventHandler;
+    private PreferencesEventHandler preferencesEventHandler;
+    private AboutEventHandler aboutEventHandler;
+
+
     private static MenuBarView myself;
 
     public static MenuBarView getInstance() {
@@ -70,20 +77,24 @@ public class MenuBarView implements ControlledFxView{
     }
 
     @Override
-    public void initialize(EventHandler eventHandler, AbstractModel model) {
+    public void initialize(AbstractModel model, EventHandler... eventHandler) {
         this.createBehaviour();
-        this.menuBarEventHandler = (MenuBarEventHandler) eventHandler;
+        this.persistenceEventHandler = (PersistenceEventHandler) eventHandler[0];
+        this.openEventHandler = (OpenEventHandler) eventHandler[1];
+        this.quitEventHandler = (QuitEventHandler) eventHandler[2];
+        this.preferencesEventHandler = (PreferencesEventHandler) eventHandler[3];
+        this.aboutEventHandler = (AboutEventHandler) eventHandler[4];
     }
 
     private void createBehaviour() {
-        this.saveMenuItem.setOnAction(event -> this.menuBarEventHandler.save());
-        this.saveAsMenuItem.setOnAction(event -> this.menuBarEventHandler.saveAs());
-        this.openMenuItem.setOnAction(event -> this.menuBarEventHandler.open());
-        this.quitMenuItem.setOnAction(event -> this.menuBarEventHandler.quit());
+        this.saveMenuItem.setOnAction(event -> this.persistenceEventHandler.save());
+        this.saveAsMenuItem.setOnAction(event -> this.persistenceEventHandler.saveAs());
+        this.openMenuItem.setOnAction(event -> this.openEventHandler.open());
+        this.quitMenuItem.setOnAction(event -> this.quitEventHandler.quit());
 
-        this.preferencesMenuItem.setOnAction(event -> this.menuBarEventHandler.preference());
+        this.preferencesMenuItem.setOnAction(event -> this.preferencesEventHandler.preference());
 
-        this.aboutMenuItem.setOnAction(event -> this.menuBarEventHandler.about());
+        this.aboutMenuItem.setOnAction(event -> this.aboutEventHandler.about());
     }
 
     public void setFileMenuText(String text) {

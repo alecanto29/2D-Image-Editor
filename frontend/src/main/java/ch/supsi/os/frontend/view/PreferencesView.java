@@ -67,8 +67,8 @@ public class PreferencesView implements AdditionalStageInterface{
     }
 
     @Override
-    public void initialize(EventHandler eventHandler, AbstractModel model) {
-        preferencesEventHandler = (PreferencesEventHandler) eventHandler;
+    public void initialize(AbstractModel model, EventHandler... eventHandler) {
+        preferencesEventHandler = (PreferencesEventHandler) eventHandler[0];
         preferencesModel = (EditorAppModelInterface) model;
 
         // Configura il ToggleGroup per i RadioButton del tema

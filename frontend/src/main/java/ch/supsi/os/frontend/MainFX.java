@@ -29,9 +29,11 @@ public class MainFX extends Application {
 
     private final PipelineEventHandler pipelineEventHandler;
     private final AvTrasformationEventHandler avTrasformationEventHandler;
-    private final MenuBarEventHandler menuBarEventHandler;
+    private final OpenEventHandler openEventHandler;
+    private final QuitEventHandler quitEventHandler;
+    private final PersistenceEventHandler persistenceEventHandler;
     private final AboutEventHandler aboutEventHandler;
-    private final PreferencesEventHandler preferencesController;
+    private final PreferencesEventHandler preferencesEventHandler;
 
     private final TranslationService translationService;
 
@@ -54,23 +56,26 @@ public class MainFX extends Application {
         this.preferencesView = PreferencesView.getInstance();
 
         //CONTROLLERS
+
         this.pipelineEventHandler = PipelineController.getInstance();
         this.avTrasformationEventHandler = AvTransformationController.getInstance();
-        this.menuBarEventHandler = MenuBarController.getInstance();
+        this.openEventHandler = OpenController.getInstance();
+        this.quitEventHandler = QuitController.getInstance();
+        this.persistenceEventHandler = PersistenceController.getInstance();
         this.aboutEventHandler = AboutController.getInstance();
-        this.preferencesController = PreferencesControllerFront.getInstance();
+        this.preferencesEventHandler = PreferencesControllerFront.getInstance();
 
         //SERVICES
         this.translationService = TranslationService.getInstance();
 
         //SCAFFOLDING of M-V-C
-        this.pipelineView.initialize(this.pipelineEventHandler, this.pipelineModel);
-        this.avTransformationView.initialize(this.avTrasformationEventHandler, this.avTrasformationModel);
+        this.pipelineView.initialize(pipelineModel, this.pipelineEventHandler);
+        this.avTransformationView.initialize(avTrasformationModel, this.avTrasformationEventHandler);
         this.imageViewerView.initialize(this.imageModel);
         this.logView.initialize(this.logModel);
-        this.menuBarView.initialize(menuBarEventHandler, null);
-        this.aboutView.initialize(this.aboutEventHandler, aboutModel);
-        this.preferencesView.initialize(preferencesController, preferencesModel);
+        this.menuBarView.initialize(null,persistenceEventHandler, openEventHandler, quitEventHandler,preferencesEventHandler, aboutEventHandler);
+        this.aboutView.initialize(aboutModel, this.aboutEventHandler);
+        this.preferencesView.initialize(preferencesModel, preferencesEventHandler);
 
         translationService.updateMenuBar((MenuBarView) menuBarView);
         translationService.updatePipeLine((PipelineView) pipelineView);
