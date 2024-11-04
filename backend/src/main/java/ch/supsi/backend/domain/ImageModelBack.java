@@ -1,5 +1,6 @@
 package ch.supsi.backend.domain;
 
+import ch.supsi.backend.dataAccess.ExstensionsIO.Compatibility;
 import ch.supsi.backend.dataAccess.ExstensionsIO.IOinterface;
 import ch.supsi.backend.dataAccess.ImageIO;
 

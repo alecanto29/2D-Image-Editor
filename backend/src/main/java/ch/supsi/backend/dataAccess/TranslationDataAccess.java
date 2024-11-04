@@ -37,7 +37,7 @@ public class TranslationDataAccess implements TranslationDataAccessInterface{
     @Override
     public List<String> getSupportedLanguageTags() {
         Properties props = loadSupportedLanguageTags();
-        return new ArrayList<String>(props.values().size());
+        return new ArrayList<>(props.stringPropertyNames());
     }
 
     @Override
