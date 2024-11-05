@@ -1,38 +1,43 @@
 package ch.supsi.os.frontend.controller;
 
-
-import javafx.application.Platform;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.stage.Stage;
 
 import java.util.Optional;
 
 public class QuitController implements QuitEventHandler {
 
-    static QuitController myself;
+    private static QuitController myself;
+    private Stage primaryStage;
 
-    public static QuitController getInstance() {
+    private QuitController(Stage primaryStage) {
+        this.primaryStage = primaryStage;
+    }
+
+    public static QuitController getInstance(Stage primaryStage) {
         if (myself == null) {
-            myself = new QuitController();
+            myself = new QuitController(primaryStage);
+        } else if (primaryStage != null) {
+            // Se già esiste un'istanza, aggiorna il primary stage se passato come parametro
+            myself.primaryStage = primaryStage;
         }
         return myself;
     }
 
     @Override
     public void quit() {
-        // Crea una finestra di dialogo di conferma
         Alert quitConfirmation = new Alert(Alert.AlertType.CONFIRMATION);
         quitConfirmation.setTitle("Conferma uscita");
         quitConfirmation.setHeaderText("Sei sicuro di voler uscire?");
         quitConfirmation.setContentText("Vuoi veramente chiudere l'applicazione?");
 
-        // Mostra la finestra e attendi l'input dell'utente
         Optional<ButtonType> result = quitConfirmation.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            // Se l'utente ha scelto "OK", chiudi l'applicazione
-            Platform.exit();
+            if (primaryStage != null) {
+                primaryStage.close();
+            }
         } else {
-            // Se l'utente ha scelto "Cancel" o chiude il dialogo, non fare nulla
             quitConfirmation.close();
         }
     }
