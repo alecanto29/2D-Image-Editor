@@ -8,6 +8,12 @@
     <artifactId>frontend</artifactId>
     <version>1.0</version>
 
+    <scm>
+        <connection>scm:git:https://gitlab-edu.supsi.ch/dti-isin/labingsw/labingsw02/20242025/group02/os.git</connection>
+        <developerConnection>scm:git:https://gitlab-edu.supsi.ch/dti-isin/labingsw/labingsw02/20242025/group02/os.git</developerConnection>
+        <url>https://gitlab-edu.supsi.ch/dti-isin/labingsw/labingsw02/20242025/group02/os.git</url>
+    </scm>
+
     <dependencies>
         <dependency>
             <groupId>ch.supsi.os</groupId>
@@ -24,6 +30,11 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
             <version>17</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>1.7.36</version>
         </dependency>
     </dependencies>
 
