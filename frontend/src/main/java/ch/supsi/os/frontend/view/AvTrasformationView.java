@@ -4,7 +4,7 @@ import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.model.AbstractModel;
 import ch.supsi.os.frontend.model.AvTransformationModelFront;
 import ch.supsi.os.frontend.controller.AvTrasformationEventHandler;
-import ch.supsi.os.frontend.supportedClasses.EmptySelectionModel;
+import ch.supsi.os.frontend.util.EmptySelectionModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;

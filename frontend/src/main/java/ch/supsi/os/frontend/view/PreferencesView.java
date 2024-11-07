@@ -4,19 +4,22 @@ import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.controller.PreferencesEventHandler;
 import ch.supsi.os.frontend.model.AbstractModel;
 import ch.supsi.os.frontend.model.EditorAppModelInterface;
+import ch.supsi.os.frontend.util.StyleManager;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Objects;
 
 public class PreferencesView implements AdditionalStageInterface{
     @FXML
-    private BorderPane pane;
+    private BorderPane preferencesPane;
     @FXML
     private RadioButton lightThemeRadio;
     @FXML
@@ -31,6 +34,7 @@ public class PreferencesView implements AdditionalStageInterface{
 
     private EditorAppModelInterface preferencesModel;
     private PreferencesEventHandler preferencesEventHandler;
+    private static StyleManager styleManager;
 
     private static PreferencesView myself;
 
@@ -39,7 +43,7 @@ public class PreferencesView implements AdditionalStageInterface{
             myself = new PreferencesView();
 
             try {
-                URL fxmlUrl = AboutView.class.getResource("/fxml/Preferences.fxml");
+                URL fxmlUrl = PreferencesView.class.getResource("/fxml/Preferences.fxml");
                 if (fxmlUrl != null) {
                     FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
                     fxmlLoader.setController(myself);
@@ -47,8 +51,11 @@ public class PreferencesView implements AdditionalStageInterface{
 
                     // Creazione dello Stage dopo il caricamento del file FXML
                     myself.stage = new Stage();
-                    myself.stage.setScene(new Scene(myself.pane));
+                    Scene preferencesScene = new Scene(myself.preferencesPane);
+                    preferencesScene.getStylesheets().add(styleManager.getStyle());
+                    myself.stage.setScene(preferencesScene);
                     myself.stage.setTitle("Preferences");
+                    myself.stage.getIcons().add(styleManager.getSettingsIcon());
                 }
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -59,6 +66,7 @@ public class PreferencesView implements AdditionalStageInterface{
     }
 
     private PreferencesView() {
+        styleManager = StyleManager.getInstance();
     }
 
     @Override
@@ -71,11 +79,6 @@ public class PreferencesView implements AdditionalStageInterface{
         preferencesEventHandler = (PreferencesEventHandler) eventHandler[0];
         preferencesModel = (EditorAppModelInterface) model;
 
-        // Configura il ToggleGroup per i RadioButton del tema
-        themeToggleGroup = new ToggleGroup();
-        lightThemeRadio.setToggleGroup(themeToggleGroup);
-        darkThemeRadio.setToggleGroup(themeToggleGroup);
-
         // Imposta il valore predefinito del ComboBox per la lingua
         languageComboBox.setValue("Italiano");
 
@@ -85,8 +88,8 @@ public class PreferencesView implements AdditionalStageInterface{
 
     private void createBehaviour() {
         // Gestione del pulsante "Chiudi"
-        this.saveButton.setOnAction(event -> this.preferencesEventHandler.savePreferences(lightThemeRadio.isSelected() ? "light" : "dark",
-                languageComboBox.getValue(), stage));
+        this.saveButton.setOnAction(event ->
+                this.preferencesEventHandler.savePreferences(languageComboBox.getValue(), stage));
     }
 
     @Override

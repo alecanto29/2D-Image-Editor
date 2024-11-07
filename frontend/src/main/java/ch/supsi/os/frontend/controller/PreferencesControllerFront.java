@@ -30,10 +30,10 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
     }
 
     @Override
-    public void savePreferences(String selectedTheme, String selectedLanguage, Stage stage) {
+    public void savePreferences(String selectedLanguage, Stage stage) {
 
         // Salva le preferenze nel modello
-        preferencesModel.savePreferences(selectedTheme, selectedLanguage);
+        preferencesModel.savePreferences(selectedLanguage);
 
         // Mostra il dialogo di riavvio
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);

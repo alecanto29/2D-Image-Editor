@@ -1,28 +1,26 @@
 package ch.supsi.os.frontend.view;
 
 import ch.supsi.os.frontend.controller.AboutEventHandler;
-import ch.supsi.os.frontend.controller.AvTrasformationEventHandler;
 import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.model.AboutModelInterface;
 import ch.supsi.os.frontend.model.AbstractModel;
-import ch.supsi.os.frontend.model.AvTransformationModelFront;
+import ch.supsi.os.frontend.util.StyleManager;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
+import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Objects;
 
 public class AboutView implements AdditionalStageInterface {
     @FXML
-    private AnchorPane pane;
+    private AnchorPane aboutPane;
     @FXML
     private Label version;
     @FXML
@@ -38,6 +36,7 @@ public class AboutView implements AdditionalStageInterface {
 
     private AboutModelInterface aboutModel;
     private AboutEventHandler aboutEventHandler;
+    private static StyleManager styleManager;
 
     private static AboutView myself;
 
@@ -54,8 +53,11 @@ public class AboutView implements AdditionalStageInterface {
 
                     // Creazione dello Stage dopo il caricamento del file FXML
                     myself.stage = new Stage();
-                    myself.stage.setScene(new Scene(myself.pane));
+                    Scene aboutScene = new Scene(myself.aboutPane);
+                    aboutScene.getStylesheets().add(styleManager.getStyle());
+                    myself.stage.setScene(aboutScene);
                     myself.stage.setTitle("About");
+                    myself.stage.getIcons().add(styleManager.getAboutIcon());
                 }
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -66,6 +68,7 @@ public class AboutView implements AdditionalStageInterface {
     }
 
     private AboutView() {
+        styleManager = StyleManager.getInstance();
     }
 
     @Override

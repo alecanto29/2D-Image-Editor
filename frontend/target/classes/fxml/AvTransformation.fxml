@@ -6,7 +6,7 @@
 <?import javafx.geometry.Insets?>
 
 <VBox fx:id="vbox" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" spacing="10.0">
-    <Label text="Available transformations" VBox.vgrow="ALWAYS">
+    <Label fx:id="avTransformationLabel" text="Available transformations" VBox.vgrow="ALWAYS">
         <font>
             <Font name="Montserrat SemiBold" size="14.0" />
         </font>

@@ -27,7 +27,7 @@ public class ButtonsMediator {
 
     public void enableButtons(boolean enable){
         avTrasformationView.enableListView(enable);
-        pipelineView.enableCancelButton(enable);
+        pipelineView.enableButtons(enable);
         menuBarView.enableSaveButtons(enable);
     }
 }

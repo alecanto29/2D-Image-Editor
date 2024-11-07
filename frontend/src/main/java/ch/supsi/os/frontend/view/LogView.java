@@ -3,7 +3,7 @@ package ch.supsi.os.frontend.view;
 import ch.supsi.os.frontend.model.AbstractModel;
 import ch.supsi.os.frontend.model.LogModel;
 import ch.supsi.os.frontend.model.LogModelInterface;
-import ch.supsi.os.frontend.supportedClasses.EmptySelectionModel;
+import ch.supsi.os.frontend.util.EmptySelectionModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 public class LogView implements UncontrolledFxView {
 
     @FXML
-    private ListView<String> log;
+    private ListView<String> log_listView;
     @FXML
     private VBox vbox;
 
@@ -46,7 +46,7 @@ public class LogView implements UncontrolledFxView {
 
     @Override
     public void initialize(AbstractModel model) {
-        log.setSelectionModel(new EmptySelectionModel<>());
+        log_listView.setSelectionModel(new EmptySelectionModel<>());
         logModel = (LogModel) model;
     }
 
@@ -60,9 +60,9 @@ public class LogView implements UncontrolledFxView {
         ArrayList<String> messages = logModel.getMessagesList();
 
         // Cancella gli elementi esistenti e aggiorna con i nuovi in ordine inverso
-        log.getItems().clear();
+        log_listView.getItems().clear();
         for (int i = messages.size() - 1; i >= 0; i--) {
-            log.getItems().add(messages.get(i));
+            log_listView.getItems().add(messages.get(i));
         }
     }
 

@@ -12,7 +12,7 @@
 
 <?import javafx.collections.FXCollections?>
 <?import java.lang.String?>
-<BorderPane fx:id="pane"
+<BorderPane fx:id="preferencesPane"
             xmlns="http://javafx.com/javafx/8"
             xmlns:fx="http://javafx.com/fxml/1"
             prefHeight="180.0" prefWidth="350.0">
@@ -21,16 +21,6 @@
         <VBox spacing="20" alignment="CENTER" BorderPane.alignment="CENTER">
             <!-- Sezioni Tema e Lingua con Separatore -->
             <HBox spacing="20" alignment="CENTER">
-                <!-- Sezione Tema -->
-                <VBox spacing="10" alignment="BASELINE_LEFT">
-                    <Label text="Tema" />
-                    <RadioButton text="Chiaro" fx:id="lightThemeRadio" />
-                    <RadioButton text="Scuro" fx:id="darkThemeRadio" />
-                </VBox>
-
-                <!-- Separatore -->
-                <Separator orientation="VERTICAL" prefHeight="80"/>
-
                 <!-- Sezione Lingua -->
                 <VBox spacing="10" alignment="CENTER">
                     <Label text="Lingua" />
@@ -39,8 +29,6 @@
                             <FXCollections fx:factory="observableArrayList">
                                 <String fx:value="Italiano" />
                                 <String fx:value="Inglese" />
-                                <String fx:value="Tedesco" />
-                                <String fx:value="Francese" />
                             </FXCollections>
                         </items>
                     </ComboBox>

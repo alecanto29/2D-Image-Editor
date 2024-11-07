@@ -22,7 +22,7 @@ public class EditorAppModel extends AbstractModel implements EditorAppModelInter
     }
 
     @Override
-    public void savePreferences(String theme, String language) {
+    public void savePreferences(String language) {
         Map<String, String> preferencesMap = new HashMap<>();
 
         //se la stringa è light, si salva direttamente la path del css light così quando si caricano le preferenze si ha già l'accesso al css
@@ -39,8 +39,6 @@ public class EditorAppModel extends AbstractModel implements EditorAppModelInter
                 break;
         }
 
-
-        preferencesMap.put("theme", theme);
         preferencesController.savePreferences(preferencesMap);
     }
 }

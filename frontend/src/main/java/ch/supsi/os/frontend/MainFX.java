@@ -2,11 +2,13 @@ package ch.supsi.os.frontend;
 
 import ch.supsi.os.frontend.controller.*;
 import ch.supsi.os.frontend.model.*;
+import ch.supsi.os.frontend.util.StyleManager;
 import ch.supsi.os.frontend.view.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+
 
 public class MainFX extends Application {
 
@@ -36,6 +38,7 @@ public class MainFX extends Application {
     private final PreferencesEventHandler preferencesEventHandler;
 
     private final TranslationService translationService;
+    private final StyleManager styleManager;
 
     public MainFX() {
         //MODELS
@@ -67,6 +70,8 @@ public class MainFX extends Application {
 
         //SERVICES
         this.translationService = TranslationService.getInstance();
+        this.styleManager = StyleManager.getInstance();
+
 
         //SCAFFOLDING of M-V-C
         this.pipelineView.initialize(pipelineModel, this.pipelineEventHandler);
@@ -102,8 +107,8 @@ public class MainFX extends Application {
         root.setRight(this.pipelineView.getNode());
 
         Scene scene = new Scene(root);
-
-        //scene.getStylesheets().add(getClass().getResource("/themes/moonlight.css").toExternalForm());
+        stage.getIcons().add(styleManager.getEditorIcon());
+        scene.getStylesheets().add(styleManager.getStyle());
 
         stage.setTitle(APP_TITLE);
         stage.setResizable(false);

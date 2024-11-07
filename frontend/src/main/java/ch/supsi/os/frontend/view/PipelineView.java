@@ -4,7 +4,7 @@ import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.model.AbstractModel;
 import ch.supsi.os.frontend.controller.PipelineEventHandler;
 import ch.supsi.os.frontend.model.PipelineModelFrontInterface;
-import ch.supsi.os.frontend.supportedClasses.EmptySelectionModel;
+import ch.supsi.os.frontend.util.EmptySelectionModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -62,8 +62,9 @@ public class PipelineView implements ControlledFxView {
         this.pipelineEventHandler = (PipelineEventHandler) eventHandler[0];
         this.pipelineModelFront = (PipelineModelFrontInterface) model;
 
-        //disabilita pulsante cancella all'avvio
+        //disabilita pulsante cancella e run all'avvio
         this.cancelButton.setDisable(true);
+        this.runButton.setDisable(true);
     }
 
     private void createBehaviour() {
@@ -84,8 +85,9 @@ public class PipelineView implements ControlledFxView {
         this.runButton.setText(text);
     }
 
-    public void enableCancelButton(boolean enable) {
+    public void enableButtons(boolean enable) {
         cancelButton.setDisable(enable);
+        runButton.setDisable(enable);
     }
 
     @Override
