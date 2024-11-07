@@ -1,13 +1,12 @@
 package ch.supsi.os.frontend.model;
 
-import ch.supsi.backend.application.LogController;
+import ch.supsi.backend.application.LogControllerBack;
 
 import java.util.ArrayList;
 
 public class LogModel extends AbstractModel implements LogModelInterface{
     private static LogModel myself;
-    private static LogController logController;
-    private final ArrayList<String> messagesList;
+    private LogControllerBack logControllerBack;
 
     public static LogModel getInstance() {
         if (myself == null) {
@@ -17,14 +16,16 @@ public class LogModel extends AbstractModel implements LogModelInterface{
     }
 
     public LogModel() {
-        messagesList = new ArrayList<>();
+        logControllerBack = LogControllerBack.getInstance();
     }
 
+    @Override
     public void addMessage(String message) {
-        messagesList.add(message);
+        logControllerBack.addMessage(message);
     }
 
+    @Override
     public ArrayList<String> getMessagesList() {
-        return messagesList;
+        return logControllerBack.getMessagesList();
     }
 }

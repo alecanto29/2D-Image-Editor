@@ -70,7 +70,11 @@ public class OpenController implements OpenEventHandler{
             String filePath = selectedFile.getAbsolutePath();
 
             imageModelFront.ImageAbstraction(filePath);
-            imageView.update();
+            try {
+                imageView.update();
+            } catch (Exception e) {
+                System.out.println("immagine nulla");
+            }
             logControllerFront.addMessageToModel(translationService.translate("log.open") + filePath);
 
             //abilita i pulsanti al termine del caricamento dell'immagine

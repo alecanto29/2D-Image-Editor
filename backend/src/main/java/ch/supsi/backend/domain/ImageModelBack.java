@@ -4,7 +4,6 @@ import ch.supsi.backend.dataAccess.ExstensionsIO.IOinterface;
 import ch.supsi.backend.dataAccess.ImageIO;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
@@ -14,6 +13,7 @@ public class ImageModelBack implements ImageModelBackInterface {
     private final ImageIO imageIO;
     private static ImageModelBack myself;
     private String imagePath;
+    private LogModelBack logModel;
 
 
     public static ImageModelBack getInstance() {
@@ -59,12 +59,14 @@ public class ImageModelBack implements ImageModelBackInterface {
         if (formatInstance != null) {
             formatInstance.save(exportPath, pixelMatrix);
         } else {
+            logModel.addMessage("Formato non supportato!" + format);
             throw new IllegalArgumentException("Formato non supportato: " + format);
         }
     }
 
     public ImageModelBack() {
         imageIO = ImageIO.getInstance();
+        this.logModel = LogModelBack.getInstance();
     }
 
     @Override
