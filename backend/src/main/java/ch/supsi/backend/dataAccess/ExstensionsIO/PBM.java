@@ -42,7 +42,7 @@ public class PBM implements IOinterface{
 
     @Override
     public void save(String path, PixelModel[][] matrix) {
-        System.out.println("Dal mio save PBM: " + path);
+
         File newFilePBM = new File(path);
         int height = matrix.length;
         int width = matrix[0].length;

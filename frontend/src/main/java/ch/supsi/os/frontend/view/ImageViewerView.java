@@ -7,11 +7,24 @@ import ch.supsi.os.frontend.model.ImageModelFrontInterface;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.application.Platform;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.PixelWriter;
+import javafx.scene.image.WritableImage;
+import javafx.scene.paint.Color;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+
 
 import java.io.IOException;
 import java.net.URL;
@@ -92,4 +105,8 @@ public class ImageViewerView implements UncontrolledFxView {
         // Visualizza l'immagine in una ImageView
         display.setImage(writableImage);
     }
+
+
+
+
 }
