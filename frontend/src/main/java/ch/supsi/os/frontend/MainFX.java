@@ -34,7 +34,7 @@ public class MainFX extends Application {
     private final PipelineEventHandler pipelineEventHandler;
     private final AvTrasformationEventHandler avTrasformationEventHandler;
     private final OpenEventHandler openEventHandler;
-    private final QuitEventHandler quitEventHandler;
+    private QuitEventHandler quitEventHandler;
     private final PersistenceEventHandler persistenceEventHandler;
     private final AboutEventHandler aboutEventHandler;
     private final PreferencesEventHandler preferencesEventHandler;
@@ -94,6 +94,7 @@ public class MainFX extends Application {
 
     @Override
     public void start(Stage stage){
+        quitEventHandler.setStage(stage);
 
         stage.setOnCloseRequest(
                 windowEvent -> {
