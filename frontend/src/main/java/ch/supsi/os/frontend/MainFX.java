@@ -60,7 +60,7 @@ public class MainFX extends Application {
         this.pipelineEventHandler = PipelineController.getInstance();
         this.avTrasformationEventHandler = AvTransformationController.getInstance();
         this.openEventHandler = OpenController.getInstance();
-        this.quitEventHandler = QuitController.getInstance(null);
+        this.quitEventHandler = QuitController.getInstance();
         this.persistenceEventHandler = PersistenceController.getInstance();
         this.aboutEventHandler = AboutController.getInstance();
         this.preferencesEventHandler = PreferencesControllerFront.getInstance();
@@ -85,8 +85,8 @@ public class MainFX extends Application {
 
     @Override
     public void start(Stage stage){
+        quitEventHandler.setStage(stage);
 
-        quitEventHandler = QuitController.getInstance(stage);
         stage.setOnCloseRequest(
                 windowEvent -> {
                     windowEvent.consume();

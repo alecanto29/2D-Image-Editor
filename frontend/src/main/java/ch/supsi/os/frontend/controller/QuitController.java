@@ -11,19 +11,22 @@ public class QuitController implements QuitEventHandler {
     private static QuitController myself;
     private Stage primaryStage;
 
-    private QuitController(Stage primaryStage) {
+    private QuitController() {
         this.primaryStage = primaryStage;
     }
 
-    public static QuitController getInstance(Stage primaryStage) {
+    public static QuitController getInstance() {
         if (myself == null) {
-            myself = new QuitController(primaryStage);
-        } else if (primaryStage != null) {
-            // Se già esiste un'istanza, aggiorna il primary stage se passato come parametro
-            myself.primaryStage = primaryStage;
+            myself = new QuitController();
         }
+
         return myself;
     }
+
+    public void setStage(Stage stage) {
+        this.primaryStage = stage;
+    }
+
 
     @Override
     public void quit() {
