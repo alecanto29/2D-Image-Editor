@@ -1,5 +1,7 @@
 package ch.supsi.os.frontend;
 
+import ch.supsi.backend.domain.LogModelBack;
+import ch.supsi.backend.domain.LogObserver;
 import ch.supsi.os.frontend.controller.*;
 import ch.supsi.os.frontend.model.*;
 import ch.supsi.os.frontend.util.StyleManager;
@@ -84,6 +86,8 @@ public class MainFX extends Application {
 
         translationService.updateMenuBar((MenuBarView) menuBarView);
         translationService.updatePipeLine((PipelineView) pipelineView);
+
+        LogModelBack.getInstance().addObserver((LogObserver) logView);
 
     }
 

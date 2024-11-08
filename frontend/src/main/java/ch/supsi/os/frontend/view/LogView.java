@@ -1,5 +1,6 @@
 package ch.supsi.os.frontend.view;
 
+import ch.supsi.backend.domain.LogObserver;
 import ch.supsi.os.frontend.model.AbstractModel;
 import ch.supsi.os.frontend.model.LogModel;
 import ch.supsi.os.frontend.model.LogModelInterface;
@@ -14,7 +15,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 
-public class LogView implements UncontrolledFxView {
+public class LogView implements UncontrolledFxView, LogObserver {
 
     @FXML
     private ListView<String> log_listView;
@@ -58,7 +59,6 @@ public class LogView implements UncontrolledFxView {
     @Override
     public void update() {
         ArrayList<String> messages = logModel.getMessagesList();
-
         // Cancella gli elementi esistenti e aggiorna con i nuovi in ordine inverso
         log_listView.getItems().clear();
         for (int i = messages.size() - 1; i >= 0; i--) {
@@ -67,4 +67,8 @@ public class LogView implements UncontrolledFxView {
     }
 
 
+    @Override
+    public void onLogUpdate(String newLogMessage) {
+        update();
+    }
 }
