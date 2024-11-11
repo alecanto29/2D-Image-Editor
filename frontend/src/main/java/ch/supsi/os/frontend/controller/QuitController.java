@@ -6,6 +6,7 @@ import javafx.application.Platform;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
+import javafx.stage.Stage;
 
 import java.util.Optional;
 
@@ -22,7 +23,7 @@ public class QuitController implements QuitEventHandler {
     }
 
     public QuitController() {
-        translationService = TranslationService.getInstance();
+        this.translationService = TranslationService.getInstance();
     }
 
     @Override
@@ -35,7 +36,7 @@ public class QuitController implements QuitEventHandler {
 
         // Aggiungi pulsanti OK e Cancel
         ButtonType okButton = new ButtonType("Ok", ButtonBar.ButtonData.YES);
-        ButtonType cancelButton = new ButtonType(translationService.translate("button.exit"), ButtonBar.ButtonData.CANCEL_CLOSE);
+        ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
         quitConfirmation.getButtonTypes().setAll(okButton, cancelButton);
 
         // Mostra la finestra e attendi l'input dell'utente
@@ -49,4 +50,7 @@ public class QuitController implements QuitEventHandler {
         }
     }
 
+    @Override
+    public void setStage(Stage stage) {
+    }
 }
