@@ -23,12 +23,12 @@
             <HBox spacing="20" alignment="CENTER">
                 <!-- Sezione Lingua -->
                 <VBox spacing="10" alignment="CENTER">
-                    <Label text="Lingua" />
+                    <Label fx:id="languageText" text="Language" />
                     <ComboBox fx:id="languageComboBox">
                         <items>
                             <FXCollections fx:factory="observableArrayList">
                                 <String fx:value="Italiano" />
-                                <String fx:value="Inglese" />
+                                <String fx:value="English" />
                             </FXCollections>
                         </items>
                     </ComboBox>
@@ -36,7 +36,7 @@
             </HBox>
 
             <!-- Pulsante Salva centrato sotto la linea -->
-            <Button text="Salva" fx:id="saveButton" alignment="CENTER" />
+            <Button fx:id="saveButton" text="Salva" alignment="CENTER" />
         </VBox>
     </center>
 

@@ -2,6 +2,7 @@ package ch.supsi.os.frontend.controller;
 
 import ch.supsi.os.frontend.model.EditorAppModel;
 import ch.supsi.os.frontend.model.EditorAppModelInterface;
+import ch.supsi.os.frontend.model.TranslationService;
 import ch.supsi.os.frontend.view.AdditionalStageInterface;
 import ch.supsi.os.frontend.view.PreferencesView;
 import javafx.application.Platform;
@@ -16,6 +17,7 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
     private static PreferencesControllerFront myself;
     private final EditorAppModelInterface preferencesModel;
     private final AdditionalStageInterface preferencesView;
+    private final TranslationService translationService;
 
     public static PreferencesControllerFront getInstance() {
         if (myself == null) {
@@ -27,6 +29,7 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
     public PreferencesControllerFront() {
         this.preferencesModel = EditorAppModel.getInstance();
         this.preferencesView = PreferencesView.getInstance();
+        this.translationService = TranslationService.getInstance();
     }
 
     @Override
@@ -37,8 +40,8 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
 
         // Mostra il dialogo di riavvio
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Riavvio necessario");
-        alert.setHeaderText("Le modifiche per essere applicate necessitano il riavvio del programma.");
+        alert.setTitle(translationService.translate("preferences.title"));
+        alert.setHeaderText(translationService.translate("preferences.header"));
         ButtonType okButton = new ButtonType("Ok", ButtonBar.ButtonData.YES);
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get().getText().equals("OK")) {

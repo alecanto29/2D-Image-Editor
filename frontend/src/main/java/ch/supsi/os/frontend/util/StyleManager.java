@@ -1,7 +1,5 @@
 package ch.supsi.os.frontend.util;
 
-import ch.supsi.backend.application.LogController;
-import ch.supsi.os.frontend.model.LogModel;
 import javafx.scene.image.Image;
 
 import java.util.ArrayList;

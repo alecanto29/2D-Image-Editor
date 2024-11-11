@@ -1,9 +1,7 @@
 package ch.supsi.os.frontend.model;
 
 import ch.supsi.backend.application.TranslationController;
-import ch.supsi.os.frontend.view.ControlledFxView;
-import ch.supsi.os.frontend.view.MenuBarView;
-import ch.supsi.os.frontend.view.PipelineView;
+import ch.supsi.os.frontend.view.*;
 import javafx.scene.Node;
 
 public class TranslationService {
@@ -38,6 +36,25 @@ public class TranslationService {
     public void updatePipeLine(PipelineView pipelineView){
         pipelineView.setCancelButton(translationController.translate("pipeline.cancel"));
         pipelineView.setRunButton(translationController.translate("pipeline.run"));
+    }
+
+    public void updateAvTrans(AvTrasformationView avTrasformationView){
+        avTrasformationView.setAvTransformationLabel(translationController.translate("av.trans"));
+    }
+
+    public void updateAbout(AboutView aboutView){
+        aboutView.getStage().setTitle(translationController.translate("about.title"));
+        aboutView.setBuildDate(translationController.translate("about.build"));
+        aboutView.setDescription(translationController.translate("about.description"));
+        aboutView.setVersion(translationController.translate("about.version"));
+        aboutView.setClose(translationController.translate("about.close"));
+        aboutView.setDevelopers(translationController.translate("about.developers"));
+    }
+
+    public void updatePreferences(PreferencesView preferencesView){
+        preferencesView.getStage().setTitle(translationController.translate("preference.title"));
+        preferencesView.setSaveButton(translationController.translate("preference.save"));
+        preferencesView.setLanguage(translationController.translate("preference.language"));
     }
 
     public String translate(String string) {

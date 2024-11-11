@@ -29,7 +29,7 @@ public class EditorAppModel extends AbstractModel implements EditorAppModelInter
         //switch per salvare sigle lingue
 
         switch (language.toLowerCase()) {
-            case "inglese":
+            case "english":
                 preferencesMap.put("language", "en-US");
                 break;
             case "italiano":

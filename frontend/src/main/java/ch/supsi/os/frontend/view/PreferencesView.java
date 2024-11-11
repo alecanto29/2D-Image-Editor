@@ -29,6 +29,8 @@ public class PreferencesView implements AdditionalStageInterface{
     private ComboBox<String> languageComboBox;
     @FXML
     private Button saveButton;
+    @FXML
+    private Label languageText;
 
     private Stage stage;
 
@@ -91,6 +93,16 @@ public class PreferencesView implements AdditionalStageInterface{
         this.saveButton.setOnAction(event ->
                 this.preferencesEventHandler.savePreferences(languageComboBox.getValue(), stage));
     }
+
+    public void setSaveButton(String text) {
+        saveButton.setText(text);
+    }
+
+    public void setLanguage(String text) {
+        languageText.setText(text);
+    }
+
+
 
     @Override
     public void update() {

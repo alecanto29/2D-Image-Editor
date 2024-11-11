@@ -23,6 +23,8 @@ public class AvTrasformationView implements ControlledFxView {
     private ListView<HBox> transformations_ListView;
     @FXML
     private VBox vbox;
+    @FXML
+    Label avTransformationLabel;
 
     private AvTransformationModelFront avTrasformationModel;
     private AvTrasformationEventHandler avTrasformationEventHandler;
@@ -75,6 +77,10 @@ public class AvTrasformationView implements ControlledFxView {
 
         hbox.setStyle("-fx-alignment: CENTER_LEFT;"); // Allinea la label a sinistra
         return hbox;
+    }
+
+    public void setAvTransformationLabel(String text) {
+        avTransformationLabel.setText(text);
     }
 
     public void enableListView(boolean enable) {

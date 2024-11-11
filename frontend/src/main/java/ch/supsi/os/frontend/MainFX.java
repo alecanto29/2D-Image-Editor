@@ -86,6 +86,9 @@ public class MainFX extends Application {
 
         translationService.updateMenuBar((MenuBarView) menuBarView);
         translationService.updatePipeLine((PipelineView) pipelineView);
+        translationService.updateAvTrans((AvTrasformationView) avTransformationView);
+        translationService.updateAbout((AboutView) aboutView);
+        translationService.updatePreferences((PreferencesView) preferencesView);
 
         LogModelBack.getInstance().addObserver((LogObserver) logView);
 

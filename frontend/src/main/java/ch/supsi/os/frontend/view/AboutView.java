@@ -31,6 +31,14 @@ public class AboutView implements AdditionalStageInterface {
     private Label description;
     @FXML
     private Button close;
+    @FXML
+    private Label versionText;
+    @FXML
+    private Label buildText;
+    @FXML
+    private Label developersText;
+    @FXML
+    private Label descriptionText;
 
     private Stage stage;
 
@@ -56,7 +64,6 @@ public class AboutView implements AdditionalStageInterface {
                     Scene aboutScene = new Scene(myself.aboutPane);
                     aboutScene.getStylesheets().add(styleManager.getStyle());
                     myself.stage.setScene(aboutScene);
-                    myself.stage.setTitle("About");
                     myself.stage.getIcons().add(styleManager.getAboutIcon());
                 }
             } catch (IOException e) {
@@ -87,6 +94,27 @@ public class AboutView implements AdditionalStageInterface {
     private void createBehaviour() {
         // Gestione del pulsante "Chiudi"
         this.close.setOnAction(event -> this.aboutEventHandler.closeStage(stage));
+    }
+
+
+    public void setVersion(String text) {
+        versionText.setText(text);
+    }
+
+    public void setBuildDate(String text) {
+        buildText.setText(text);
+    }
+
+    public void setDevelopers(String text) {
+        developersText.setText(text);
+    }
+
+    public void setDescription(String text) {
+        descriptionText.setText(text);
+    }
+
+    public void setClose(String text) {
+        close.setText(text);
     }
 
     @Override
