@@ -42,12 +42,18 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle(translationService.translate("preferences.title"));
         alert.setHeaderText(translationService.translate("preferences.header"));
+
+        // Aggiungi pulsanti OK e Annulla
         ButtonType okButton = new ButtonType("Ok", ButtonBar.ButtonData.YES);
+        ButtonType cancelButton = new ButtonType(translationService.translate("button.exit"), ButtonBar.ButtonData.CANCEL_CLOSE);
+        alert.getButtonTypes().setAll(okButton, cancelButton);
+
         Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get().getText().equals("OK")) {
+        if (result.isPresent() && result.get() == okButton) {
             stage.close();
         }
     }
+
 
     @Override
     public void preference() {

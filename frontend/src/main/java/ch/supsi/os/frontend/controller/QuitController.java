@@ -4,6 +4,7 @@ package ch.supsi.os.frontend.controller;
 import ch.supsi.os.frontend.model.TranslationService;
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 
 import java.util.Optional;
@@ -32,14 +33,20 @@ public class QuitController implements QuitEventHandler {
         quitConfirmation.setHeaderText(translationService.translate("quit.sure"));
         quitConfirmation.setContentText(translationService.translate("quit.content"));
 
+        // Aggiungi pulsanti OK e Cancel
+        ButtonType okButton = new ButtonType("Ok", ButtonBar.ButtonData.YES);
+        ButtonType cancelButton = new ButtonType(translationService.translate("button.exit"), ButtonBar.ButtonData.CANCEL_CLOSE);
+        quitConfirmation.getButtonTypes().setAll(okButton, cancelButton);
+
         // Mostra la finestra e attendi l'input dell'utente
         Optional<ButtonType> result = quitConfirmation.showAndWait();
-        if (result.isPresent() && result.get() == ButtonType.OK) {
-            // Se l'utente ha scelto "OK", chiudi l'applicazione
+        if (result.isPresent() && result.get() == okButton) {
+            // Se l'utente ha scelto "Ok", chiudi l'applicazione
             Platform.exit();
         } else {
             // Se l'utente ha scelto "Cancel" o chiude il dialogo, non fare nulla
             quitConfirmation.close();
         }
     }
+
 }
