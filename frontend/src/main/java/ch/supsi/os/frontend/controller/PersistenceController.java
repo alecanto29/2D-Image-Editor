@@ -87,7 +87,6 @@ public class PersistenceController implements PersistenceEventHandler{
             // Salva l'immagine
             try {
                 imageModelFront.saveImage(filePath);
-                System.out.println("Immagine salvata in formato " + selectedExtension + ": " + filePath);
             } catch (Exception e) {
                 e.printStackTrace();
             }

@@ -45,7 +45,7 @@ public class PPM implements IOinterface{
 
     @Override
     public void save(String path, PixelModel[][] matrix){
-        System.out.println("Dal mio save PPM: " + path);
+
         // Crea un'immagine RGB
         File newFilePPM = new File(path);  //path file con aggiunta formato
         int height = matrix.length;

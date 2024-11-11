@@ -12,7 +12,7 @@ import java.util.Scanner;
 
 public class PGM implements IOinterface{
     private final static String MAGIC_NUMBER = "P2";
-    private final static String FORMAT = "pGm";
+    private final static String FORMAT = "pgm";
 
     @Override
     public String getMagicNumber() {
@@ -44,7 +44,7 @@ public class PGM implements IOinterface{
 
     @Override
     public void save(String path, PixelModel[][] matrix) {
-        System.out.println("Dal mio save PGM: " + path);
+
         File newFilePGM = new File(path);
         int height = matrix.length;
         int width = matrix[0].length;
