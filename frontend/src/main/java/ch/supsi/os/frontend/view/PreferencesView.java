@@ -50,18 +50,18 @@ public class PreferencesView implements AdditionalStageInterface{
                     FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
                     fxmlLoader.setController(myself);
                     fxmlLoader.load();
-
-                    // Creazione dello Stage dopo il caricamento del file FXML
-                    myself.stage = new Stage();
-                    Scene preferencesScene = new Scene(myself.preferencesPane);
-                    preferencesScene.getStylesheets().add(styleManager.getStyle());
-                    myself.stage.setScene(preferencesScene);
-                    myself.stage.setTitle("Preferences");
-                    myself.stage.getIcons().add(styleManager.getSettingsIcon());
                 }
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
+
+            // Creazione dello Stage dopo il caricamento del file FXML
+            myself.stage = new Stage();
+            Scene preferencesScene = new Scene(myself.preferencesPane);
+            preferencesScene.getStylesheets().add(styleManager.getStyle());
+            myself.stage.setScene(preferencesScene);
+            myself.stage.getIcons().add(styleManager.getSettingsIcon());
+            myself.stage.resizableProperty().setValue(Boolean.FALSE);
         }
 
         return myself;

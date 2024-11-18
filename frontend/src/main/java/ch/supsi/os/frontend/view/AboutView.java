@@ -58,17 +58,18 @@ public class AboutView implements AdditionalStageInterface {
                     FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
                     fxmlLoader.setController(myself);
                     fxmlLoader.load();
-
-                    // Creazione dello Stage dopo il caricamento del file FXML
-                    myself.stage = new Stage();
-                    Scene aboutScene = new Scene(myself.aboutPane);
-                    aboutScene.getStylesheets().add(styleManager.getStyle());
-                    myself.stage.setScene(aboutScene);
-                    myself.stage.getIcons().add(styleManager.getAboutIcon());
                 }
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
+
+            // Creazione dello Stage dopo il caricamento del file FXML
+            myself.stage = new Stage();
+            Scene aboutScene = new Scene(myself.aboutPane);
+            aboutScene.getStylesheets().add(styleManager.getStyle());
+            myself.stage.setScene(aboutScene);
+            myself.stage.getIcons().add(styleManager.getAboutIcon());
+            myself.stage.resizableProperty().setValue(Boolean.FALSE);
         }
 
         return myself;
