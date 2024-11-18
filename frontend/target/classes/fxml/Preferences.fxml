@@ -36,7 +36,10 @@
             </HBox>
 
             <!-- Pulsante Salva centrato sotto la linea -->
-            <Button fx:id="saveButton" text="Salva" alignment="CENTER" />
+            <HBox spacing="10" alignment="CENTER">
+            <Button fx:id="saveButton" text="Salva"/>
+            <Button fx:id="cancelButton" text="Cancella"/>
+            </HBox>
         </VBox>
     </center>
 
