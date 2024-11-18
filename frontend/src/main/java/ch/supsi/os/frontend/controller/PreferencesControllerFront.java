@@ -18,6 +18,7 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
     private final EditorAppModelInterface preferencesModel;
     private final AdditionalStageInterface preferencesView;
     private final TranslationService translationService;
+    private final LogControllerFront logController;
 
     public static PreferencesControllerFront getInstance() {
         if (myself == null) {
@@ -30,6 +31,7 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
         this.preferencesModel = EditorAppModel.getInstance();
         this.preferencesView = PreferencesView.getInstance();
         this.translationService = TranslationService.getInstance();
+        this.logController = LogControllerFront.getInstance();
     }
 
     @Override
@@ -47,6 +49,9 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
         ButtonType okButton = new ButtonType("Ok", ButtonBar.ButtonData.YES);
         ButtonType cancelButton = new ButtonType(translationService.translate("button.exit"), ButtonBar.ButtonData.CANCEL_CLOSE);
         alert.getButtonTypes().setAll(okButton, cancelButton);
+
+        logController.addMessageToModel(translationService.translate("log.preferences"));
+
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == okButton) {

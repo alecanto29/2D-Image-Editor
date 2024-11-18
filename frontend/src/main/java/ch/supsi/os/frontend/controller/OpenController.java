@@ -8,6 +8,9 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -67,20 +70,32 @@ public class OpenController implements OpenEventHandler{
         File selectedFile = fileChooser.showOpenDialog(stage);
 
         if (selectedFile != null) {
+
             String filePath = selectedFile.getAbsolutePath();
+            byte[] fileContent;
 
-            imageModelFront.ImageAbstraction(filePath);
             try {
-                imageView.update();
-            } catch (Exception e) {
-                System.out.println("immagine nulla");
+                fileContent = Files.readAllBytes(selectedFile.toPath());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
-            logControllerFront.addMessageToModel(translationService.translate("log.open") + filePath);
 
-            //abilita i pulsanti al termine del caricamento dell'immagine
-            buttonsMediator.enableButtons(false);
+            if(fileContent.length != 0) {
+
+                imageModelFront.ImageAbstraction(filePath);
+                try {
+                    imageView.update();
+                } catch (Exception e) {
+                    System.out.println("immagine nulla");
+                }
+                logControllerFront.addMessageToModel(translationService.translate("log.open") + filePath);
+
+                //abilita i pulsanti al termine del caricamento dell'immagine
+                buttonsMediator.enableButtons(false);
+            }else{
+                logControllerFront.addMessageToModel(translationService.translate("log.emptyFile"));            }
         } else {
-            System.out.println("Nessun file selezionato.");
+            logControllerFront.addMessageToModel(translationService.translate("log.fileNotSelected"));
         }
     }
 }
