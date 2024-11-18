@@ -30,6 +30,8 @@ public class PreferencesView implements AdditionalStageInterface{
     @FXML
     private Button saveButton;
     @FXML
+    private Button cancelButton;
+    @FXML
     private Label languageText;
 
     private Stage stage;
@@ -92,6 +94,9 @@ public class PreferencesView implements AdditionalStageInterface{
         // Gestione del pulsante "Chiudi"
         this.saveButton.setOnAction(event ->
                 this.preferencesEventHandler.savePreferences(languageComboBox.getValue(), stage));
+
+        this.cancelButton.setOnAction(event
+                -> this.preferencesEventHandler.closePreferences(stage));
     }
 
     public void setSaveButton(String text) {

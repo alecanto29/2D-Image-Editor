@@ -59,6 +59,12 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
         }
     }
 
+    @Override
+    public void closePreferences(Stage stage) {
+        stage.close();
+        logController.addMessageToModel(translationService.translate("log.preferences.close"));
+    }
+
 
     @Override
     public void preference() {
