@@ -65,6 +65,7 @@ public class PipelineView implements ControlledFxView {
         //disabilita pulsante cancella e run all'avvio
         this.cancelButton.setDisable(true);
         this.runButton.setDisable(true);
+        this.pipeline_ListView.setDisable(true);
     }
 
     private void createBehaviour() {
@@ -88,6 +89,7 @@ public class PipelineView implements ControlledFxView {
     public void enableButtons(boolean enable) {
         cancelButton.setDisable(enable);
         runButton.setDisable(enable);
+        pipeline_ListView.setDisable(enable);
     }
 
     @Override
@@ -99,5 +101,7 @@ public class PipelineView implements ControlledFxView {
             hbox.getStyleClass().add("with-divider");
             pipeline_ListView.getItems().add(hbox);
         }
+
+
     }
 }

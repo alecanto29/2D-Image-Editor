@@ -21,8 +21,8 @@ public class PipelineModelFront extends AbstractModel implements PipelineModelFr
     }
 
     @Override
-    public void addTransformation(String transformation) {
-        pipelineControllerBack.addTransformation(transformation);
+    public void addTransformation(String id) {
+        pipelineControllerBack.addTransformation(id);
     }
 
     @Override
@@ -32,7 +32,7 @@ public class PipelineModelFront extends AbstractModel implements PipelineModelFr
 
     @Override
     public List<String> transformationsInPipeline(){
-        return pipelineControllerBack.getNames();
+        return pipelineControllerBack.getTransformationNames();
     }
 
     public void runPipeline(){
