@@ -6,6 +6,7 @@ import ch.supsi.backend.domain.PixelModel;
 import ch.supsi.backend.service.transformation.AvTransformationInterface;
 
 import java.util.List;
+import java.util.Map;
 
 public class PipelineControllerBack implements ListInterface{
     private final PipelineModelBackInterface pipelineModel;
@@ -28,15 +29,16 @@ public class PipelineControllerBack implements ListInterface{
     }
 
     @Override
-    public List<String> getNames() {
+    public List<String> getTransformationNames() {
         return pipelineModel.getTransformationsNames();
     }
 
-    public void addTransformation(String transformationName) {
+
+    public void addTransformation(String id) {
         List<AvTransformationInterface> avTransformations = avTransformationControllerBack.getTransformations();
 
         for (AvTransformationInterface avTransformation : avTransformations) {
-            if (avTransformation.getName().equals(transformationName)) {
+            if (avTransformation.getId().equals(id)) {
                 pipelineModel.addTransformation(avTransformation);
                 break;
             }

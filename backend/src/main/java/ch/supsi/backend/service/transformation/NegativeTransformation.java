@@ -3,12 +3,18 @@ package ch.supsi.backend.service.transformation;
 import ch.supsi.backend.application.TranslationController;
 import ch.supsi.backend.domain.PixelModel;
 
+import java.util.UUID;
+
 public class NegativeTransformation implements AvTransformationInterface{
 
     private final static String NAME = "transformation.negative";
-    TranslationController controller = TranslationController.getInstance();
+    private final String ID;
+    TranslationController controller;
+
 
     public NegativeTransformation() {
+        controller = TranslationController.getInstance();
+        ID = UUID.randomUUID().toString();
     }
 
     @Override
@@ -45,6 +51,11 @@ public class NegativeTransformation implements AvTransformationInterface{
     @Override
     public String getName() {
         return controller.translate(NAME);
+    }
+
+    @Override
+    public String getId() {
+        return ID;
     }
 
 

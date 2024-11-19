@@ -3,11 +3,16 @@ package ch.supsi.backend.service.transformation;
 import ch.supsi.backend.application.TranslationController;
 import ch.supsi.backend.domain.PixelModel;
 
+import java.util.UUID;
+
 public class FlipSide implements AvTransformationInterface{
     private final static String NAME = "transformation.flipSide";
-    TranslationController controller = TranslationController.getInstance();
+    private final String ID;
+    TranslationController controller;
 
     public FlipSide() {
+        controller = TranslationController.getInstance();
+        ID = UUID.randomUUID().toString();
     }
 
     @Override
@@ -28,5 +33,10 @@ public class FlipSide implements AvTransformationInterface{
     @Override
     public String getName() {
         return controller.translate(NAME);
+    }
+
+    @Override
+    public String getId() {
+        return ID;
     }
 }

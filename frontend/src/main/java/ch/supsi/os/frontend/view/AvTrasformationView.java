@@ -16,6 +16,7 @@ import javafx.scene.layout.*;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
+import java.util.Map;
 
 public class AvTrasformationView implements ControlledFxView {
 
@@ -62,13 +63,13 @@ public class AvTrasformationView implements ControlledFxView {
         this.transformations_ListView.setDisable(true);
     }
 
-    private HBox createTransformationHBox(String transformation) {
+    private HBox createTransformationHBox(String id, String transformation) {
         HBox hbox = new HBox();
         Label label = new Label(transformation);
         Button addButton = new Button("+");
         addButton.getStyleClass().add("plus-button");
 
-        addButton.setOnAction(event -> this.avTrasformationEventHandler.addTrasformation(transformation));
+        addButton.setOnAction(event -> this.avTrasformationEventHandler.addTrasformation(id, transformation));
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -95,9 +96,12 @@ public class AvTrasformationView implements ControlledFxView {
     @Override
     public void update() {
         transformations_ListView.getItems().clear();
-        List<String> transformations = avTrasformationModel.getNames();
-        for (String transformation : transformations) {
-            HBox hbox = createTransformationHBox(transformation);
+        Map<String,String> transformations = avTrasformationModel.getNamesId(); //recupero una mappa con id e nome delle trasformazioni
+
+        for (Map.Entry<String, String> transformation : transformations.entrySet()) {
+            String id = transformation.getKey();
+            String name = transformation.getValue();
+            HBox hbox = createTransformationHBox(id, name);
             hbox.getStyleClass().add("with-divider"); // Visualizza il divisore
             transformations_ListView.getItems().add(hbox);
         }

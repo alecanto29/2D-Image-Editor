@@ -4,7 +4,9 @@ import ch.supsi.backend.service.transformation.*;
 import org.reflections.Reflections;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class AvTransformationModelBack implements AvTransformationModelBackInterface{
 
@@ -25,7 +27,17 @@ public class AvTransformationModelBack implements AvTransformationModelBackInter
         return myself;
     }
 
-    // Metodo per ottenere la lista dei nomi delle trasformazioni
+    // Metodo per ottenere la mappa dei nomi e degli id delle trasformazioni
+    @Override
+    public Map<String,String> getTransformationsNamesId() {
+        Map <String, String> transformationsNamesId = new HashMap<>();
+        for (AvTransformationInterface transformation : transformationsItems) {
+            transformationsNamesId.put(transformation.getId(), transformation.getName());
+        }
+        return transformationsNamesId;
+    }
+
+    @Override
     public List<String> getTransformationsNames() {
         List <String> transformationsNames = new ArrayList<>();
         for (AvTransformationInterface transformation : transformationsItems) {

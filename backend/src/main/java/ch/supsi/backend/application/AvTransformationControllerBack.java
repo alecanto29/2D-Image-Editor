@@ -5,6 +5,7 @@ import ch.supsi.backend.domain.AvTransformationModelBackInterface;
 import ch.supsi.backend.service.transformation.AvTransformationInterface;
 
 import java.util.List;
+import java.util.Map;
 
 public class AvTransformationControllerBack implements ListInterface{
     AvTransformationModelBackInterface avTransformationModelBack;
@@ -23,8 +24,12 @@ public class AvTransformationControllerBack implements ListInterface{
     }
 
     @Override
-    public List<String> getNames() {
+    public List<String> getTransformationNames() {
         return avTransformationModelBack.getTransformationsNames();
+    }
+
+    public Map<String, String> getNamesId() {
+        return avTransformationModelBack.getTransformationsNamesId();
     }
 
     protected List<AvTransformationInterface> getTransformations() {

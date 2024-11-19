@@ -3,6 +3,7 @@ package ch.supsi.os.frontend.model;
 import ch.supsi.backend.application.AvTransformationControllerBack;
 
 import java.util.List;
+import java.util.Map;
 
 public class AvTransformationModelFront extends AbstractModel implements AvTransformationModelFrontInterface{
     private final AvTransformationControllerBack controller;
@@ -19,8 +20,8 @@ public class AvTransformationModelFront extends AbstractModel implements AvTrans
         return myself;
     }
 
-    public List<String> getNames(){
-        return controller.getNames();
+    public Map<String, String> getNamesId(){
+        return controller.getNamesId();
     }
 
 

@@ -3,13 +3,17 @@ package ch.supsi.backend.service.transformation;
 import ch.supsi.backend.application.TranslationController;
 import ch.supsi.backend.domain.PixelModel;
 
+import java.util.UUID;
+
 public class FlipUp implements AvTransformationInterface{
 
     private final static String NAME = "transformation.flipUp";
-    TranslationController controller = TranslationController.getInstance();
+    private final String ID;
+    TranslationController controller;
 
     public FlipUp() {
-
+        controller = TranslationController.getInstance();
+        ID = UUID.randomUUID().toString();
     }
 
     @Override
@@ -28,6 +32,11 @@ public class FlipUp implements AvTransformationInterface{
     @Override
     public String getName() {
         return controller.translate(NAME);
+    }
+
+    @Override
+    public String getId() {
+        return ID;
     }
 
 

@@ -34,9 +34,9 @@ public class AvTransformationController implements AvTrasformationEventHandler{
     }
 
     @Override
-    public void addTrasformation(String transformation){
+    public void addTrasformation(String id, String transformation){
         logController.addMessageToModel(translationService.translate("log.transformation") + transformation);
-        pipeline.addTransformation(transformation);
+        pipeline.addTransformation(id);
         pipelineView.update();
     }
 }
