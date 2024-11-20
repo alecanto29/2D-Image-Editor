@@ -1,6 +1,6 @@
 package ch.supsi.backend.domain;
 
-import ch.supsi.backend.service.transformation.*;
+import ch.supsi.backend.service.transformation.AvTransformationInterface;
 import org.reflections.Reflections;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;

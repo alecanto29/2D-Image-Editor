@@ -2,7 +2,6 @@ package ch.supsi.os.frontend.model;
 
 import ch.supsi.backend.application.TranslationController;
 import ch.supsi.os.frontend.view.*;
-import javafx.scene.Node;
 
 public class TranslationService {
     private static TranslationService myself;

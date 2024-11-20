@@ -7,7 +7,7 @@ import ch.supsi.backend.service.transformation.AvTransformationInterface;
 import java.util.List;
 
 public class AvTransformationControllerBack implements ListInterface{
-    AvTransformationModelBackInterface avTransformationModelBack;
+    public AvTransformationModelBackInterface avTransformationModelBack;
 
     private static AvTransformationControllerBack myself;
 
@@ -27,7 +27,7 @@ public class AvTransformationControllerBack implements ListInterface{
         return avTransformationModelBack.getTransformationsNames();
     }
 
-    protected List<AvTransformationInterface> getTransformations() {
+    public List<AvTransformationInterface> getTransformations() {
         return avTransformationModelBack.getTransformationsItems();
     }
 }
