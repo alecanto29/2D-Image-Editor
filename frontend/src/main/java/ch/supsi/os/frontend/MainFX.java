@@ -4,6 +4,7 @@ import ch.supsi.backend.domain.LogModelBack;
 import ch.supsi.backend.domain.LogObserver;
 import ch.supsi.os.frontend.controller.*;
 import ch.supsi.os.frontend.model.*;
+import ch.supsi.os.frontend.util.StageManager;
 import ch.supsi.os.frontend.util.StyleManager;
 import ch.supsi.os.frontend.view.*;
 import javafx.application.Application;
@@ -41,6 +42,7 @@ public class MainFX extends Application {
 
     private final TranslationService translationService;
     private final StyleManager styleManager;
+    private final StageManager stageManager;
 
     public MainFX() {
         //MODELS
@@ -73,6 +75,7 @@ public class MainFX extends Application {
         //SERVICES
         this.translationService = TranslationService.getInstance();
         this.styleManager = StyleManager.getInstance();
+        this.stageManager = StageManager.getInstance();
 
 
         //SCAFFOLDING of M-V-C
@@ -98,11 +101,13 @@ public class MainFX extends Application {
     @Override
     public void start(Stage stage){
         quitEventHandler.setStage(stage);
+        // Registra lo stage principale nel StageManager
+        stageManager.registerStage(stage);
 
         stage.setOnCloseRequest(
                 windowEvent -> {
                     windowEvent.consume();
-                    stage.close();
+                    stageManager.closeAllStages();
                 }
         );
 

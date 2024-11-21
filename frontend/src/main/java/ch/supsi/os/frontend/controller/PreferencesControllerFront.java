@@ -3,6 +3,7 @@ package ch.supsi.os.frontend.controller;
 import ch.supsi.os.frontend.model.EditorAppModel;
 import ch.supsi.os.frontend.model.EditorAppModelInterface;
 import ch.supsi.os.frontend.model.TranslationService;
+import ch.supsi.os.frontend.util.AlertManager;
 import ch.supsi.os.frontend.view.AdditionalStageInterface;
 import ch.supsi.os.frontend.view.PreferencesView;
 import javafx.application.Platform;
@@ -19,6 +20,7 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
     private final AdditionalStageInterface preferencesView;
     private final TranslationService translationService;
     private final LogControllerFront logController;
+    private final AlertManager alertManager;
 
     public static PreferencesControllerFront getInstance() {
         if (myself == null) {
@@ -32,31 +34,26 @@ public class PreferencesControllerFront implements PreferencesEventHandler{
         this.preferencesView = PreferencesView.getInstance();
         this.translationService = TranslationService.getInstance();
         this.logController = LogControllerFront.getInstance();
+        this.alertManager = AlertManager.getInstance();
     }
 
     @Override
     public void savePreferences(String selectedLanguage, Stage stage) {
 
-        // Salva le preferenze nel modello
-        preferencesModel.savePreferences(selectedLanguage);
+        if(alertManager.alertStage(translationService.translate("preferences.title"),
+                translationService.translate("preferences.header"),
+                translationService.translate("preferences.content"))) {
 
-        // Mostra il dialogo di riavvio
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle(translationService.translate("preferences.title"));
-        alert.setHeaderText(translationService.translate("preferences.header"));
-
-        // Aggiungi pulsanti OK e Annulla
-        ButtonType okButton = new ButtonType("Ok", ButtonBar.ButtonData.YES);
-        ButtonType cancelButton = new ButtonType(translationService.translate("button.exit"), ButtonBar.ButtonData.CANCEL_CLOSE);
-        alert.getButtonTypes().setAll(okButton, cancelButton);
-
-        logController.addMessageToModel(translationService.translate("log.preferences"));
-
-
-        Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get() == okButton) {
+            // Salva le preferenze nel modello
+            preferencesModel.savePreferences(selectedLanguage);
+            // avvisa sul log
+            logController.addMessageToModel(translationService.translate("log.preferencesSaved"));
+            //chiudi stage
             stage.close();
+        } else {
+            logController.addMessageToModel(translationService.translate("log.preferencesNotSaved"));
         }
+
     }
 
     @Override

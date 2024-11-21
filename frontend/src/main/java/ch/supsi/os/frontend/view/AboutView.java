@@ -4,6 +4,7 @@ import ch.supsi.os.frontend.controller.AboutEventHandler;
 import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.model.AboutModelInterface;
 import ch.supsi.os.frontend.model.AbstractModel;
+import ch.supsi.os.frontend.util.StageManager;
 import ch.supsi.os.frontend.util.StyleManager;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -45,6 +46,7 @@ public class AboutView implements AdditionalStageInterface {
     private AboutModelInterface aboutModel;
     private AboutEventHandler aboutEventHandler;
     private static StyleManager styleManager;
+    private static StageManager stageManager;
 
     private static AboutView myself;
 
@@ -70,6 +72,8 @@ public class AboutView implements AdditionalStageInterface {
             myself.stage.setScene(aboutScene);
             myself.stage.getIcons().add(styleManager.getAboutIcon());
             myself.stage.resizableProperty().setValue(Boolean.FALSE);
+
+            stageManager.registerStage(myself.stage);
         }
 
         return myself;
@@ -77,6 +81,7 @@ public class AboutView implements AdditionalStageInterface {
 
     private AboutView() {
         styleManager = StyleManager.getInstance();
+        stageManager = StageManager.getInstance();
     }
 
     @Override

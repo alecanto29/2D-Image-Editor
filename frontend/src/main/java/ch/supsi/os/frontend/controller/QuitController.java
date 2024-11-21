@@ -2,6 +2,8 @@ package ch.supsi.os.frontend.controller;
 
 
 import ch.supsi.os.frontend.model.TranslationService;
+import ch.supsi.os.frontend.util.AlertManager;
+import ch.supsi.os.frontend.util.StageManager;
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
@@ -14,6 +16,8 @@ public class QuitController implements QuitEventHandler {
 
     static QuitController myself;
     private final TranslationService translationService;
+    private final AlertManager alert;
+    private final StageManager stageManager;
 
     public static QuitController getInstance() {
         if (myself == null) {
@@ -24,29 +28,17 @@ public class QuitController implements QuitEventHandler {
 
     public QuitController() {
         this.translationService = TranslationService.getInstance();
+        this.alert = AlertManager.getInstance();
+        this.stageManager = StageManager.getInstance();
     }
 
     @Override
     public void quit() {
-        // Crea una finestra di dialogo di conferma
-        Alert quitConfirmation = new Alert(Alert.AlertType.CONFIRMATION);
-        quitConfirmation.setTitle(translationService.translate("quit.confirm"));
-        quitConfirmation.setHeaderText(translationService.translate("quit.sure"));
-        quitConfirmation.setContentText(translationService.translate("quit.content"));
+        if(alert.alertStage(translationService.translate("quit.confirm"),
+                translationService.translate("quit.header"),
+                translationService.translate("quit.content"))) {
 
-        // Aggiungi pulsanti OK e Cancel
-        ButtonType okButton = new ButtonType("Ok", ButtonBar.ButtonData.YES);
-        ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
-        quitConfirmation.getButtonTypes().setAll(okButton, cancelButton);
-
-        // Mostra la finestra e attendi l'input dell'utente
-        Optional<ButtonType> result = quitConfirmation.showAndWait();
-        if (result.isPresent() && result.get() == okButton) {
-            // Se l'utente ha scelto "Ok", chiudi l'applicazione
-            Platform.exit();
-        } else {
-            // Se l'utente ha scelto "Cancel" o chiude il dialogo, non fare nulla
-            quitConfirmation.close();
+            stageManager.closeAllStages();
         }
     }
 

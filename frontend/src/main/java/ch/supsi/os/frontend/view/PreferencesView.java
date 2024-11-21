@@ -4,6 +4,7 @@ import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.controller.PreferencesEventHandler;
 import ch.supsi.os.frontend.model.AbstractModel;
 import ch.supsi.os.frontend.model.EditorAppModelInterface;
+import ch.supsi.os.frontend.util.StageManager;
 import ch.supsi.os.frontend.util.StyleManager;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -39,6 +40,7 @@ public class PreferencesView implements AdditionalStageInterface{
     private EditorAppModelInterface preferencesModel;
     private PreferencesEventHandler preferencesEventHandler;
     private static StyleManager styleManager;
+    private static StageManager stageManager;
 
     private static PreferencesView myself;
 
@@ -64,6 +66,8 @@ public class PreferencesView implements AdditionalStageInterface{
             myself.stage.setScene(preferencesScene);
             myself.stage.getIcons().add(styleManager.getSettingsIcon());
             myself.stage.resizableProperty().setValue(Boolean.FALSE);
+
+            stageManager.registerStage(myself.stage);
         }
 
         return myself;
@@ -71,6 +75,7 @@ public class PreferencesView implements AdditionalStageInterface{
 
     private PreferencesView() {
         styleManager = StyleManager.getInstance();
+        stageManager = StageManager.getInstance();
     }
 
     @Override

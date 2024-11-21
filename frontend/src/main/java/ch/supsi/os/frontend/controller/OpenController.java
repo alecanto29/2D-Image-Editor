@@ -3,13 +3,13 @@ package ch.supsi.os.frontend.controller;
 import ch.supsi.os.frontend.model.ImageModelFront;
 import ch.supsi.os.frontend.model.ImageModelFrontInterface;
 import ch.supsi.os.frontend.model.TranslationService;
+import ch.supsi.os.frontend.util.ButtonsMediator;
 import ch.supsi.os.frontend.view.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
