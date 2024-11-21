@@ -41,7 +41,7 @@ public class ImageControllerBack {
         imageModelBack.setPixelMatrix(path);
     }
 
-    protected void setNewMatrix(PixelModel[][] newMatrix){
+    public void setNewMatrix(PixelModel[][] newMatrix){
         imageModelBack.updatePixelMatrix(newMatrix);
     }
 }
