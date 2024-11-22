@@ -1,5 +1,7 @@
 package ch.supsi.backend.domain;
 
+import ch.supsi.backend.dataAccess.ImageIO;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,5 +42,10 @@ public class LogModelBack {
         for (LogObserver observer : observers) {
             observer.onLogUpdate(message);
         }
+    }
+
+    //metodi per test
+    public static void setInstance(LogModelBack mockInstance) {
+        myself = mockInstance;
     }
 }

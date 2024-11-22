@@ -84,7 +84,6 @@ public class ImageModelBack implements ImageModelBackInterface {
         this.pixelMatrix = newPixelMatrix;
     }
 
-
 }
 
 
