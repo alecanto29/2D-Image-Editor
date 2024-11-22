@@ -1,0 +1,24 @@
+-------------------------------------------------------------------------------
+Test set: ch.supsi.backend.application.TranslationControllerTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.033 s <<< FAILURE! -- in ch.supsi.backend.application.TranslationControllerTest
+ch.supsi.backend.application.TranslationControllerTest.testGetTranslationBundle -- Time elapsed: 0.025 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "java.lang.Object.getClass()" because "o" is null
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:57)
+	at java.base/jdk.internal.reflect.UnsafeQualifiedObjectFieldAccessorImpl.set(UnsafeQualifiedObjectFieldAccessorImpl.java:77)
+	at java.base/java.lang.reflect.Field.set(Field.java:799)
+	at ch.supsi.backend.application.TranslationControllerTest.setUp(TranslationControllerTest.java:33)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+ch.supsi.backend.application.TranslationControllerTest.testTranslate -- Time elapsed: 0.003 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "java.lang.Object.getClass()" because "o" is null
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:57)
+	at java.base/jdk.internal.reflect.UnsafeQualifiedObjectFieldAccessorImpl.set(UnsafeQualifiedObjectFieldAccessorImpl.java:77)
+	at java.base/java.lang.reflect.Field.set(Field.java:799)
+	at ch.supsi.backend.application.TranslationControllerTest.setUp(TranslationControllerTest.java:33)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+

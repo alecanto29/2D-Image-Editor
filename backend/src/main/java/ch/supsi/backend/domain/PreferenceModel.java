@@ -34,11 +34,6 @@ public class PreferenceModel implements PreferenceModelInterface {
     }
 
     @Override
-    public String getCurrentTheme() {
-        return userPreferences.getProperty("theme");
-    }
-
-    @Override
     public Object getPreference(String key) {
         if (key == null || key.isEmpty()) {
             return null;

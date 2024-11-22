@@ -128,4 +128,10 @@ public class ImageIO implements ImageIOInterface{
         return null; // Se nessuna classe corrisponde al magic number
     }
 
+    //metodi per test
+    // Aggiungi questo metodo per i test
+    public static void setInstance(ImageIO mockInstance) {
+        instance = mockInstance;
+    }
+
 }

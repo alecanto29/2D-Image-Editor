@@ -5,7 +5,6 @@ import java.util.Map;
 public interface PreferenceModelInterface {
     Object getPreference(String key);
     String getCurrentLanguage();
-    String getCurrentTheme();
     Map<String, String> loadPreferences();
     void updatePreference(Map<String, String> preferencesMap);
 }
