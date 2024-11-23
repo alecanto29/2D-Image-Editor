@@ -88,25 +88,22 @@ class ImageModelBackTest {
 
     @Test
     void testSaveImageWithSupportedFormat() {
-        // Mock delle dipendenze
-        ImageIO mockedImageIO = Mockito.mock(ImageIO.class);
-        IOinterface mockedIOInterface = Mockito.mock(IOinterface.class);
+        // Configura il mock
+        IOinterface mockedIOInterface = mock(IOinterface.class);
 
-        // Configura i mock
-        Mockito.when(mockedImageIO.getIdentifiedClass("ppm")).thenReturn(mockedIOInterface);
-        Mockito.doNothing().when(mockedIOInterface).save(Mockito.eq("image.ppm"), Mockito.any(PixelModel[][].class));
-
-        ImageIO.setInstance(mockedImageIO);
+        // Simula che "ppm" sia supportato
+        when(mockImageIO.getIdentifiedClass("ppm")).thenReturn(mockedIOInterface);
+        doNothing().when(mockedIOInterface).save(eq("image.ppm"), any(PixelModel[][].class));
 
         // Configura l'oggetto sotto test
-        ImageModelBack model = ImageModelBack.getInstance();
-        model.updatePixelMatrix(new PixelModel[10][10]);
+        PixelModel[][] pixelMatrix = new PixelModel[10][10];
+        imageModel.updatePixelMatrix(pixelMatrix);
 
-        // Test
-        model.saveImage("image.ppm");
+        // Esegui il metodo
+        imageModel.saveImage("image.ppm");
 
-        // Verifica
-        Mockito.verify(mockedIOInterface, Mockito.times(1)).save(Mockito.eq("image.ppm"), Mockito.any(PixelModel[][].class));
+        // Verifica che il metodo `save` sia stato chiamato una volta
+        verify(mockedIOInterface, times(1)).save(eq("image.ppm"), eq(pixelMatrix));
     }
 
 

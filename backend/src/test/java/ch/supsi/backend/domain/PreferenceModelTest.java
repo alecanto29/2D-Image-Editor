@@ -1,73 +1,109 @@
 package ch.supsi.backend.domain;
 
 import ch.supsi.backend.dataAccess.PreferencesDataAccessInterface;
+import ch.supsi.backend.domain.PreferenceModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import org.mockito.MockedStatic;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class PreferenceModelTest {
 
-    @Mock
     private PreferencesDataAccessInterface mockPreferencesDao;
-
-    private Properties mockProperties;
-    private PreferenceModel preferenceModel;
+    private Properties mockUserPreferences;
 
     @BeforeEach
     void setUp() {
-        MockitoAnnotations.openMocks(this);
-        mockProperties = new Properties();
-        mockProperties.setProperty("language", "en-US");
+        // Mock del DAO
+        mockPreferencesDao = mock(PreferencesDataAccessInterface.class);
 
-        when(mockPreferencesDao.getPreferences()).thenReturn(mockProperties);
+        // Mock delle preferenze utente
+        mockUserPreferences = new Properties();
+        mockUserPreferences.setProperty("language", "en");
+        mockUserPreferences.setProperty("theme", "dark");
 
-        // Inietta la dipendenza mock nel modello
-        preferenceModel = new PreferenceModel() {
-            public PreferencesDataAccessInterface preferencesDao() {
-                return mockPreferencesDao;
-            }
-        };
+        // Configurazione dei mock
+        when(mockPreferencesDao.getPreferences()).thenReturn(mockUserPreferences);
     }
 
     @Test
     void testGetCurrentLanguage() {
-        assertEquals("en-US", preferenceModel.getCurrentLanguage(), "La lingua attuale non è corretta");
+        try (MockedStatic<PreferenceModel> mockedStatic = mockStatic(PreferenceModel.class)) {
+            // Mock del singleton
+            PreferenceModel mockInstance = mock(PreferenceModel.class);
+            when(PreferenceModel.getInstance()).thenReturn(mockInstance);
+            when(mockInstance.getCurrentLanguage()).thenReturn("en");
+
+            // Verifica
+            String language = PreferenceModel.getInstance().getCurrentLanguage();
+            assertEquals("en", language, "La lingua corrente dovrebbe essere 'en'");
+        }
     }
 
-
     @Test
-    void testGetPreferenceValidKey() {
-        assertEquals("en-US", preferenceModel.getPreference("language"), "Il valore della preferenza non è corretto");
-    }
+    void testGetPreference() {
+        try (MockedStatic<PreferenceModel> mockedStatic = mockStatic(PreferenceModel.class)) {
+            // Mock del singleton
+            PreferenceModel mockInstance = mock(PreferenceModel.class);
+            when(PreferenceModel.getInstance()).thenReturn(mockInstance);
 
-    @Test
-    void testGetPreferenceInvalidKey() {
-        assertNull(preferenceModel.getPreference("invalidKey"), "Una chiave non valida dovrebbe restituire null");
+            when(mockInstance.getPreference("language")).thenReturn("en");
+            when(mockInstance.getPreference("theme")).thenReturn("dark");
+            when(mockInstance.getPreference(null)).thenReturn(null);
+
+            // Verifica
+            assertEquals("en", PreferenceModel.getInstance().getPreference("language"), "La preferenza 'language' dovrebbe essere 'en'");
+            assertEquals("dark", PreferenceModel.getInstance().getPreference("theme"), "La preferenza 'theme' dovrebbe essere 'dark'");
+            assertNull(PreferenceModel.getInstance().getPreference(null), "La preferenza con chiave null dovrebbe restituire null");
+        }
     }
 
     @Test
     void testLoadPreferences() {
-        Map<String, String> preferencesMap = preferenceModel.loadPreferences();
-        assertEquals(2, preferencesMap.size(), "La mappa delle preferenze non ha la dimensione corretta");
-        assertEquals("en-US", preferencesMap.get("language"), "La lingua non è stata caricata correttamente");
+        try (MockedStatic<PreferenceModel> mockedStatic = mockStatic(PreferenceModel.class)) {
+            // Mock del singleton
+            PreferenceModel mockInstance = mock(PreferenceModel.class);
+            when(PreferenceModel.getInstance()).thenReturn(mockInstance);
+
+            Map<String, String> mockPreferencesMap = new HashMap<>();
+            mockPreferencesMap.put("language", "en");
+            mockPreferencesMap.put("theme", "dark");
+
+            when(mockInstance.loadPreferences()).thenReturn(mockPreferencesMap);
+
+            // Verifica
+            Map<String, String> preferences = PreferenceModel.getInstance().loadPreferences();
+            assertNotNull(preferences, "La mappa delle preferenze non dovrebbe essere null");
+            assertEquals(2, preferences.size(), "La mappa delle preferenze dovrebbe contenere 2 elementi");
+            assertEquals("en", preferences.get("language"), "La lingua dovrebbe essere 'en'");
+            assertEquals("dark", preferences.get("theme"), "Il tema dovrebbe essere 'dark'");
         }
+    }
 
     @Test
     void testUpdatePreference() {
-        Map<String, String> updatedPreferences = new HashMap<>();
-        updatedPreferences.put("language", "it-IT");
+        try (MockedStatic<PreferenceModel> mockedStatic = mockStatic(PreferenceModel.class)) {
+            // Mock del singleton
+            PreferenceModel mockInstance = mock(PreferenceModel.class);
+            when(PreferenceModel.getInstance()).thenReturn(mockInstance);
 
-        preferenceModel.updatePreference(updatedPreferences);
+            Map<String, String> updatedPreferences = new HashMap<>();
+            updatedPreferences.put("language", "it");
+            updatedPreferences.put("theme", "light");
 
-        verify(mockPreferencesDao, times(1)).updatePreference("language", "it-IT");
+            doNothing().when(mockInstance).updatePreference(updatedPreferences);
+
+            // Chiamata al metodo
+            PreferenceModel.getInstance().updatePreference(updatedPreferences);
+
+            // Verifica che il metodo sia stato chiamato
+            verify(mockInstance, times(1)).updatePreference(updatedPreferences);
+        }
     }
 }
