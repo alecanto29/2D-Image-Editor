@@ -2,6 +2,7 @@ package ch.supsi.backend.domain;
 
 import ch.supsi.backend.dataAccess.ExstensionsIO.IOinterface;
 import ch.supsi.backend.dataAccess.ImageIO;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -32,6 +33,13 @@ class ImageModelBackTest {
         // Inizializza la classe da testare
         imageModel = new ImageModelBack();
     }
+
+    @AfterEach
+    void tearDown() {
+        ImageIO.setInstance(null);
+        LogModelBack.setInstance(null);
+    }
+
 
     @Test
     void testGetInstance() {

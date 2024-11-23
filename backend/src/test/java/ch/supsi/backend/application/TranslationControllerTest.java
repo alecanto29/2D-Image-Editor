@@ -5,9 +5,11 @@ import ch.supsi.backend.domain.TranslationModelInterface;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Field;
 import java.util.ResourceBundle;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.*;
 
 class TranslationControllerTest {
@@ -18,29 +20,31 @@ class TranslationControllerTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        // Mocking dependencies
+        // Mock dependencies
         mockTranslationModel = mock(TranslationModelInterface.class);
         mockPreferenceModel = mock(PreferenceModelInterface.class);
 
-        // Resetting the singleton instance
-        var myselfField = TranslationController.class.getDeclaredField("myself");
+        // Reset singleton instance
+        Field myselfField = TranslationController.class.getDeclaredField("myself");
         myselfField.setAccessible(true);
         myselfField.set(null, null);
 
-        // Injecting mocks using reflection
-        var translationModelField = TranslationController.class.getDeclaredField("translationsModel");
-        translationModelField.setAccessible(true);
-        translationModelField.set(null, mockTranslationModel);
+        // Create a subclass to override the private final fields
+        translationController = new TranslationController() {
+            {
+                Field translationModelField = TranslationController.class.getDeclaredField("translationsModel");
+                translationModelField.setAccessible(true);
+                translationModelField.set(this, mockTranslationModel);
 
-        var preferenceModelField = TranslationController.class.getDeclaredField("preferencesModel");
-        preferenceModelField.setAccessible(true);
-        preferenceModelField.set(null, mockPreferenceModel);
+                Field preferenceModelField = TranslationController.class.getDeclaredField("preferencesModel");
+                preferenceModelField.setAccessible(true);
+                preferenceModelField.set(this, mockPreferenceModel);
+            }
+        };
 
-        // Mocking behavior
+        // Mock behavior
         when(mockPreferenceModel.getCurrentLanguage()).thenReturn("en");
-
-        // Initializing the TranslationController
-        translationController = TranslationController.getInstance();
+        doNothing().when(mockTranslationModel).changeLanguage("en");
     }
 
     @Test

@@ -1,109 +1,122 @@
 package ch.supsi.backend.dataAccess;
 
-
 import ch.supsi.backend.dataAccess.ExstensionsIO.PPM;
 import ch.supsi.backend.domain.PixelModel;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.io.FileWriter;
+import java.io.PrintWriter;
 import java.util.Scanner;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class PPMTest {
 
-    @Test
-    void testGetMatrix() {
-        // Esempio di input in formato PPM (P3)
-        String ppmData = "P3\n3 3\n255\n255 0 0 0 255 0 0 0 255\n0 255 0 255 0 0 255 255 255\n";
+    private File testFile;
 
-        // Usa un Scanner per leggere i dati di input
-        Scanner scanner = new Scanner(ppmData);
-
-        // Crea un'istanza della classe PPM
-        PPM ppm = new PPM();
-
-        // Leggi e ignora magic number (P3)
-        String magicNumber = scanner.nextLine();
-        assertEquals("P3", magicNumber); // Verifica che il magic number sia "P3"
-
-        // Leggi le dimensioni dell'immagine (width e height)
-        int width = scanner.nextInt();
-        int height = scanner.nextInt();
-
-        // Leggi il valore massimo di colore (maxVal), che però non viene utilizzato
-        int maxVal = scanner.nextInt();
-
-        // Assicurati di consumare la riga vuota che segue (può essere una riga vuota dopo i dati di maxVal)
-        scanner.nextLine(); // Consuma la fine di riga dopo maxVal
-
-        // Chiamata al metodo getMatrix per ottenere la matrice di pixel
-        PixelModel[][] matrix = ppm.getMatrix(scanner, width, height);
-
-        // Verifica che i valori siano corretti
-        assertEquals(255, matrix[0][0].getR());
-        assertEquals(0, matrix[0][0].getG());
-        assertEquals(0, matrix[0][0].getB());
-
-        assertEquals(0, matrix[0][1].getR());
-        assertEquals(255, matrix[0][1].getG());
-        assertEquals(0, matrix[0][1].getB());
-
-        assertEquals(0, matrix[0][2].getR());
-        assertEquals(0, matrix[0][2].getG());
-        assertEquals(255, matrix[0][2].getB());
-
-        assertEquals(0, matrix[1][0].getR());
-        assertEquals(255, matrix[1][0].getG());
-        assertEquals(0, matrix[1][0].getB());
-
-        assertEquals(255, matrix[1][1].getR());
-        assertEquals(0, matrix[1][1].getG());
-        assertEquals(0, matrix[1][1].getB());
-
-        assertEquals(255, matrix[2][0].getR());
-        assertEquals(255, matrix[2][0].getG());
-        assertEquals(255, matrix[2][0].getB());
+    @BeforeEach
+    public void setUp() throws Exception {
+        // Crea un file PPM di test
+        testFile = new File("test_image.ppm");
+        try (PrintWriter writer = new PrintWriter(new FileWriter(testFile))) {
+            writer.println("P3");             // Magic number
+            writer.println("2 2");           // Larghezza e altezza
+            writer.println("255");           // Valore massimo di colore
+            writer.println("255 0 0  0 255 0");   // Prima riga di pixel (rosso, verde)
+            writer.println("0 0 255  255 255 0"); // Seconda riga di pixel (blu, giallo)
+        }
     }
 
+    @AfterEach
+    public void tearDown() throws Exception {
+        if (testFile.exists()) {
+            testFile.delete();
+        }
+    }
 
     @Test
-    void testSave() throws IOException, IOException {
-        // Esempio di matrice di pixel
-        PixelModel[][] matrix = new PixelModel[3][3];
-        matrix[0][0] = new PixelModel(255, 0, 0);  // Rosso
-        matrix[0][1] = new PixelModel(0, 255, 0);  // Verde
-        matrix[0][2] = new PixelModel(0, 0, 255);  // Blu
-        matrix[1][0] = new PixelModel(0, 255, 0);  // Verde
-        matrix[1][1] = new PixelModel(255, 0, 0);  // Rosso
-        matrix[1][2] = new PixelModel(255, 0, 0);  // Rosso
-        matrix[2][0] = new PixelModel(255, 255, 255); // Bianco
-        matrix[2][1] = new PixelModel(255, 255, 255); // Bianco
-        matrix[2][2] = new PixelModel(255, 255, 255); // Bianco
-
-        // Crea una classe PPM
+    public void testReadPPM() throws Exception {
         PPM ppm = new PPM();
 
-        // Salva l'immagine in un file temporaneo
-        String filePath = "test.ppm";
-        ppm.save(filePath, matrix);
+        try (Scanner scanner = new Scanner(testFile)) {
+            // Leggi il magic number
+            String magicNumber = scanner.nextLine();
+            assertEquals("P3", magicNumber, "Magic number non corrisponde!");
+
+            // Leggi larghezza e altezza
+            int width = scanner.nextInt();
+            int height = scanner.nextInt();
+            assertEquals(2, width, "Larghezza non corretta!");
+            assertEquals(2, height, "Altezza non corretta!");
+
+            // Usa getMatrix per leggere i dati
+            PixelModel[][] matrix = ppm.getMatrix(scanner, width, height);
+
+            // Verifica i valori dei pixel
+            assertEquals(255, matrix[0][0].getR());
+            assertEquals(0, matrix[0][0].getG());
+            assertEquals(0, matrix[0][0].getB());
+
+            assertEquals(0, matrix[0][1].getR());
+            assertEquals(255, matrix[0][1].getG());
+            assertEquals(0, matrix[0][1].getB());
+
+            assertEquals(0, matrix[1][0].getR());
+            assertEquals(0, matrix[1][0].getG());
+            assertEquals(255, matrix[1][0].getB());
+
+            assertEquals(255, matrix[1][1].getR());
+            assertEquals(255, matrix[1][1].getG());
+            assertEquals(0, matrix[1][1].getB());
+        }
+    }
+
+    @Test
+    public void testSavePPM() throws Exception {
+        PPM ppm = new PPM();
+
+        // Crea una matrice di pixel
+        PixelModel[][] matrix = new PixelModel[2][2];
+        matrix[0][0] = new PixelModel(255, 0, 0);   // Rosso
+        matrix[0][1] = new PixelModel(0, 255, 0);   // Verde
+        matrix[1][0] = new PixelModel(0, 0, 255);   // Blu
+        matrix[1][1] = new PixelModel(255, 255, 0); // Giallo
+
+        // Salva la matrice in un file
+        File outputFile = new File("output_image.ppm");
+        ppm.save(outputFile.getPath(), matrix);
 
         // Verifica che il file sia stato creato
-        File file = new File(filePath);
-        assertTrue(file.exists());
+        assertEquals(true, outputFile.exists(), "Il file PPM non è stato creato!");
 
-        // Leggi il contenuto del file e verificare che sia corretto
-        String content = new String(Files.readAllBytes(Paths.get(filePath)));
+        // Leggi il file salvato e confronta i dati
+        try (Scanner scanner = new Scanner(outputFile)) {
+            assertEquals("P3", scanner.nextLine(), "Magic number non corrisponde!");
+            assertEquals("2 2", scanner.nextLine(), "Dimensioni non corrispondono!");
+            assertEquals("255", scanner.nextLine(), "Valore massimo non corrisponde!");
 
-        // Contenuto atteso del file
-        String expectedContent = "P3\n3 3\n255\n255 0 0 0 255 0 0 0 255 \n0 255 0 255 0 0 255 255 255 \n";
+            assertEquals(255, scanner.nextInt());
+            assertEquals(0, scanner.nextInt());
+            assertEquals(0, scanner.nextInt());
 
-        // Confronta il contenuto del file con l'output atteso
-        assertTrue(content.contains(expectedContent));
+            assertEquals(0, scanner.nextInt());
+            assertEquals(255, scanner.nextInt());
+            assertEquals(0, scanner.nextInt());
 
-        // Rimuovi il file di test
-        Files.delete(Paths.get(filePath));
+            assertEquals(0, scanner.nextInt());
+            assertEquals(0, scanner.nextInt());
+            assertEquals(255, scanner.nextInt());
+
+            assertEquals(255, scanner.nextInt());
+            assertEquals(255, scanner.nextInt());
+            assertEquals(0, scanner.nextInt());
+        } finally {
+            if (outputFile.exists()) {
+                outputFile.delete();
+            }
+        }
     }
 }

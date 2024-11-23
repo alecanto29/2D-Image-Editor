@@ -26,16 +26,6 @@ public class PGM implements IOinterface {
     @Override
     // Metodo per leggere PGM (scala di grigi) in ASCII
     public PixelModel[][] getMatrix(Scanner scanner, int width, int height) {
-        // Leggi l'intestazione "P2" (magic number) e ignora
-        String magicNumber = scanner.nextLine();
-        if (!magicNumber.equals(MAGIC_NUMBER)) {
-            throw new IllegalArgumentException("Formato non valido, atteso " + MAGIC_NUMBER);
-        }
-
-        // Leggi larghezza e altezza dell'immagine
-        int w = scanner.nextInt();
-        int h = scanner.nextInt();
-        scanner.nextLine(); // Consuma la riga vuota dopo la larghezza e l'altezza
 
         // Leggi il valore massimo di grigio
         int maxVal = scanner.nextInt();
