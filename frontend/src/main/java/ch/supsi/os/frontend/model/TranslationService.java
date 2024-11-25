@@ -44,6 +44,7 @@ public class TranslationService {
 
     public void updateAbout(AboutView aboutView){
         aboutView.getStage().setTitle(translationController.translate("about.title"));
+        aboutView.setName(translationController.translate("about.name"));
         aboutView.setBuildDate(translationController.translate("about.build"));
         aboutView.setDescription(translationController.translate("about.description"));
         aboutView.setVersion(translationController.translate("about.version"));

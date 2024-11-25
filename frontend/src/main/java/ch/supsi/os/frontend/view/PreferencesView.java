@@ -35,7 +35,7 @@ public class PreferencesView implements AdditionalStageInterface{
     @FXML
     private Label languageText;
 
-    private Stage stage;
+    private static Stage stage;
 
     private EditorAppModelInterface preferencesModel;
     private PreferencesEventHandler preferencesEventHandler;
@@ -58,16 +58,6 @@ public class PreferencesView implements AdditionalStageInterface{
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-
-            // Creazione dello Stage dopo il caricamento del file FXML
-            myself.stage = new Stage();
-            Scene preferencesScene = new Scene(myself.preferencesPane);
-            preferencesScene.getStylesheets().add(styleManager.getStyle());
-            myself.stage.setScene(preferencesScene);
-            myself.stage.getIcons().add(styleManager.getSettingsIcon());
-            myself.stage.resizableProperty().setValue(Boolean.FALSE);
-
-            stageManager.registerStage(myself.stage);
         }
 
         return myself;
@@ -80,7 +70,18 @@ public class PreferencesView implements AdditionalStageInterface{
 
     @Override
     public Stage getStage() {
-        return this.stage;
+        if(stage == null) {
+            stage = new Stage();
+            Scene preferencesScene = new Scene(preferencesPane);
+            preferencesScene.getStylesheets().add(styleManager.getStyle());
+            stage.setScene(preferencesScene);
+            stage.getIcons().add(styleManager.getSettingsIcon());
+            stage.resizableProperty().setValue(Boolean.FALSE);
+
+            stageManager.registerStage(stage);
+        }
+
+        return stage;
     }
 
     @Override

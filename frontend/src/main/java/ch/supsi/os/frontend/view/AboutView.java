@@ -40,8 +40,12 @@ public class AboutView implements AdditionalStageInterface {
     private Label developersText;
     @FXML
     private Label descriptionText;
+    @FXML
+    private Label nameText;
+    @FXML
+    private Label name;
 
-    private Stage stage;
+    private static Stage stage;
 
     private AboutModelInterface aboutModel;
     private AboutEventHandler aboutEventHandler;
@@ -64,16 +68,6 @@ public class AboutView implements AdditionalStageInterface {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-
-            // Creazione dello Stage dopo il caricamento del file FXML
-            myself.stage = new Stage();
-            Scene aboutScene = new Scene(myself.aboutPane);
-            aboutScene.getStylesheets().add(styleManager.getStyle());
-            myself.stage.setScene(aboutScene);
-            myself.stage.getIcons().add(styleManager.getAboutIcon());
-            myself.stage.resizableProperty().setValue(Boolean.FALSE);
-
-            stageManager.registerStage(myself.stage);
         }
 
         return myself;
@@ -86,7 +80,18 @@ public class AboutView implements AdditionalStageInterface {
 
     @Override
     public Stage getStage() {
-        return this.stage;
+        if(stage == null) {
+            stage = new Stage();
+            Scene aboutScene = new Scene(aboutPane);
+            aboutScene.getStylesheets().add(styleManager.getStyle());
+            stage.setScene(aboutScene);
+            stage.getIcons().add(styleManager.getAboutIcon());
+            stage.resizableProperty().setValue(Boolean.FALSE);
+
+            stageManager.registerStage(stage);
+        }
+
+        return stage;
     }
 
     @Override
@@ -102,6 +107,9 @@ public class AboutView implements AdditionalStageInterface {
         this.close.setOnAction(event -> this.aboutEventHandler.closeStage(stage));
     }
 
+    public void setName(String text) {
+        nameText.setText(text);
+    }
 
     public void setVersion(String text) {
         versionText.setText(text);
@@ -125,9 +133,10 @@ public class AboutView implements AdditionalStageInterface {
 
     @Override
     public void update() {
+        this.name.setText(this.aboutModel.getApplicationName());
         this.version.setText(this.aboutModel.getVersion());
         this.buildDate.setText(this.aboutModel.getBuildTimestamp());
         this.developers.setText(this.aboutModel.getDevelopers());
-        this.description.setText(this.aboutModel.getApplicationName());
+        this.description.setText(this.aboutModel.getDescription());
     }
 }

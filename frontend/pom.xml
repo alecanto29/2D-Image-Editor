@@ -25,11 +25,6 @@
             <artifactId>javafx-fxml</artifactId>
             <version>17</version>
         </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-simple</artifactId>
-            <version>1.7.36</version>
-        </dependency>
     </dependencies>
 
     <properties>
@@ -42,12 +37,13 @@
     </properties>
 
     <build>
-        <finalName>2D Image editor</finalName> <!-- Nome finale del JAR -->
+        <finalName>2DImageEditor</finalName> <!-- Nome finale del JAR -->
 
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
-                <filtering>true</filtering> <!-- Abilita la sostituzione delle variabili nel file application.properties -->
+                <!-- Abilita la sostituzione delle variabili nel file application.properties -->
+                <filtering>true</filtering>
             </resource>
         </resources>
 
@@ -60,7 +56,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>ch.supsi.os.frontend.Main</mainClass> <!-- Specifica la classe principale con il metodo main() -->
+                            <mainClass>ch.supsi.os.frontend.Main</mainClass>
                             <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
                             <addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
                         </manifest>
