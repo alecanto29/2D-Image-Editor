@@ -8,13 +8,17 @@ import java.util.Map;
 public class EditorAppModel extends AbstractModel implements EditorAppModelInterface {
     private static EditorAppModel myself;
 
-    private final PreferencesController preferencesController;
+    private PreferencesController preferencesController;
 
     public static EditorAppModel getInstance() {
         if (myself == null) {
             myself = new EditorAppModel();
         }
         return myself;
+    }
+
+    public void setPreferencesController(PreferencesController preferencesController) {
+        this.preferencesController = preferencesController;
     }
 
     public EditorAppModel() {
@@ -36,7 +40,7 @@ public class EditorAppModel extends AbstractModel implements EditorAppModelInter
                 preferencesMap.put("language", "it-IT");
                 break;
             default:
-                break;
+                return;
         }
 
         preferencesController.savePreferences(preferencesMap);

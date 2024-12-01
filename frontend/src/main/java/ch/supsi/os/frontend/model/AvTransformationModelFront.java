@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 public class AvTransformationModelFront extends AbstractModel implements AvTransformationModelFrontInterface{
-    private final AvTransformationControllerBack controller;
+    private AvTransformationControllerBack controller;
     private static AvTransformationModelFront myself;
 
     public AvTransformationModelFront() {
@@ -18,6 +18,10 @@ public class AvTransformationModelFront extends AbstractModel implements AvTrans
             myself = new AvTransformationModelFront();
         }
         return myself;
+    }
+
+    public void setController(AvTransformationControllerBack controller) {
+        this.controller = controller;
     }
 
     public Map<String, String> getNamesId(){
