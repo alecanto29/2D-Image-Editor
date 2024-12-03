@@ -18,11 +18,11 @@ import java.util.ArrayList;
 public class LogView implements UncontrolledFxView, LogObserver {
 
     @FXML
-    private ListView<String> log_listView;
+    ListView<String> log_listView;
     @FXML
     private VBox vbox;
 
-    private LogModelInterface logModel;
+    LogModelInterface logModel;
     private static LogView myself;
 
     public static LogView getInstance() {

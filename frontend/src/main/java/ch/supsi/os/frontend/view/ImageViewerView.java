@@ -31,7 +31,7 @@ import java.net.URL;
 
 public class ImageViewerView implements UncontrolledFxView {
     @FXML
-    private ImageView display;
+    ImageView display;
     @FXML
     private StackPane stackPane;
 
