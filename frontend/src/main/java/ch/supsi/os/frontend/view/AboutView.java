@@ -123,6 +123,42 @@ public class AboutView implements AdditionalStageInterface {
         close.setText(text);
     }
 
+    public Label getVersion() {
+        return version;
+    }
+
+    public Label getBuildDate() {
+        return buildDate;
+    }
+
+    public Label getDevelopers() {
+        return developers;
+    }
+
+    public Label getDescription() {
+        return description;
+    }
+
+    public Label getVersionText() {
+        return versionText;
+    }
+
+    public Label getBuildText() {
+        return buildText;
+    }
+
+    public Label getDevelopersText() {
+        return developersText;
+    }
+
+    public Label getDescriptionText() {
+        return descriptionText;
+    }
+
+    public Button getClose() {
+        return close;
+    }
+
     @Override
     public void update() {
         this.version.setText(this.aboutModel.getVersion());
