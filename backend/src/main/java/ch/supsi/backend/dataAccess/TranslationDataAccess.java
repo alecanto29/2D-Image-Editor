@@ -53,7 +53,7 @@ public class TranslationDataAccess implements TranslationDataAccessInterface{
             // Handle the exception as needed
             bundle = ResourceBundle.getBundle(
                     translationsResourceBundlePath,
-                    Locale.ENGLISH,
+                    Locale.forLanguageTag("en-US"),
                     ResourceBundle.Control.getNoFallbackControl(FORMAT_DEFAULT)
             );
         }

@@ -36,7 +36,7 @@ class TranslationDataAccessTest {
     @Test
     void testGetTranslationsForValidLocale() {
         // Carica le traduzioni per una lingua supportata
-        Locale locale = Locale.ITALIAN;
+        Locale locale = Locale.forLanguageTag("it-IT");
         ResourceBundle bundle = translationDataAccess.getTranslations(locale);
 
         // Verifica che il bundle non sia null
@@ -45,13 +45,13 @@ class TranslationDataAccessTest {
         // Controlla una chiave specifica (ad esempio "greeting")
         String key = "l1"; // Assumendo che "greeting" esista nei file delle traduzioni
         assertTrue(bundle.containsKey(key), "Il bundle dovrebbe contenere la chiave 'greeting'.");
-        assertEquals("it-IT", bundle.getString(key), "La traduzione per 'greeting' dovrebbe essere 'Hello'.");
+        assertEquals("provaIta", bundle.getString(key), "La traduzione per 'greeting' dovrebbe essere 'Hello'.");
     }
 
     @Test
     void testFallbackToDefaultLanguage() {
         // Carica le traduzioni per una lingua non supportata
-        Locale unsupportedLocale = new Locale("zz", "ZZ");
+        Locale unsupportedLocale = Locale.forLanguageTag("francese");
         ResourceBundle bundle = translationDataAccess.getTranslations(unsupportedLocale);
 
         // Verifica che il bundle fallback alla lingua inglese (o una lingua predefinita)
@@ -66,7 +66,7 @@ class TranslationDataAccessTest {
     @Test
     void testMissingTranslationKey() {
         // Carica le traduzioni per una lingua supportata
-        Locale locale = Locale.ENGLISH;
+        Locale locale = Locale.forLanguageTag("en-US");
         ResourceBundle bundle = translationDataAccess.getTranslations(locale);
 
         // Verifica comportamento quando una chiave è mancante

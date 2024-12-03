@@ -1,11 +1,8 @@
 package ch.supsi.backend.dataAccess;
 
 import org.junit.jupiter.api.*;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.util.Properties;
+import java.io.*;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -53,7 +50,9 @@ class PreferenceDataAccessTest {
         dao.getPreferences(); // Forza la creazione della directory
 
         File preferencesDir = new File(USER_HOME_DIR, PREFERENCES_DIR);
-        assertTrue(preferencesDir.exists() && preferencesDir.isDirectory(), "La directory delle preferenze dovrebbe essere stata creata.");
+        System.out.println("Percorso directory preferenze: " + preferencesDir.getAbsolutePath());
+        assertTrue(preferencesDir.exists() && preferencesDir.isDirectory(),
+                "La directory delle preferenze dovrebbe essere stata creata.");
     }
 
     @Test
@@ -61,7 +60,9 @@ class PreferenceDataAccessTest {
         dao.getPreferences(); // Forza la creazione del file
 
         File preferencesFile = new File(USER_HOME_DIR + File.separator + PREFERENCES_DIR, PREFERENCES_FILE);
-        assertTrue(preferencesFile.exists() && preferencesFile.isFile(), "Il file delle preferenze dovrebbe essere stato creato.");
+        System.out.println("Percorso file preferenze: " + preferencesFile.getAbsolutePath());
+        assertTrue(preferencesFile.exists() && preferencesFile.isFile(),
+                "Il file delle preferenze dovrebbe essere stato creato.");
     }
 
     @Test
@@ -78,22 +79,38 @@ class PreferenceDataAccessTest {
 
         // Verifica che la preferenza sia stata aggiornata
         Properties preferences = dao.getPreferences();
-        assertEquals("testValue", preferences.getProperty("testKey"), "La preferenza dovrebbe essere stata aggiornata.");
+        assertEquals("testValue", preferences.getProperty("testKey"),
+                "La preferenza dovrebbe essere stata aggiornata.");
 
         // Verifica che la preferenza sia stata salvata nel file
         File preferencesFile = new File(USER_HOME_DIR + File.separator + PREFERENCES_DIR, PREFERENCES_FILE);
+        System.out.println("Percorso file preferenze: " + preferencesFile.getAbsolutePath());
         assertTrue(preferencesFile.exists(), "Il file delle preferenze dovrebbe esistere.");
 
         Properties loadedPreferences = new Properties();
-        loadedPreferences.load(new FileInputStream(preferencesFile));
-        assertEquals("testValue", loadedPreferences.getProperty("testKey"), "La preferenza salvata dovrebbe essere corretta.");
+        try (FileInputStream inputStream = new FileInputStream(preferencesFile)) {
+            loadedPreferences.load(inputStream);
+        }
+        assertEquals("testValue", loadedPreferences.getProperty("testKey"),
+                "La preferenza salvata dovrebbe essere corretta.");
     }
 
     @Test
     void testLoadPreferencesFromFile() throws IOException {
+        // Forza la creazione del file delle preferenze con valori personalizzati
+        File preferencesFile = new File(USER_HOME_DIR + File.separator + PREFERENCES_DIR, PREFERENCES_FILE);
+        File preferencesDir = new File(USER_HOME_DIR + File.separator + PREFERENCES_DIR);
+        preferencesDir.mkdirs();
+
+        try (FileOutputStream outputStream = new FileOutputStream(preferencesFile)) {
+            Properties customPreferences = new Properties();
+            customPreferences.setProperty("test", "testPreferenze");
+            customPreferences.store(outputStream, "Test Preferences");
+        }
 
         // Carica le preferenze
         Properties preferences = dao.getPreferences();
-        assertEquals("testPreferenze", preferences.getProperty("test"), "La preferenza personalizzata dovrebbe essere caricata.");
+        assertEquals("testPreferenze", preferences.getProperty("test"),
+                "La preferenza personalizzata dovrebbe essere caricata.");
     }
 }
