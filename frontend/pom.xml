@@ -26,9 +26,34 @@
             <version>17</version>
         </dependency>
         <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-simple</artifactId>
-            <version>1.7.36</version>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-swing</artifactId>
+            <version>17.0.2</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>5.11.3</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <version>5.2.0</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testfx</groupId>
+            <artifactId>testfx-junit5</artifactId>
+            <version>4.0.17</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testfx</groupId>
+            <artifactId>openjfx-monocle</artifactId>
+            <version>jdk-12.0.1+2</version>
+            <scope>test</scope>
         </dependency>
 
         <!-- TEST SCOPE  -->
@@ -80,12 +105,13 @@
     </properties>
 
     <build>
-        <finalName>2D Image editor</finalName> <!-- Nome finale del JAR -->
+        <finalName>2DImageEditor</finalName> <!-- Nome finale del JAR -->
 
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
-                <filtering>true</filtering> <!-- Abilita la sostituzione delle variabili nel file application.properties -->
+                <!-- Abilita la sostituzione delle variabili nel file application.properties -->
+                <filtering>true</filtering>
             </resource>
         </resources>
 
@@ -98,7 +124,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>ch.supsi.os.frontend.Main</mainClass> <!-- Specifica la classe principale con il metodo main() -->
+                            <mainClass>ch.supsi.os.frontend.Main</mainClass>
                             <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
                             <addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
                         </manifest>

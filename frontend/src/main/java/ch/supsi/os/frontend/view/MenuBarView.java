@@ -84,6 +84,9 @@ public class MenuBarView implements ControlledFxView{
         this.quitEventHandler = (QuitEventHandler) eventHandler[2];
         this.preferencesEventHandler = (PreferencesEventHandler) eventHandler[3];
         this.aboutEventHandler = (AboutEventHandler) eventHandler[4];
+
+        this.saveMenuItem.setDisable(true);
+        this.saveAsMenuItem.setDisable(true);
     }
 
     private void createBehaviour() {
@@ -91,9 +94,7 @@ public class MenuBarView implements ControlledFxView{
         this.saveAsMenuItem.setOnAction(event -> this.persistenceEventHandler.saveAs());
         this.openMenuItem.setOnAction(event -> this.openEventHandler.open());
         this.quitMenuItem.setOnAction(event -> this.quitEventHandler.quit());
-
         this.preferencesMenuItem.setOnAction(event -> this.preferencesEventHandler.preference());
-
         this.aboutMenuItem.setOnAction(event -> this.aboutEventHandler.about());
     }
 

@@ -19,7 +19,6 @@
     <!-- Contenitore centrale -->
     <center>
         <VBox spacing="20" alignment="CENTER" BorderPane.alignment="CENTER">
-            <!-- Sezioni Tema e Lingua con Separatore -->
             <HBox spacing="20" alignment="CENTER">
                 <!-- Sezione Lingua -->
                 <VBox spacing="10" alignment="CENTER">

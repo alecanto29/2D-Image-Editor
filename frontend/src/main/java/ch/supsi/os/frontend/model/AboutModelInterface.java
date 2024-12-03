@@ -7,4 +7,5 @@ public interface AboutModelInterface {
     String getVersion();
     String getBuildTimestamp();
     String getDevelopers();
+    String getDescription();
 }

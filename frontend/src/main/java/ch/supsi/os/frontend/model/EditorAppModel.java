@@ -29,9 +29,6 @@ public class EditorAppModel extends AbstractModel implements EditorAppModelInter
     public void savePreferences(String language) {
         Map<String, String> preferencesMap = new HashMap<>();
 
-        //se la stringa è light, si salva direttamente la path del css light così quando si caricano le preferenze si ha già l'accesso al css
-        //switch per salvare sigle lingue
-
         switch (language.toLowerCase()) {
             case "english":
                 preferencesMap.put("language", "en-US");

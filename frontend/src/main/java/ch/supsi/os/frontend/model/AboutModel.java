@@ -7,8 +7,11 @@ import java.util.Properties;
 public class AboutModel extends AbstractModel implements AboutModelInterface{
     private static AboutModel myself;
     private final Properties properties;
+    private final TranslationService translationService;
+
 
     private AboutModel() {
+        translationService = TranslationService.getInstance();
         properties = new Properties();
         try (InputStream input = getClass().getClassLoader().getResourceAsStream("application.properties")) {
             if (input == null) {
@@ -35,12 +38,17 @@ public class AboutModel extends AbstractModel implements AboutModelInterface{
 
     @Override
     public String getVersion() {
-        return"1.0"; //properties.getProperty("application.version");
+        return properties.getProperty("application.version");
     }
 
     @Override
     public String getBuildTimestamp() {
-        return properties.getProperty("build.timestamp");
+        return properties.getProperty("build.timestamp") + " (UTC)";
+    }
+
+    @Override
+    public String getDescription() {
+        return translationService.translate("application.description");
     }
 
     @Override
