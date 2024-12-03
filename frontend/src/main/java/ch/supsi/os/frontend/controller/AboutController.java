@@ -31,4 +31,8 @@ public class AboutController implements AboutEventHandler {
     public void about() {
         aboutView.getStage().show();
     }
+
+    public AdditionalStageInterface getAboutView() {
+        return aboutView;
+    }
 }
