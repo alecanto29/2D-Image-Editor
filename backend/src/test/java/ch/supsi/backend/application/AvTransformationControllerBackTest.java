@@ -41,7 +41,7 @@ class AvTransformationControllerBackTest {
         when(mockModelBack.getTransformationsNames()).thenReturn(mockNames);
 
         // Verifica che il metodo getNames ritorni la lista corretta
-        List<String> result = controller.getNames();
+        List<String> result = controller.getTransformationNames();
 
         assertNotNull(result, "Il risultato non dovrebbe essere null");
         assertEquals(mockNames, result, "I nomi delle trasformazioni dovrebbero corrispondere a quelli mockati");

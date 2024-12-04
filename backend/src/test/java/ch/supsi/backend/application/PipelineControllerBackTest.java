@@ -54,7 +54,7 @@ class PipelineControllerBackTest {
         when(mockPipelineModel.getTransformationsNames()).thenReturn(mockNames);
 
         // Act
-        List<String> result = pipelineController.getNames();
+        List<String> result = pipelineController.getTransformationNames();
 
         // Assert
         assertNotNull(result);
