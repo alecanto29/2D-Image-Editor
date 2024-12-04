@@ -42,6 +42,21 @@ class NegativeTransformationTest {
     }
 
     @Test
+    void testGetId() {
+        // Act
+        NegativeTransformation neg1 = new NegativeTransformation();
+        NegativeTransformation neg2 = new NegativeTransformation();
+
+        String id1 = neg1.getId();
+        String id2 = neg2.getId();
+
+        // Assert
+        assertNotNull(id1, "L'ID non dovrebbe essere null");
+        assertNotNull(id2, "L'ID non dovrebbe essere null");
+        assertNotEquals(id1, id2, "Ogni istanza dovrebbe avere un ID unico");
+    }
+
+    @Test
     void testGetName() {
         try (MockedStatic<TranslationController> mockedStatic = mockStatic(TranslationController.class)) {
             mockedStatic.when(TranslationController::getInstance).thenReturn(mockController);

@@ -56,7 +56,7 @@ public class AvTransformationModelBack implements AvTransformationModelBackInter
     }
 
     // Metodo per popolare la lista usando reflection
-    private void populateTransformations() {
+    void populateTransformations() {
         try {
             // Usa la libreria Reflections per trovare tutte le classi che implementano AvTransformationInterface
             Reflections reflections = new Reflections("ch.supsi.backend.service.transformation"); // Sostituisci con il package corretto

@@ -42,6 +42,21 @@ class FlipSideTest {
     }
 
     @Test
+    void testGetId() {
+        // Act
+        FlipSide flipSide1 = new FlipSide();
+        FlipSide flipSide2 = new FlipSide();
+
+        String id1 = flipSide1.getId();
+        String id2 = flipSide2.getId();
+
+        // Assert
+        assertNotNull(id1, "L'ID non dovrebbe essere null");
+        assertNotNull(id2, "L'ID non dovrebbe essere null");
+        assertNotEquals(id1, id2, "Ogni istanza dovrebbe avere un ID unico");
+    }
+
+    @Test
     void testGetName() {
         try (MockedStatic<TranslationController> mockedStatic = mockStatic(TranslationController.class)) {
             mockedStatic.when(TranslationController::getInstance).thenReturn(mockController);

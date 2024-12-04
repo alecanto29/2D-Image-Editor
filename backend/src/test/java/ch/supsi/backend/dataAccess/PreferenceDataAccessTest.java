@@ -16,25 +16,32 @@ class PreferenceDataAccessTest {
 
     @BeforeEach
     void setup() {
+        cleanupTestEnvironment(); // Pulisce l'ambiente prima di ogni test
         dao = PreferenceDataAccess.getInstance();
-        cleanupTestEnvironment();
     }
 
     @AfterEach
     void cleanup() {
-        cleanupTestEnvironment();
+        cleanupTestEnvironment(); // Pulisce l'ambiente dopo ogni test
     }
 
     void cleanupTestEnvironment() {
-        // Rimuovi il file e la directory delle preferenze se esistono
+        // Elimina il file delle preferenze
         File preferencesFile = new File(USER_HOME_DIR + File.separator + PREFERENCES_DIR, PREFERENCES_FILE);
         if (preferencesFile.exists()) {
-            preferencesFile.delete();
+            boolean deleted = preferencesFile.delete();
+            if (!deleted) {
+                System.err.println("Impossibile eliminare il file delle preferenze: " + preferencesFile.getAbsolutePath());
+            }
         }
 
+        // Elimina la directory delle preferenze se vuota
         File preferencesDir = new File(USER_HOME_DIR, PREFERENCES_DIR);
         if (preferencesDir.exists()) {
-            preferencesDir.delete();
+            boolean deleted = preferencesDir.delete();
+            if (!deleted) {
+                System.err.println("Impossibile eliminare la directory delle preferenze: " + preferencesDir.getAbsolutePath());
+            }
         }
     }
 

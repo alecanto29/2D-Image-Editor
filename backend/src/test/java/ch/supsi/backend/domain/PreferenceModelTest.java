@@ -33,6 +33,17 @@ class PreferenceModelTest {
     }
 
     @Test
+    void testGetInstance() {
+        // Verifica che il metodo getInstance restituisca sempre la stessa istanza
+        PreferenceModel instance1 = PreferenceModel.getInstance();
+        PreferenceModel instance2 = PreferenceModel.getInstance();
+
+        // Assert che le due istanze siano la stessa
+        assertSame(instance1, instance2, "Le due istanze devono essere la stessa.");
+    }
+
+
+    @Test
     void testGetCurrentLanguage() {
         try (MockedStatic<PreferenceModel> mockedStatic = mockStatic(PreferenceModel.class)) {
             // Mock del singleton

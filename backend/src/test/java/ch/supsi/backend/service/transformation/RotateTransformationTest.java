@@ -41,6 +41,21 @@ class RotateTransformationTest {
     }
 
     @Test
+    void testGetId() {
+        // Act
+        RotateTransformation rot1 = new RotateTransformation();
+        RotateTransformation rot2 = new RotateTransformation();
+
+        String id1 = rot1.getId();
+        String id2 = rot2.getId();
+
+        // Assert
+        assertNotNull(id1, "L'ID non dovrebbe essere null");
+        assertNotNull(id2, "L'ID non dovrebbe essere null");
+        assertNotEquals(id1, id2, "Ogni istanza dovrebbe avere un ID unico");
+    }
+
+    @Test
     void testGetName() {
         try (MockedStatic<TranslationController> mockedStatic = mockStatic(TranslationController.class)) {
             mockedStatic.when(TranslationController::getInstance).thenReturn(mockController);

@@ -42,6 +42,21 @@ class FlipUpTest {
     }
 
     @Test
+    void testGetId() {
+        // Act
+        FlipUp flipUp1 = new FlipUp();
+        FlipUp flipUp2 = new FlipUp();
+
+        String id1 = flipUp1.getId();
+        String id2 = flipUp2.getId();
+
+        // Assert
+        assertNotNull(id1, "L'ID non dovrebbe essere null");
+        assertNotNull(id2, "L'ID non dovrebbe essere null");
+        assertNotEquals(id1, id2, "Ogni istanza dovrebbe avere un ID unico");
+    }
+
+    @Test
     void testGetName() {
         try (MockedStatic<TranslationController> mockedStatic = mockStatic(TranslationController.class)) {
             mockedStatic.when(TranslationController::getInstance).thenReturn(mockController);

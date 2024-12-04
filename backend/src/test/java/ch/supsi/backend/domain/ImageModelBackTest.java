@@ -144,6 +144,26 @@ class ImageModelBackTest {
     }
 
     @Test
+    void testGetPixelMatrix() {
+        // Creiamo una matrice di pixel mockata
+        PixelModel[][] mockPixelMatrix = new PixelModel[10][10];
+
+        // Configuriamo il comportamento di mockImageIO
+        when(mockImageIO.load("testPath")).thenReturn(mockPixelMatrix);
+
+        // Eseguiamo il metodo setPixelMatrix per impostare la matrice
+        imageModel.setPixelMatrix("testPath");
+
+        // Eseguiamo il test
+        PixelModel[][] returnedPixelMatrix = imageModel.getPixelMatrix();
+
+        // Verifica che la matrice di pixel restituita sia la stessa di quella impostata
+        assertNotNull(returnedPixelMatrix, "La matrice di pixel non dovrebbe essere null.");
+        assertArrayEquals(mockPixelMatrix, returnedPixelMatrix, "La matrice di pixel restituita non corrisponde a quella impostata.");
+    }
+
+
+    @Test
     void testUpdatePixelMatrix() {
         PixelModel[][] newPixelMatrix = new PixelModel[5][5];
         imageModel.updatePixelMatrix(newPixelMatrix);

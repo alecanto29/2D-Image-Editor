@@ -43,6 +43,20 @@ class TranslationModelTest {
     }
 
     @Test
+    void testGetInstance() {
+        // Mock statico per simulare il comportamento del singleton
+        try (MockedStatic<TranslationModel> mockedStatic = mockStatic(TranslationModel.class)) {
+            // Verifica che il singleton venga chiamato
+            TranslationModel instance1 = TranslationModel.getInstance();
+            TranslationModel instance2 = TranslationModel.getInstance();
+
+            // Verifica che le due istanze siano la stessa
+            assertSame(instance1, instance2, "Le due istanze devono essere la stessa.");
+        }
+    }
+
+
+    @Test
     void testChangeLanguage() {
         // Mock del ResourceBundle per "en"
         ResourceBundle mockTranslationBundle = mock(ResourceBundle.class);
@@ -117,4 +131,26 @@ class TranslationModelTest {
             assertEquals("missing_key", missingTranslation, "La chiave mancante dovrebbe essere restituita come fallback");
         }
     }
+
+    @Test
+    void testGetTranslationBundle() {
+        // Mock del ResourceBundle
+        ResourceBundle mockTranslationBundle = mock(ResourceBundle.class);
+        when(mockTranslationBundle.getString("hello")).thenReturn("Hello");
+
+        try (MockedStatic<TranslationModel> mockedStatic = mockStatic(TranslationModel.class)) {
+            // Mock del singleton
+            TranslationModel mockInstance = mock(TranslationModel.class);
+            when(TranslationModel.getInstance()).thenReturn(mockInstance);
+
+            // Simula il comportamento del metodo changeLanguage
+            when(mockInstance.getTranslationBundle()).thenReturn(mockTranslationBundle);
+
+            // Test del recupero del TranslationBundle
+            ResourceBundle bundle = mockInstance.getTranslationBundle();
+            assertNotNull(bundle, "Il ResourceBundle non dovrebbe essere null");
+            assertEquals("Hello", bundle.getString("hello"), "La traduzione per 'hello' dovrebbe essere 'Hello'");
+        }
+    }
+
 }

@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.Mockito.*;
 
 class PreferencesControllerTest {
@@ -30,6 +32,18 @@ class PreferencesControllerTest {
         var preferenceModelField = PreferencesController.class.getDeclaredField("preferenceModel");
         preferenceModelField.setAccessible(true);
         preferenceModelField.set(preferencesController, mockPreferenceModel);
+    }
+
+    @Test
+    void testGetInstance() {
+        // Act: Ottenere due istanze usando il metodo getInstance
+        PreferencesController firstInstance = PreferencesController.getInstance();
+        PreferencesController secondInstance = PreferencesController.getInstance();
+
+        // Assert: Le due istanze devono essere identiche (singleton)
+        assertNotNull(firstInstance, "L'istanza non dovrebbe essere null");
+        assertNotNull(secondInstance, "L'istanza non dovrebbe essere null");
+        assertSame(firstInstance, secondInstance, "getInstance dovrebbe restituire sempre la stessa istanza");
     }
 
     @Test

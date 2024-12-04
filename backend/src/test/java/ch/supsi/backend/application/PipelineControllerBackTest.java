@@ -48,6 +48,18 @@ class PipelineControllerBackTest {
     }
 
     @Test
+    void testGetInstance() {
+        // Act: Ottenere due istanze usando il metodo getInstance
+        PipelineControllerBack firstInstance = PipelineControllerBack.getInstance();
+        PipelineControllerBack secondInstance = PipelineControllerBack.getInstance();
+
+        // Assert: Le due istanze devono essere identiche (singleton)
+        assertNotNull(firstInstance, "L'istanza non dovrebbe essere null");
+        assertNotNull(secondInstance, "L'istanza non dovrebbe essere null");
+        assertSame(firstInstance, secondInstance, "getInstance dovrebbe restituire sempre la stessa istanza");
+    }
+
+    @Test
     void testGetNames() {
         // Arrange
         List<String> mockNames = List.of("Transformation1", "Transformation2");
@@ -66,7 +78,7 @@ class PipelineControllerBackTest {
     void testAddTransformation() {
         // Arrange
         AvTransformationInterface mockTransformation = mock(AvTransformationInterface.class);
-        when(mockTransformation.getName()).thenReturn("MockTransformation");
+        when(mockTransformation.getId()).thenReturn("MockTransformation");
 
         when(mockAvTransformationController.getTransformations()).thenReturn(List.of(mockTransformation));
 

@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -34,6 +35,7 @@ class AvTransformationControllerBackTest {
         assertSame(firstInstance, secondInstance, "Il metodo getInstance dovrebbe ritornare la stessa istanza ogni volta");
     }
 
+
     @Test
     void testGetNames() {
         // Crea un comportamento simulato per il metodo getTransformationsNames
@@ -45,6 +47,19 @@ class AvTransformationControllerBackTest {
 
         assertNotNull(result, "Il risultato non dovrebbe essere null");
         assertEquals(mockNames, result, "I nomi delle trasformazioni dovrebbero corrispondere a quelli mockati");
+    }
+
+    @Test
+    void testGetNamesId() {
+        // Crea un comportamento simulato per il metodo getTransformationsNamesId
+        Map<String, String> mockNamesId = Map.of("id1", "Transformation1", "id2", "Transformation2");
+        when(mockModelBack.getTransformationsNamesId()).thenReturn(mockNamesId);
+
+        // Verifica che il metodo getNamesId ritorni la mappa corretta
+        Map<String, String> result = controller.getNamesId();
+
+        assertNotNull(result, "Il risultato non dovrebbe essere null");
+        assertEquals(mockNamesId, result, "La mappa dei nomi e ID dovrebbe corrispondere a quella mockata");
     }
 
     @Test

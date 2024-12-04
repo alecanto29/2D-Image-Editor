@@ -35,6 +35,18 @@ class LogControllerBackTest {
     }
 
     @Test
+    void testGetInstance() {
+        // Act: Ottenere due istanze usando il metodo getInstance
+        LogControllerBack firstInstance = LogControllerBack.getInstance();
+        LogControllerBack secondInstance = LogControllerBack.getInstance();
+
+        // Assert: Le due istanze devono essere identiche (singleton)
+        assertNotNull(firstInstance, "L'istanza non dovrebbe essere null");
+        assertNotNull(secondInstance, "L'istanza non dovrebbe essere null");
+        assertSame(firstInstance, secondInstance, "getInstance dovrebbe restituire sempre la stessa istanza");
+    }
+
+    @Test
     void testAddMessage() {
         // Arrange
         String testMessage = "This is a log message";
