@@ -1,0 +1,62 @@
+package ch.supsi.backend.application;
+
+import ch.supsi.backend.domain.AvTransformationModelBackInterface;
+import ch.supsi.backend.service.transformation.AvTransformationInterface;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class AvTransformationControllerBackTest {
+
+    private AvTransformationControllerBack controller;
+    private AvTransformationModelBackInterface mockModelBack;
+
+    @BeforeEach
+    void setUp() {
+        // Crea il mock di AvTransformationModelBackInterface
+        mockModelBack = mock(AvTransformationModelBackInterface.class);
+
+        // Inizializza il controller con il mock
+        controller = new AvTransformationControllerBack();
+        controller.avTransformationModelBack = mockModelBack;
+    }
+
+    @Test
+    void testGetInstance() {
+        // Testa che getInstance ritorni lo stesso oggetto ogni volta
+        AvTransformationControllerBack firstInstance = AvTransformationControllerBack.getInstance();
+        AvTransformationControllerBack secondInstance = AvTransformationControllerBack.getInstance();
+
+        assertSame(firstInstance, secondInstance, "Il metodo getInstance dovrebbe ritornare la stessa istanza ogni volta");
+    }
+
+    @Test
+    void testGetNames() {
+        // Crea un comportamento simulato per il metodo getTransformationsNames
+        List<String> mockNames = List.of("Transformation1", "Transformation2");
+        when(mockModelBack.getTransformationsNames()).thenReturn(mockNames);
+
+        // Verifica che il metodo getNames ritorni la lista corretta
+        List<String> result = controller.getNames();
+
+        assertNotNull(result, "Il risultato non dovrebbe essere null");
+        assertEquals(mockNames, result, "I nomi delle trasformazioni dovrebbero corrispondere a quelli mockati");
+    }
+
+    @Test
+    void testGetTransformations() {
+        // Crea un comportamento simulato per il metodo getTransformationsItems
+        List<AvTransformationInterface> mockTransformations = List.of(mock(AvTransformationInterface.class), mock(AvTransformationInterface.class));
+        when(mockModelBack.getTransformationsItems()).thenReturn(mockTransformations);
+
+        // Verifica che il metodo getTransformations ritorni la lista corretta
+        List<AvTransformationInterface> result = controller.getTransformations();
+
+        assertNotNull(result, "Il risultato non dovrebbe essere null");
+        assertEquals(mockTransformations, result, "Le trasformazioni dovrebbero corrispondere a quelle mockate");
+    }
+}

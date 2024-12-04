@@ -1,6 +1,5 @@
 package ch.supsi.backend.application;
 
-import ch.supsi.backend.dataAccess.ExstensionsIO.IOinterface;
 import ch.supsi.backend.domain.ImageModelBack;
 import ch.supsi.backend.domain.ImageModelBackInterface;
 import ch.supsi.backend.domain.PixelModel;
@@ -42,7 +41,7 @@ public class ImageControllerBack {
         imageModelBack.setPixelMatrix(path);
     }
 
-    protected void setNewMatrix(PixelModel[][] newMatrix){
+    public void setNewMatrix(PixelModel[][] newMatrix){
         imageModelBack.updatePixelMatrix(newMatrix);
     }
 }

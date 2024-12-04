@@ -5,7 +5,6 @@ import ch.supsi.backend.domain.PreferenceModelInterface;
 import ch.supsi.backend.domain.TranslationModel;
 import ch.supsi.backend.domain.TranslationModelInterface;
 
-import java.sql.SQLOutput;
 import java.util.ResourceBundle;
 
 public class TranslationController {

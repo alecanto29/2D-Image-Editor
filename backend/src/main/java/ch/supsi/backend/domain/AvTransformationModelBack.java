@@ -46,6 +46,10 @@ public class AvTransformationModelBack implements AvTransformationModelBackInter
         return transformationsNames;
     }
 
+    public void setTransformationsItems(List<AvTransformationInterface> items) {
+        this.transformationsItems = items;
+    }
+
     @Override
     public List<AvTransformationInterface> getTransformationsItems() {
         return transformationsItems;

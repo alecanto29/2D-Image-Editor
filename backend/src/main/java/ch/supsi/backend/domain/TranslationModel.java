@@ -16,7 +16,7 @@ public class TranslationModel implements TranslationModelInterface {
     private Properties translations;
     private ResourceBundle translationBundle;
 
-    private TranslationModel() {
+    TranslationModel() {
     }
 
     public boolean isSupportedLanguageTag(String languageTag) {
@@ -28,7 +28,7 @@ public class TranslationModel implements TranslationModelInterface {
     }
 
     public static TranslationModel getInstance() {
-        if (myself== null) {
+        if (myself == null) {
             myself = new TranslationModel();
         }
 
