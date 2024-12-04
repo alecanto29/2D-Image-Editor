@@ -1,6 +1,8 @@
 package ch.supsi.os.frontend.controller;
 
+import javafx.embed.swing.JFXPanel;
 import javafx.stage.Stage;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -23,6 +25,13 @@ public class AboutControllerTest extends ApplicationTest {
             aboutController = AboutController.getInstance();
         });
         waitForFxEvents();
+    }
+
+    @BeforeAll
+    public static void setupToolkit() {
+        if (!Platform.isFxApplicationThread()) {
+            new JFXPanel(); // Inizializza il toolkit
+        }
     }
 
     @Test
