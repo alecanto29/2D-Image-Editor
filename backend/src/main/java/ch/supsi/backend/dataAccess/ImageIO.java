@@ -1,5 +1,6 @@
 package ch.supsi.backend.dataAccess;
 
+import ch.supsi.backend.application.TranslationController;
 import ch.supsi.backend.dataAccess.ExstensionsIO.IOinterface;
 import ch.supsi.backend.domain.LogModelBack;
 import ch.supsi.backend.domain.PixelModel;
@@ -19,12 +20,14 @@ public class ImageIO implements ImageIOInterface{
     private static ImageIO instance;
     private Set<Class<? extends IOinterface>> ioClasses;
     private LogModelBack logModel;
+    private TranslationController translationController;
 
     // Singleton: costruttore privato
     private ImageIO() {
         ioClasses = new HashSet<>();
         populateIOClasses();
         logModel = LogModelBack.getInstance();
+        translationController = TranslationController.getInstance();
     }
 
     // Metodo per ottenere l'istanza singleton
@@ -80,7 +83,8 @@ public class ImageIO implements ImageIOInterface{
             return identifiedClass.getMatrix(scanner, width, height);
             
         }catch (IOException e){
-            logModel.addMessage("Formato non supportato!");
+            logModel.addMessage(translationController.translate("log.notSupportedFile"));
+
             return null;
         }
     }
