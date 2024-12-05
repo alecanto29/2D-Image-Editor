@@ -70,9 +70,13 @@ public class ImageModelBack implements ImageModelBackInterface {
     }
 
     @Override
-    public void setPixelMatrix(String path) {
+    public boolean setPixelMatrix(String path) {
         this.pixelMatrix = imageIO.load(path);
-        this.imagePath = path;
+        if (pixelMatrix != null) {
+            this.imagePath = path;
+            return true;
+        }
+        return false;
     }
 
 

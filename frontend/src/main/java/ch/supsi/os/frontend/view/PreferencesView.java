@@ -108,6 +108,9 @@ public class PreferencesView implements AdditionalStageInterface{
     public void setSaveButton(String text) {
         saveButton.setText(text);
     }
+    public void setCancelButton(String text) {
+        cancelButton.setText(text);
+    }
 
     public void setLanguage(String text) {
         languageText.setText(text);

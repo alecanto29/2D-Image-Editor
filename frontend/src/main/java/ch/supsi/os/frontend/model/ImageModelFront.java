@@ -21,8 +21,8 @@ public class ImageModelFront extends AbstractModel implements ImageModelFrontInt
     }
 
     @Override
-    public void ImageAbstraction(String filePath){
-        imageControllerBack.ImageAbstraction(filePath);
+    public boolean ImageAbstraction(String filePath){
+        return imageControllerBack.ImageAbstraction(filePath);
     }
 
     @Override

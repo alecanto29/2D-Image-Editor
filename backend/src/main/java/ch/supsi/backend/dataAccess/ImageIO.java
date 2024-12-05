@@ -49,27 +49,7 @@ public class ImageIO implements ImageIOInterface{
     }
 
     //metodo per leggere il magic number
-    @Override
-    public String readMagicNumber(String imagePath){
-        File file = new File(imagePath);
 
-        try (InputStream inputStream = new FileInputStream(file)) {
-            Scanner scanner = new Scanner(inputStream);
-            String magicNumber = scanner.nextLine();
-
-            //###CONTROLLO MAGIC NUMBER###
-            if (!magicNumber.startsWith("P")) {
-                throw new IOException("Formato non supportato");
-            }
-
-
-            return magicNumber;
-        }catch (IOException e){
-            logModel.addMessage("Formato non supportato!");
-        }
-
-        return null;
-    }
 
     //metodo per estrarre i pixel da un'immagine
     @Override
@@ -101,9 +81,8 @@ public class ImageIO implements ImageIOInterface{
             
         }catch (IOException e){
             logModel.addMessage("Formato non supportato!");
+            return null;
         }
-
-        return null;
     }
 
 

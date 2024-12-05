@@ -37,8 +37,8 @@ public class ImageControllerBack {
         imageModelBack.saveImage(exportPath);
     }
 
-    public void ImageAbstraction(String path){
-        imageModelBack.setPixelMatrix(path);
+    public boolean ImageAbstraction(String path){
+        return imageModelBack.setPixelMatrix(path);
     }
 
     public void setNewMatrix(PixelModel[][] newMatrix){

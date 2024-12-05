@@ -77,12 +77,10 @@ public class OpenController implements OpenEventHandler{
             try {
                 fileContent = Files.readAllBytes(selectedFile.toPath());
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                return;
             }
 
-            if(fileContent.length != 0) {
-
-                imageModelFront.ImageAbstraction(filePath);
+            if(imageModelFront.ImageAbstraction(filePath)){
                 try {
                     imageView.update();
                 } catch (Exception e) {
@@ -92,8 +90,14 @@ public class OpenController implements OpenEventHandler{
 
                 //abilita i pulsanti al termine del caricamento dell'immagine
                 buttonsMediator.enableButtons(false);
-            }else{
-                logControllerFront.addMessageToModel(translationService.translate("log.emptyFile"));            }
+            } else {
+                return;
+            }
+
+            if(fileContent.length == 0) {
+                logControllerFront.addMessageToModel(translationService.translate("log.emptyFile"));
+            }
+
         } else {
             logControllerFront.addMessageToModel(translationService.translate("log.fileNotSelected"));
         }

@@ -47,13 +47,14 @@ public class TranslationService {
         aboutView.setBuildDate(translationController.translate("about.build"));
         aboutView.setDescription(translationController.translate("about.description"));
         aboutView.setVersion(translationController.translate("about.version"));
-        aboutView.setClose(translationController.translate("about.close"));
+        aboutView.setClose(translationController.translate("button.close"));
         aboutView.setDevelopers(translationController.translate("about.developers"));
     }
 
     public void updatePreferences(PreferencesView preferencesView){
         preferencesView.getStage().setTitle(translationController.translate("preference.title"));
-        preferencesView.setSaveButton(translationController.translate("preference.save"));
+        preferencesView.setSaveButton(translationController.translate("button.save"));
+        preferencesView.setCancelButton(translationController.translate("button.cancel"));
         preferencesView.setLanguage(translationController.translate("preference.language"));
     }
 

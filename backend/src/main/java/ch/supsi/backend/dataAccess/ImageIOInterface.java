@@ -7,7 +7,7 @@ import java.util.Set;
 
 public interface ImageIOInterface {
     PixelModel[][] load(String imagePath);
-    String readMagicNumber(String imagePath);
+
     IOinterface getIdentifiedClass(String input);
     Set<Class<? extends IOinterface>> getIoClasses();
 }

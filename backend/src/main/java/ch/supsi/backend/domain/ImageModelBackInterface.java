@@ -5,7 +5,7 @@ import java.util.List;
 public interface ImageModelBackInterface {
     PixelModel[][] getPixelMatrix();
     String getImagePath();
-    void setPixelMatrix(String path);
+    boolean setPixelMatrix(String path);
     void updatePixelMatrix(PixelModel[][] newPixelMatrix);
     List<String> getExtensions();
     void saveImage(String exportPath);
