@@ -20,7 +20,7 @@ public class PPMTest {
     @BeforeEach
     public void setUp() throws Exception {
         // Crea un file PPM di test
-        testFile = new File("test_image.ppm");
+        testFile = new File("frutta.ppm");
         try (PrintWriter writer = new PrintWriter(new FileWriter(testFile))) {
             writer.println("P3");             // Magic number
             writer.println("2 2");           // Larghezza e altezza
