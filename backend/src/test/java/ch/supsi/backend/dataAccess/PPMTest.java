@@ -29,15 +29,9 @@ public class PPMTest {
             writer.println("0 0 255  255 255 0"); // Seconda riga di pixel (blu, giallo)
         }
 
-        System.out.println("File path: " + testFile.getAbsolutePath());
     }
 
-    @AfterEach
-    public void tearDown() throws Exception {
-        if (testFile.exists()) {
-            testFile.delete();
-        }
-    }
+
 
     @Test
     public void testReadPPM() throws Exception {
