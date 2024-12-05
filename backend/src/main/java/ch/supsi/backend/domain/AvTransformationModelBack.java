@@ -11,6 +11,7 @@ import java.util.Map;
 public class AvTransformationModelBack implements AvTransformationModelBackInterface{
 
     private List<AvTransformationInterface> transformationsItems;
+    private final static String TRANSFORMATIONS_PACKAGE = "ch.supsi.backend.domain.transformation";
     private static AvTransformationModelBack myself;
 
     // Costruttore privato
@@ -56,10 +57,10 @@ public class AvTransformationModelBack implements AvTransformationModelBackInter
     }
 
     // Metodo per popolare la lista usando reflection
-    void populateTransformations() {
+    public void populateTransformations() {
         try {
             // Usa la libreria Reflections per trovare tutte le classi che implementano AvTransformationInterface
-            Reflections reflections = new Reflections("ch.supsi.backend.domain.transformation"); // Sostituisci con il package corretto
+            Reflections reflections = new Reflections(TRANSFORMATIONS_PACKAGE); // Sostituisci con il package corretto
             // Trova tutte le classi che implementano AvTransformationInterface
             for (Class<? extends AvTransformationInterface> clazz : reflections.getSubTypesOf(AvTransformationInterface.class)) {
                 // Escludi classi astratte o interfacce

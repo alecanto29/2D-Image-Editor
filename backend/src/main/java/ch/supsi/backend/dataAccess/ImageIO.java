@@ -18,6 +18,7 @@ import java.util.Set;
 public class ImageIO implements ImageIOInterface{
 
     private static ImageIO instance;
+    private final static String FORMAT_PACKAGE = "ch.supsi.backend.dataAccess.ExstensionsIO";
     private Set<Class<? extends IOinterface>> ioClasses;
     private LogModelBack logModel;
     private TranslationController translationController;
@@ -38,13 +39,14 @@ public class ImageIO implements ImageIOInterface{
         return instance;
     }
 
+    @Override
     public Set<Class<? extends IOinterface>> getIoClasses() {
         return ioClasses;
     }
 
     // Usa Reflections per trovare automaticamente tutte le classi che implementano IOinterface
-    void populateIOClasses() {
-        Reflections reflections = new Reflections("ch.supsi.backend.dataAccess.ExstensionsIO");
+    private void populateIOClasses() {
+        Reflections reflections = new Reflections(FORMAT_PACKAGE);
 
         // Trova tutte le classi che implementano IOinterface
         Set<Class<? extends IOinterface>> classes = reflections.getSubTypesOf(IOinterface.class);
@@ -84,12 +86,11 @@ public class ImageIO implements ImageIOInterface{
             
         }catch (IOException e){
             logModel.addMessage(translationController.translate("log.notSupportedFile"));
-
             return null;
         }
     }
 
-
+    @Override
     // Metodo che ritorna l'istanza della classe associata al parametro input (magic number o estensione del file)
     public IOinterface getIdentifiedClass(String input) {
         for (Class<? extends IOinterface> ioClass : ioClasses) {
