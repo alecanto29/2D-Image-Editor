@@ -17,10 +17,16 @@ public class PPMTest {
 
     private File testFile;
 
-    @BeforeEach
-    public void setUp() throws Exception {
-        // Crea un file PPM di test
+
+
+
+
+    @Test
+    public void testReadPPM() throws Exception {
+        PPM ppm = new PPM();
+
         testFile = File.createTempFile("frutta", ".ppm");
+
         try (PrintWriter writer = new PrintWriter(new FileWriter(testFile))) {
             writer.println("P3");             // Magic number
             writer.println("2 2");           // Larghezza e altezza
@@ -28,15 +34,6 @@ public class PPMTest {
             writer.println("255 0 0  0 255 0");   // Prima riga di pixel (rosso, verde)
             writer.println("0 0 255  255 255 0"); // Seconda riga di pixel (blu, giallo)
         }
-
-
-    }
-
-
-
-    @Test
-    public void testReadPPM() throws Exception {
-        PPM ppm = new PPM();
 
         try (Scanner scanner = new Scanner(testFile)) {
             // Leggi il magic number
