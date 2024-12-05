@@ -40,7 +40,7 @@ public class ImageIO implements ImageIOInterface{
     }
 
     // Usa Reflections per trovare automaticamente tutte le classi che implementano IOinterface
-    private void populateIOClasses() {
+    void populateIOClasses() {
         Reflections reflections = new Reflections("ch.supsi.backend.dataAccess.ExstensionsIO");
 
         // Trova tutte le classi che implementano IOinterface

@@ -101,6 +101,32 @@ class ImageIOTest {
         assertNotNull(result, "La classe identificata non dovrebbe essere null per un magic number valido.");
     }
 
+    @Test
+    void testGetIdentifiedClassInvalid() {
+        // Spy sull'istanza di ImageIO
+        ImageIO spyImageIO = Mockito.spy(ImageIO.getInstance());
+
+        // Mock del metodo getIoClasses per evitare la scansione reale delle classi
+        Set<Class<? extends IOinterface>> mockClasses = new HashSet<>();
+        doReturn(mockClasses).when(spyImageIO).getIoClasses();
+
+        // Usa lo spy per chiamare il metodo
+        IOinterface result = spyImageIO.getIdentifiedClass("INVALID");
+
+        // Verifica che il risultato sia null per un magic number non valido
+        assertNull(result, "La classe identificata dovrebbe essere null per un magic number non valido.");
+    }
+
+    @Test
+    void testReadMagicNumberNonexistentFile() {
+        String invalidPath = "nonexistent_file.pgm";
+        String magicNumber = imageIO.readMagicNumber(invalidPath);
+
+        assertNull(magicNumber, "Il magic number dovrebbe essere null per un file inesistente.");
+    }
+
+
+
 
     @Test
     void testLoadValidFile() throws Exception {
