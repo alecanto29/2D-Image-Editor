@@ -1,6 +1,6 @@
 package ch.supsi.backend.domain;
 
-import ch.supsi.backend.service.transformation.*;
+import ch.supsi.backend.domain.transformation.AvTransformationInterface;
 import org.reflections.Reflections;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
@@ -59,7 +59,7 @@ public class AvTransformationModelBack implements AvTransformationModelBackInter
     void populateTransformations() {
         try {
             // Usa la libreria Reflections per trovare tutte le classi che implementano AvTransformationInterface
-            Reflections reflections = new Reflections("ch.supsi.backend.service.transformation"); // Sostituisci con il package corretto
+            Reflections reflections = new Reflections("ch.supsi.backend.domain.transformation"); // Sostituisci con il package corretto
             // Trova tutte le classi che implementano AvTransformationInterface
             for (Class<? extends AvTransformationInterface> clazz : reflections.getSubTypesOf(AvTransformationInterface.class)) {
                 // Escludi classi astratte o interfacce

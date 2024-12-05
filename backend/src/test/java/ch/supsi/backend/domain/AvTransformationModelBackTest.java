@@ -1,10 +1,9 @@
 package ch.supsi.backend.domain;
 
-import ch.supsi.backend.service.transformation.AvTransformationInterface;
-import ch.supsi.backend.service.transformation.FlipSide;
+import ch.supsi.backend.domain.transformation.AvTransformationInterface;
+import ch.supsi.backend.domain.transformation.FlipSide;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import java.util.ArrayList;
 import java.util.Collections;

@@ -2,7 +2,7 @@ package ch.supsi.backend.application;
 
 import ch.supsi.backend.domain.AvTransformationModelBack;
 import ch.supsi.backend.domain.AvTransformationModelBackInterface;
-import ch.supsi.backend.service.transformation.AvTransformationInterface;
+import ch.supsi.backend.domain.transformation.AvTransformationInterface;
 
 import java.util.List;
 import java.util.Map;

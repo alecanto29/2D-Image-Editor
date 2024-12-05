@@ -2,6 +2,7 @@ package ch.supsi.backend.service.transformation;
 
 import ch.supsi.backend.application.TranslationController;
 import ch.supsi.backend.domain.PixelModel;
+import ch.supsi.backend.domain.transformation.FlipSide;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;

@@ -1,7 +1,7 @@
 package ch.supsi.backend.application;
 
 import ch.supsi.backend.domain.AvTransformationModelBackInterface;
-import ch.supsi.backend.service.transformation.AvTransformationInterface;
+import ch.supsi.backend.domain.transformation.AvTransformationInterface;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

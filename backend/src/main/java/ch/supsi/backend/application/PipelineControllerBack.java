@@ -3,10 +3,9 @@ package ch.supsi.backend.application;
 import ch.supsi.backend.domain.PipelineModel;
 import ch.supsi.backend.domain.PipelineModelBackInterface;
 import ch.supsi.backend.domain.PixelModel;
-import ch.supsi.backend.service.transformation.AvTransformationInterface;
+import ch.supsi.backend.domain.transformation.AvTransformationInterface;
 
 import java.util.List;
-import java.util.Map;
 
 public class PipelineControllerBack implements ListInterface{
     private final PipelineModelBackInterface pipelineModel;
