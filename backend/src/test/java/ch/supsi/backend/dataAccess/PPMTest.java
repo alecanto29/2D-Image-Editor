@@ -20,7 +20,7 @@ public class PPMTest {
     @BeforeEach
     public void setUp() throws Exception {
         // Crea un file PPM di test
-        testFile = new File("frutta.ppm");
+        testFile = new File("src/test/resources/frutta.ppm");
         try (PrintWriter writer = new PrintWriter(new FileWriter(testFile))) {
             writer.println("P3");             // Magic number
             writer.println("2 2");           // Larghezza e altezza
@@ -28,6 +28,8 @@ public class PPMTest {
             writer.println("255 0 0  0 255 0");   // Prima riga di pixel (rosso, verde)
             writer.println("0 0 255  255 255 0"); // Seconda riga di pixel (blu, giallo)
         }
+
+        System.out.println("File path: " + testFile.getAbsolutePath());
     }
 
     @AfterEach
