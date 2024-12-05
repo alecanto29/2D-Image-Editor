@@ -20,7 +20,7 @@ public class PPMTest {
     @BeforeEach
     public void setUp() throws Exception {
         // Crea un file PPM di test
-        testFile = new File("src/test/resources/frutta.ppm");
+        testFile = File.createTempFile("frutta", ".ppm");
         try (PrintWriter writer = new PrintWriter(new FileWriter(testFile))) {
             writer.println("P3");             // Magic number
             writer.println("2 2");           // Larghezza e altezza
@@ -28,6 +28,7 @@ public class PPMTest {
             writer.println("255 0 0  0 255 0");   // Prima riga di pixel (rosso, verde)
             writer.println("0 0 255  255 255 0"); // Seconda riga di pixel (blu, giallo)
         }
+
 
     }
 
@@ -82,7 +83,7 @@ public class PPMTest {
         matrix[1][1] = new PixelModel(255, 255, 0); // Giallo
 
         // Salva la matrice in un file
-        File outputFile = new File("output_image.ppm");
+        File outputFile = File.createTempFile("fruttaOut", ".ppm");
         ppm.save(outputFile.getPath(), matrix);
 
         // Verifica che il file sia stato creato
