@@ -2,7 +2,7 @@ package ch.supsi.os.frontend.view;
 
 import ch.supsi.backend.domain.PixelModel;
 import ch.supsi.os.frontend.model.AbstractModel;
-import ch.supsi.os.frontend.model.ImageModelFront;
+import ch.supsi.os.frontend.model.ImageModelF;
 import ch.supsi.os.frontend.model.ImageModelFrontInterface;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -47,7 +47,7 @@ public class ImageViewerView implements UncontrolledFxView {
 
     @Override
     public void initialize(AbstractModel model) {
-        imageModelFront = (ImageModelFront) model;
+        imageModelFront = (ImageModelF) model;
     }
 
     @Override

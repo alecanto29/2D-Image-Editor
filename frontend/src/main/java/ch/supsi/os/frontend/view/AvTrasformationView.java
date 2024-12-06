@@ -2,7 +2,7 @@ package ch.supsi.os.frontend.view;
 
 import ch.supsi.os.frontend.controller.EventHandler;
 import ch.supsi.os.frontend.model.AbstractModel;
-import ch.supsi.os.frontend.model.AvTransformationModelFront;
+import ch.supsi.os.frontend.model.TransformationsModelF;
 import ch.supsi.os.frontend.controller.AvTrasformationEventHandler;
 import ch.supsi.os.frontend.util.EmptySelectionModel;
 import javafx.fxml.FXML;
@@ -15,7 +15,6 @@ import javafx.scene.layout.*;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.List;
 import java.util.Map;
 
 public class AvTrasformationView implements ControlledFxView {
@@ -27,7 +26,7 @@ public class AvTrasformationView implements ControlledFxView {
     @FXML
     Label avTransformationLabel;
 
-    private AvTransformationModelFront avTrasformationModel;
+    private TransformationsModelF avTrasformationModel;
     private AvTrasformationEventHandler avTrasformationEventHandler;
 
     private static AvTrasformationView myself;
@@ -56,7 +55,7 @@ public class AvTrasformationView implements ControlledFxView {
     public void initialize(AbstractModel model, EventHandler... eventHandler) {
         transformations_ListView.setSelectionModel(new EmptySelectionModel<>());
         avTrasformationEventHandler = (AvTrasformationEventHandler) eventHandler[0];
-        avTrasformationModel = (AvTransformationModelFront) model;
+        avTrasformationModel = (TransformationsModelF) model;
         update();
 
         //disabilita la list view all'avvio (impossibilità di aggiungere trasformazioni alla pipeline)

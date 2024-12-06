@@ -5,7 +5,7 @@ import ch.supsi.backend.domain.transformation.AvTransformationInterface;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PipelineModel implements  PipelineModelBackInterface{
+public class PipelineModel implements PipelineModelInterface {
     private List<AvTransformationInterface> transformations = new ArrayList<>();
     private static PipelineModel myself;
 

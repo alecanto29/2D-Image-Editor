@@ -1,6 +1,6 @@
 package ch.supsi.os.frontend;
 
-import ch.supsi.backend.domain.LogModelBack;
+import ch.supsi.backend.domain.LogModel;
 import ch.supsi.backend.domain.LogObserver;
 import ch.supsi.os.frontend.controller.*;
 import ch.supsi.os.frontend.model.*;
@@ -46,12 +46,12 @@ public class MainFX extends Application {
 
     public MainFX() {
         //MODELS
-        pipelineModel = PipelineModelFront.getInstance();
-        avTrasformationModel = AvTransformationModelFront.getInstance();
-        imageModel = ImageModelFront.getInstance();
-        logModel = LogModel.getInstance();
-        aboutModel = AboutModel.getInstance();
-        preferencesModel = EditorAppModel.getInstance();
+        pipelineModel = PipelineModelF.getInstance();
+        avTrasformationModel = TransformationsModelF.getInstance();
+        imageModel = ImageModelF.getInstance();
+        logModel = LogModelF.getInstance();
+        aboutModel = AboutModelF.getInstance();
+        preferencesModel = EditorAppModelF.getInstance();
 
         //VIEWS
         this.avTransformationView = AvTrasformationView.getInstance();
@@ -64,13 +64,13 @@ public class MainFX extends Application {
 
         //CONTROLLERS
 
-        this.pipelineEventHandler = PipelineController.getInstance();
-        this.avTrasformationEventHandler = AvTransformationController.getInstance();
-        this.openEventHandler = OpenController.getInstance();
-        this.quitEventHandler = QuitController.getInstance();
-        this.persistenceEventHandler = PersistenceController.getInstance();
-        this.aboutEventHandler = AboutController.getInstance();
-        this.preferencesEventHandler = PreferencesControllerFront.getInstance();
+        this.pipelineEventHandler = PipelineControllerF.getInstance();
+        this.avTrasformationEventHandler = TransformationsControllerF.getInstance();
+        this.openEventHandler = OpenControllerF.getInstance();
+        this.quitEventHandler = QuitControllerF.getInstance();
+        this.persistenceEventHandler = PersistenceControllerF.getInstance();
+        this.aboutEventHandler = AboutControllerF.getInstance();
+        this.preferencesEventHandler = PreferencesControllerF.getInstance();
 
         //SERVICES
         this.translationService = TranslationService.getInstance();
@@ -93,7 +93,7 @@ public class MainFX extends Application {
         translationService.updateAbout((AboutView) aboutView);
         translationService.updatePreferences((PreferencesView) preferencesView);
 
-        LogModelBack.getInstance().addObserver((LogObserver) logView);
+        LogModel.getInstance().addObserver((LogObserver) logView);
 
     }
 

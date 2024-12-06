@@ -1,9 +1,8 @@
 package ch.supsi.backend.dataAccess;
 
-import ch.supsi.backend.application.LogControllerBack;
+import ch.supsi.backend.application.LogController;
 import ch.supsi.backend.application.TranslationController;
 import ch.supsi.backend.dataAccess.ExstensionsIO.IOinterface;
-import ch.supsi.backend.domain.LogModelBack;
 import ch.supsi.backend.domain.PixelModel;
 import org.reflections.Reflections;
 
@@ -21,14 +20,14 @@ public class ImageIO implements ImageIOInterface{
     private static ImageIO instance;
     private final static String FORMAT_PACKAGE = "ch.supsi.backend.dataAccess.ExstensionsIO";
     private Set<Class<? extends IOinterface>> ioClasses;
-    private LogControllerBack logControllerBack;
+    private LogController logController;
     private TranslationController translationController;
 
     // Singleton: costruttore privato
     private ImageIO() {
         ioClasses = new HashSet<>();
         populateIOClasses();
-        logControllerBack = LogControllerBack.getInstance();
+        logController = LogController.getInstance();
         translationController = TranslationController.getInstance();
     }
 
@@ -86,7 +85,7 @@ public class ImageIO implements ImageIOInterface{
             return identifiedClass.getMatrix(scanner, width, height);
             
         }catch (IOException e){
-            logControllerBack.addMessage(translationController.translate("log.notSupportedFile"));
+            logController.addMessage(translationController.translate("log.notSupportedFile"));
 
             return null;
         }

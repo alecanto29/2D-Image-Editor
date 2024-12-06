@@ -2,7 +2,7 @@ package ch.supsi.os.frontend.view;
 
 import ch.supsi.backend.domain.LogObserver;
 import ch.supsi.os.frontend.model.AbstractModel;
-import ch.supsi.os.frontend.model.LogModel;
+import ch.supsi.os.frontend.model.LogModelF;
 import ch.supsi.os.frontend.model.LogModelInterface;
 import ch.supsi.os.frontend.util.EmptySelectionModel;
 import javafx.fxml.FXML;
@@ -48,7 +48,7 @@ public class LogView implements UncontrolledFxView, LogObserver {
     @Override
     public void initialize(AbstractModel model) {
         log_listView.setSelectionModel(new EmptySelectionModel<>());
-        logModel = (LogModel) model;
+        logModel = (LogModelF) model;
     }
 
     @Override
