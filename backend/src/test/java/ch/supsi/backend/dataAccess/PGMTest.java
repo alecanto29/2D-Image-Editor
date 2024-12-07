@@ -22,7 +22,7 @@ class PGMTest {
 
     @Test
     void testReadPGM() throws IOException {
-        String testFilePath = "test_image.pgm";
+        String testFilePath = "src/test/resources/balloons.ppm";
         createTestPGMFile(testFilePath);
 
         try (Scanner scanner = new Scanner(new File(testFilePath))) {
