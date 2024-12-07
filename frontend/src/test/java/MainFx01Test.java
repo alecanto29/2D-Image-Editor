@@ -36,7 +36,7 @@ public class MainFx01Test extends AbstractMainGUITest {
             verifyThat(".alert", Node::isVisible);
 
             // Chiudi l'alert
-            clickOn("Close");
+            clickOn(translationService.translate("button.close"));
 
             // Cambia nuovamente lingua e clicca "Cancella"
             sleep(SLEEP_INTERVAL);
