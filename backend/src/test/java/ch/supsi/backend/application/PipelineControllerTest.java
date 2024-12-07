@@ -38,11 +38,11 @@ class PipelineControllerTest {
         pipelineModelField.setAccessible(true);
         pipelineModelField.set(pipelineController, mockPipelineModel);
 
-        var avTransformationControllerField = PipelineController.class.getDeclaredField("avTransformationControllerBack");
+        var avTransformationControllerField = PipelineController.class.getDeclaredField("transformationsController");
         avTransformationControllerField.setAccessible(true);
         avTransformationControllerField.set(pipelineController, mockAvTransformationController);
 
-        var imageControllerField = PipelineController.class.getDeclaredField("imageControllerBack");
+        var imageControllerField = PipelineController.class.getDeclaredField("imageController");
         imageControllerField.setAccessible(true);
         imageControllerField.set(pipelineController, mockImageController);
     }

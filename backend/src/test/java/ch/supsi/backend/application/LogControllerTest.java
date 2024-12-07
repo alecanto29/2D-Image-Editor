@@ -29,7 +29,7 @@ class LogControllerTest {
         logController = new LogController();
 
         // Injecting the mock into the controller
-        var logModelField = LogController.class.getDeclaredField("logModelBack");
+        var logModelField = LogController.class.getDeclaredField("logModel");
         logModelField.setAccessible(true);
         logModelField.set(logController, mockLogModel);
     }

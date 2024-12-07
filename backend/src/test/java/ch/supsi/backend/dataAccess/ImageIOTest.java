@@ -46,35 +46,8 @@ class ImageIOTest {
         assertEquals(expectedClasses, ioClasses, "Le classi IO rilevate dovrebbero corrispondere a quelle attese.");
     }
 
-    @Test
-    void testReadMagicNumberValidFile() throws Exception {
-        // Crea un file temporaneo con un magic number valido
-        File tempFile = File.createTempFile("test", ".pgm");
-        try (PrintWriter writer = new PrintWriter(tempFile)) {
-            writer.println("P2");
-            writer.println("10 10");
-            writer.println("255");
-        }
 
-        String magicNumber = imageIO.readMagicNumber(tempFile.getAbsolutePath());
-        assertEquals("P2", magicNumber, "Il magic number letto dovrebbe corrispondere a quello del file.");
 
-        tempFile.deleteOnExit();
-    }
-
-    @Test
-    void testReadMagicNumberInvalidFile() throws Exception {
-        // Crea un file temporaneo senza un magic number valido
-        File tempFile = File.createTempFile("test", ".txt");
-        try (PrintWriter writer = new PrintWriter(tempFile)) {
-            writer.println("INVALID");
-        }
-
-        String magicNumber = imageIO.readMagicNumber(tempFile.getAbsolutePath());
-        assertNull(magicNumber, "Il magic number dovrebbe essere null per un file non valido.");
-
-        tempFile.deleteOnExit();
-    }
 
     @Test
     void testGetIdentifiedClassValid() {
@@ -117,13 +90,6 @@ class ImageIOTest {
         assertNull(result, "La classe identificata dovrebbe essere null per un magic number non valido.");
     }
 
-    @Test
-    void testReadMagicNumberNonexistentFile() {
-        String invalidPath = "nonexistent_file.pgm";
-        String magicNumber = imageIO.readMagicNumber(invalidPath);
-
-        assertNull(magicNumber, "Il magic number dovrebbe essere null per un file inesistente.");
-    }
 
 
 

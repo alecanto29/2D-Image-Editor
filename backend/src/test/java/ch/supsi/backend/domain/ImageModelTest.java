@@ -80,7 +80,14 @@ class ImageModelTest {
 
     @Test
     void testGetImagePath() {
+        // Arrange: Configura il mock per restituire una matrice valida
+        PixelModel[][] mockPixelMatrix = new PixelModel[10][10];
+        when(mockImageIO.load("testPath")).thenReturn(mockPixelMatrix);
+
+        // Act: Chiama il metodo per impostare la matrice di pixel
         imageModel.setPixelMatrix("testPath");
+
+        // Assert: Verifica che il percorso dell'immagine sia stato impostato correttamente
         assertEquals("testPath", imageModel.getImagePath());
     }
 
