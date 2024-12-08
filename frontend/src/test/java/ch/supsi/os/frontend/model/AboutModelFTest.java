@@ -15,7 +15,7 @@ class AboutModelFTest {
 
     @Test
     void testGetApplicationName() {
-        assertEquals("2D Image editor", aboutModelF.getApplicationName(),
+        assertEquals("2DImageEditor", aboutModelF.getApplicationName(),
                 "Application name should match the value from application.properties");
     }
 
