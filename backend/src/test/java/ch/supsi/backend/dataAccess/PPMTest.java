@@ -12,6 +12,7 @@ import java.io.PrintWriter;
 import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class PPMTest {
 
@@ -20,7 +21,9 @@ public class PPMTest {
     @BeforeEach
     public void setUp() throws Exception {
         // Crea un file PPM di test
-        testFile = File.createTempFile("frutta", ".ppm");
+        testFile = File.createTempFile("frutta", ".ppm", new File("target/"));
+        assertTrue(testFile.exists(), "Il file temporaneo non è stato creato!");
+
         try (PrintWriter writer = new PrintWriter(new FileWriter(testFile))) {
             writer.println("P3");             // Magic number
             writer.println("2 2");           // Larghezza e altezza
@@ -32,10 +35,19 @@ public class PPMTest {
 
     }
 
+    @AfterEach
+    public void tearDown() {
+        if (testFile != null && testFile.exists()) {
+            testFile.delete();
+        }
+    }
+
+
 
 
     @Test
     public void testReadPPM() throws Exception {
+        System.out.println("File path: " + testFile.getAbsolutePath());
         PPM ppm = new PPM();
 
         try (Scanner scanner = new Scanner(testFile)) {
