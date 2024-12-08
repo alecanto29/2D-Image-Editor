@@ -20,6 +20,11 @@ public class PPMTest {
 
     @BeforeEach
     public void setUp() throws Exception {
+        File targetDir = new File("target/");
+        if (!targetDir.exists()) {
+            targetDir.mkdirs();
+        }
+
         // Crea un file PPM di test
         testFile = File.createTempFile("frutta", ".ppm", new File("target/"));
         assertTrue(testFile.exists(), "Il file temporaneo non è stato creato!");
@@ -41,8 +46,6 @@ public class PPMTest {
             testFile.delete();
         }
     }
-
-
 
 
     @Test
