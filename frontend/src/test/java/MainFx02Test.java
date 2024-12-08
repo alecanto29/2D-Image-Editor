@@ -22,7 +22,7 @@ public class MainFx02Test extends AbstractMainGUITest {
             verifyThat(".alert", Node::isVisible);
 
             // Chiudi l'alert
-            clickOn("Close");
+            clickOn(translationService.translate("button.close"));
 
             clickOn("#fileMenu");
 
