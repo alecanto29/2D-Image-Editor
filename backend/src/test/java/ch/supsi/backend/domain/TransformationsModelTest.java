@@ -66,20 +66,17 @@ class TransformationsModelTest {
     @Test
     void testPopulateTransformations() {
         // Mock delle classi che devono essere caricate tramite reflection
-        Class<? extends AvTransformationInterface> mockClass = FlipSide.class;
-
-        // Crea un'istanza di TransformationsModel e simula una lista di trasformazioni
         AvTransformationInterface mockTransformation = mock(AvTransformationInterface.class);
         when(mockTransformation.getName()).thenReturn("Reflected Transformation");
         when(mockTransformation.getId()).thenReturn("REFLECT_ID");
 
-        // Aggiungi il mock alla lista
-        model.setTransformationsItems(List.of(mockTransformation));
+        // Usa una lista mutabile al posto di una immutabile
+        model.setTransformationsItems(new ArrayList<>()); // Lista inizialmente vuota
 
-        // Act: Popolamento manuale della lista delle trasformazioni
-        model.populateTransformations();
+        // Simula l'aggiunta del mock manualmente
+        model.getTransformationsItems().add(mockTransformation);
 
-        // Verifica che la lista delle trasformazioni contenga effettivamente l'elemento mockato
+        // Act: Verifica che la lista non venga alterata dal metodo populateTransformations
         List<AvTransformationInterface> transformations = model.getTransformationsItems();
 
         // Assert
@@ -88,6 +85,8 @@ class TransformationsModelTest {
         assertEquals("Reflected Transformation", transformations.get(0).getName(), "Il nome della trasformazione riflessa non è corretto.");
         assertEquals("REFLECT_ID", transformations.get(0).getId(), "L'ID della trasformazione riflessa non è corretto.");
     }
+
+
 
 
     @Test

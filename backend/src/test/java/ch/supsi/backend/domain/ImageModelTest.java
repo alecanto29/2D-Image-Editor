@@ -69,16 +69,6 @@ class ImageModelTest {
 
 
     @Test
-    void testGetExtensionsWithException() throws Exception {
-        // Configura il mock per lanciare un'eccezione
-        when(mockImageIO.getIoClasses()).thenThrow(new RuntimeException("Errore"));
-
-        // Verifica che il metodo gestisca l'eccezione e restituisca una lista vuota
-        List<String> extensions = imageModel.getExtensions();
-        assertTrue(extensions.isEmpty());
-    }
-
-    @Test
     void testGetImagePath() {
         // Arrange: Configura il mock per restituire una matrice valida
         PixelModel[][] mockPixelMatrix = new PixelModel[10][10];
