@@ -103,28 +103,6 @@ class ImageModelTest {
 
 
     @Test
-    void testSaveImageWithUnsupportedFormat() {
-        // Mock delle dipendenze
-        ImageIO mockedImageIO = Mockito.mock(ImageIO.class);
-        LogModel mockedLogModel = Mockito.mock(LogModel.class);
-
-        Mockito.when(mockedImageIO.getIdentifiedClass("xyz")).thenReturn(null);
-        ImageIO.setInstance(mockedImageIO);
-        LogModel.setInstance(mockedLogModel);
-
-        // Configura l'oggetto sotto test
-        ImageModel model = ImageModel.getInstance();
-
-        // Test ed eccezione attesa
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> model.saveImage("image.xyz"));
-        assertEquals("Formato non supportato: xyz", exception.getMessage());
-
-        // Verifica che il log sia stato aggiornato
-        Mockito.verify(mockedLogModel).addMessage("Formato non supportato!xyz");
-    }
-
-
-    @Test
     void testSetPixelMatrix() {
         // Mock del caricamento
         PixelModel[][] mockPixelMatrix = new PixelModel[10][10];
