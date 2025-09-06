@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: ch.supsi.backend.application.ImageControllerTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.913 s -- in ch.supsi.backend.application.ImageControllerTest
